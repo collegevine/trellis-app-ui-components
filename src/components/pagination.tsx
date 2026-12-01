@@ -8,6 +8,11 @@ import { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/re
  * The page links under a long list or table. Holds a {@link
  * PaginationContent}.
  *
+ * On a screen narrower than the small breakpoint, the row shows only the
+ * current page, the last page and the gap between them, so put the last
+ * page's link after the other page links. A row that is still too wide
+ * wraps.
+ *
  * @example
  * ```tsx
  * <Pagination>
@@ -40,25 +45,40 @@ export function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-0.5", className)}
+      className={cn("flex flex-wrap items-center justify-center gap-0.5", className)}
       {...props}
     />
   )
 }
 
 /** One place in the row. */
-export function PaginationItem({ ...props }: React.ComponentProps<"li">) {
-  return <li data-slot="pagination-item" {...props} />
+export function PaginationItem({ className, ...props }: React.ComponentProps<"li">) {
+  return (
+    <li
+      data-slot="pagination-item"
+      className={cn(
+        "max-sm:[&:has(>[data-slot=pagination-link]:not([data-active=true])):has(~li>[data-slot=pagination-link])]:hidden max-sm:[&:has(>[data-slot=pagination-ellipsis]):has(~li>[data-active=true])]:hidden",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
-/** Props for {@link PaginationLink}: every prop of an `<a>`, plus `isActive` and the button sizes. */
+/**
+ * Props for {@link PaginationLink}: every prop of an `<a>`, plus `isActive`,
+ * `disabled` and the button sizes.
+ */
 export type PaginationLinkProps = {
   isActive?: boolean
+  disabled?: boolean
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
   React.ComponentProps<"a">
 
 /**
- * A link to one page. `isActive` marks the current page.
+ * A link to one page. `isActive` marks the current page. `disabled` dims the
+ * link and turns it off, for the link to the page before on the first page
+ * and the link to the page after on the last page.
  *
  * In a school-branded app, the current page takes the color of selected
  * controls from `--school-selected` (see `schoolTheme`). Where selected
@@ -67,6 +87,7 @@ export type PaginationLinkProps = {
 export function PaginationLink({
   className,
   isActive,
+  disabled,
   size = "icon",
   ...props
 }: PaginationLinkProps) {
@@ -77,8 +98,10 @@ export function PaginationLink({
       className={cn(
         isActive &&
           "border-[var(--school-selected,var(--border))] bg-[var(--school-selected,var(--background))] text-[color:var(--school-selected-foreground,var(--foreground))] hover:bg-[var(--school-selected,var(--muted))] hover:text-[color:var(--school-selected-foreground,var(--foreground))]",
+        "aria-disabled:pointer-events-none aria-disabled:opacity-50",
         className
       )}
+      disabled={disabled}
       nativeButton={false}
       render={
         <a
@@ -101,6 +124,7 @@ export function PaginationPrevious({
   return (
     <PaginationLink
       aria-label="Go to previous page"
+      data-slot="pagination-previous"
       size="default"
       className={cn("pl-1.5!", className)}
       {...props}
@@ -120,6 +144,7 @@ export function PaginationNext({
   return (
     <PaginationLink
       aria-label="Go to next page"
+      data-slot="pagination-next"
       size="default"
       className={cn("pr-1.5!", className)}
       {...props}
