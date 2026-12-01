@@ -28,7 +28,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p checks/tsconfig.json",
     "fixture": "vite --config checks/vite.config.ts",
-    "checks": "vite build --config checks/vite.config.ts --logLevel error && node checks/run.ts"
+    "checks": "vite build --config checks/vite.config.ts --logLevel error && node checks/run.ts",
+    "walkthrough": "vite build --config checks/vite.config.ts --logLevel error && node checks/walkthrough.ts"
   },
   "peerDependencies": {
     "react": "^19.0.0",
