@@ -4,6 +4,18 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cn } from "../lib/utils.js"
 
+/**
+ * A set of options of which the person picks one. Holds one {@link
+ * RadioGroupItem} for each option.
+ *
+ * @example
+ * ```tsx
+ * <RadioGroup defaultValue="email">
+ *   <label className="flex items-center gap-2"><RadioGroupItem value="email" />Email</label>
+ *   <label className="flex items-center gap-2"><RadioGroupItem value="text" />Text message</label>
+ * </RadioGroup>
+ * ```
+ */
 export function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (
     <RadioGroupPrimitive
@@ -14,6 +26,13 @@ export function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   )
 }
 
+/**
+ * One option in a {@link RadioGroup}.
+ *
+ * In a school-branded app, the selected option takes the color of selected
+ * controls from `--school-selected` (see `schoolTheme`). Where selected
+ * controls keep the neutral look, it takes the primary color.
+ */
 export function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root

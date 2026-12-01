@@ -3,18 +3,38 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "../lib/utils.js"
 import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react"
 
+/**
+ * A menu of actions that opens from a button. Holds a {@link
+ * DropdownMenuTrigger} and a {@link DropdownMenuContent}.
+ *
+ * @example
+ * ```tsx
+ * <DropdownMenu>
+ *   <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="More actions" />}>
+ *     <DotsThreeIcon />
+ *   </DropdownMenuTrigger>
+ *   <DropdownMenuContent>
+ *     <DropdownMenuItem>Edit</DropdownMenuItem>
+ *     <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+ *   </DropdownMenuContent>
+ * </DropdownMenu>
+ * ```
+ */
 export function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }
 
+/** Renders the menu at the end of the page. {@link DropdownMenuContent} uses it already. */
 export function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
   return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
 }
 
+/** The control that opens the menu. */
 export function DropdownMenuTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
   return <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
 }
 
+/** The menu's popup. */
 export function DropdownMenuContent({
   align = "start",
   alignOffset = 0,
@@ -46,10 +66,12 @@ export function DropdownMenuContent({
   )
 }
 
+/** A group of items in the menu. */
 export function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
   return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
 }
 
+/** A heading in the menu. `inset` lines it up with items that have an icon. */
 export function DropdownMenuLabel({
   className,
   inset,
@@ -70,6 +92,7 @@ export function DropdownMenuLabel({
   )
 }
 
+/** One action in the menu. `variant="destructive"` shows it in the destructive color. */
 export function DropdownMenuItem({
   className,
   inset,
@@ -93,10 +116,12 @@ export function DropdownMenuItem({
   )
 }
 
+/** A submenu that opens from an item. */
 export function DropdownMenuSub({ ...props }: MenuPrimitive.SubmenuRoot.Props) {
   return <MenuPrimitive.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />
 }
 
+/** The item that opens a submenu. */
 export function DropdownMenuSubTrigger({
   className,
   inset,
@@ -121,6 +146,7 @@ export function DropdownMenuSubTrigger({
   )
 }
 
+/** The submenu's popup. */
 export function DropdownMenuSubContent({
   align = "start",
   alignOffset = -3,
@@ -142,6 +168,7 @@ export function DropdownMenuSubContent({
   )
 }
 
+/** An item that a person checks or clears. A check marks it. */
 export function DropdownMenuCheckboxItem({
   className,
   children,
@@ -176,6 +203,7 @@ export function DropdownMenuCheckboxItem({
   )
 }
 
+/** A group of items of which one is selected. */
 export function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
   return (
     <MenuPrimitive.RadioGroup
@@ -185,6 +213,7 @@ export function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Pr
   )
 }
 
+/** One item in a {@link DropdownMenuRadioGroup}. A check marks the selected item. */
 export function DropdownMenuRadioItem({
   className,
   children,
@@ -217,6 +246,7 @@ export function DropdownMenuRadioItem({
   )
 }
 
+/** A line between groups of items. */
 export function DropdownMenuSeparator({
   className,
   ...props
@@ -230,6 +260,7 @@ export function DropdownMenuSeparator({
   )
 }
 
+/** The keyboard shortcut at the end of an item. */
 export function DropdownMenuShortcut({
   className,
   ...props

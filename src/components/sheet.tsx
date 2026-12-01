@@ -7,14 +7,20 @@ import { cn } from "../lib/utils.js"
 import { Button } from "./button.js"
 import { XIcon } from "@phosphor-icons/react"
 
+/**
+ * A panel that slides in from an edge of the screen, over the page. Holds a
+ * {@link SheetTrigger} and a {@link SheetContent}.
+ */
 export function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
+/** The control that opens the sheet. */
 export function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
 }
 
+/** A control that closes the sheet. */
 export function SheetClose({ ...props }: SheetPrimitive.Close.Props) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
 }
@@ -36,6 +42,10 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
   )
 }
 
+/**
+ * The sheet's panel. `side` is `top`, `right`, `bottom` or `left`. It has a
+ * close button unless `showCloseButton` is false.
+ */
 export function SheetContent({
   className,
   children,
@@ -80,6 +90,10 @@ export function SheetContent({
   )
 }
 
+/**
+ * The top of the sheet. Holds the {@link SheetTitle} and an optional {@link
+ * SheetDescription}.
+ */
 export function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -90,6 +104,7 @@ export function SheetHeader({ className, ...props }: React.ComponentProps<"div">
   )
 }
 
+/** The bottom of the sheet, for its buttons. */
 export function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -100,6 +115,7 @@ export function SheetFooter({ className, ...props }: React.ComponentProps<"div">
   )
 }
 
+/** The sheet's title. */
 export function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   return (
     <SheetPrimitive.Title
@@ -113,6 +129,7 @@ export function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) 
   )
 }
 
+/** Text under the sheet's title. */
 export function SheetDescription({
   className,
   ...props

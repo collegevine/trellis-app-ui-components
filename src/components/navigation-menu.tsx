@@ -3,6 +3,10 @@ import { cva } from "class-variance-authority"
 import { cn } from "../lib/utils.js"
 import { CaretDownIcon } from "@phosphor-icons/react"
 
+/**
+ * A row of links to the app's sections, in which an item can open a panel of
+ * more links. Holds a {@link NavigationMenuList}.
+ */
 export function NavigationMenu({
   align = "start",
   className,
@@ -25,6 +29,7 @@ export function NavigationMenu({
   )
 }
 
+/** The row of items. */
 export function NavigationMenuList({
   className,
   ...props
@@ -41,6 +46,10 @@ export function NavigationMenuList({
   )
 }
 
+/**
+ * One item in the row: a {@link NavigationMenuLink}, or a {@link
+ * NavigationMenuTrigger} with its {@link NavigationMenuContent}.
+ */
 export function NavigationMenuItem({
   className,
   ...props
@@ -54,10 +63,12 @@ export function NavigationMenuItem({
   )
 }
 
+/** The class string for a top-level item's look, for a link in the row. */
 export const navigationMenuTriggerStyle = cva(
   "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted"
 )
 
+/** An item that opens a panel of links. */
 export function NavigationMenuTrigger({
   className,
   children,
@@ -75,6 +86,7 @@ export function NavigationMenuTrigger({
   )
 }
 
+/** The panel of links that a {@link NavigationMenuTrigger} opens. */
 export function NavigationMenuContent({
   className,
   ...props
@@ -91,6 +103,7 @@ export function NavigationMenuContent({
   )
 }
 
+/** Places the panel under the row. {@link NavigationMenu} uses it already. */
 export function NavigationMenuPositioner({
   className,
   side = "bottom",
@@ -120,6 +133,7 @@ export function NavigationMenuPositioner({
   )
 }
 
+/** A link in the row or in a panel. */
 export function NavigationMenuLink({
   className,
   ...props
@@ -136,6 +150,7 @@ export function NavigationMenuLink({
   )
 }
 
+/** A small arrow under the item whose panel is open. */
 export function NavigationMenuIndicator({
   className,
   ...props

@@ -18,6 +18,21 @@ const alertVariants = cva(
   }
 )
 
+/**
+ * A box with a message in the page, such as a warning or the result of an
+ * action. `variant="destructive"` shows an error. Holds an optional icon, an
+ * {@link AlertTitle}, an {@link AlertDescription} and an optional {@link
+ * AlertAction}.
+ *
+ * @example
+ * ```tsx
+ * <Alert>
+ *   <InfoIcon />
+ *   <AlertTitle>Import finished</AlertTitle>
+ *   <AlertDescription>1,204 students were added.</AlertDescription>
+ * </Alert>
+ * ```
+ */
 export function Alert({
   className,
   variant,
@@ -33,6 +48,7 @@ export function Alert({
   )
 }
 
+/** The alert's title. */
 export function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -46,6 +62,7 @@ export function AlertTitle({ className, ...props }: React.ComponentProps<"div">)
   )
 }
 
+/** The alert's message, under the title. */
 export function AlertDescription({
   className,
   ...props
@@ -62,6 +79,7 @@ export function AlertDescription({
   )
 }
 
+/** A control at the top right of the alert, such as a button. */
 export function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

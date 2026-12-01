@@ -2,14 +2,21 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "../lib/utils.js"
 
+/**
+ * A small box that opens next to a control and holds more content or controls,
+ * such as filters. Holds a {@link PopoverTrigger} and a {@link
+ * PopoverContent}.
+ */
 export function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }
 
+/** The control that opens the popover. */
 export function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
 }
 
+/** The popover's box. */
 export function PopoverContent({
   className,
   align = "center",
@@ -44,6 +51,10 @@ export function PopoverContent({
   )
 }
 
+/**
+ * The top of the popover. Holds the {@link PopoverTitle} and an optional
+ * {@link PopoverDescription}.
+ */
 export function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -54,6 +65,7 @@ export function PopoverHeader({ className, ...props }: React.ComponentProps<"div
   )
 }
 
+/** The popover's title. */
 export function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
   return (
     <PopoverPrimitive.Title
@@ -64,6 +76,7 @@ export function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Pro
   )
 }
 
+/** Text under the popover's title. */
 export function PopoverDescription({
   className,
   ...props

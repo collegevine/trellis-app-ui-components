@@ -7,22 +7,46 @@ import { cn } from "../lib/utils.js"
 import { Button } from "./button.js"
 import { XIcon } from "@phosphor-icons/react"
 
+/**
+ * A box over the page for a task that the person finishes or cancels, such as
+ * a short form. Holds a {@link DialogTrigger} and a {@link DialogContent}.
+ *
+ * @example
+ * ```tsx
+ * <Dialog>
+ *   <DialogTrigger render={<Button>Add note</Button>} />
+ *   <DialogContent>
+ *     <DialogHeader>
+ *       <DialogTitle>Add a note</DialogTitle>
+ *     </DialogHeader>
+ *     …
+ *     <DialogFooter>
+ *       <Button>Save note</Button>
+ *     </DialogFooter>
+ *   </DialogContent>
+ * </Dialog>
+ * ```
+ */
 export function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
+/** The control that opens the {@link Dialog}. */
 export function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
+/** Renders the dialog at the end of the page. {@link DialogContent} uses it already. */
 export function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
 }
 
+/** A control that closes the {@link Dialog}. */
 export function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
+/** The dimmed layer behind the dialog. {@link DialogContent} uses it already. */
 export function DialogOverlay({
   className,
   ...props
@@ -39,6 +63,7 @@ export function DialogOverlay({
   )
 }
 
+/** The dialog box. It has a close button at the top right unless `showCloseButton` is false. */
 export function DialogContent({
   className,
   children,
@@ -80,6 +105,10 @@ export function DialogContent({
   )
 }
 
+/**
+ * The top of the dialog. Holds the {@link DialogTitle} and an optional {@link
+ * DialogDescription}.
+ */
 export function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -90,6 +119,10 @@ export function DialogHeader({ className, ...props }: React.ComponentProps<"div"
   )
 }
 
+/**
+ * The row of buttons at the bottom of the dialog. `showCloseButton` adds a
+ * button that closes the dialog.
+ */
 export function DialogFooter({
   className,
   showCloseButton = false,
@@ -117,6 +150,7 @@ export function DialogFooter({
   )
 }
 
+/** The dialog's title. */
 export function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
@@ -130,6 +164,7 @@ export function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props
   )
 }
 
+/** Text under the dialog's title. */
 export function DialogDescription({
   className,
   ...props

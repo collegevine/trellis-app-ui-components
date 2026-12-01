@@ -1,6 +1,28 @@
 import * as React from "react"
 import { cn } from "../lib/utils.js"
 
+/**
+ * A table of rows and columns. The table scrolls sideways when it is wider
+ * than its container. Holds a {@link TableHeader} and a {@link TableBody}.
+ *
+ * @example
+ * ```tsx
+ * <Table>
+ *   <TableHeader>
+ *     <TableRow>
+ *       <TableHead>Name</TableHead>
+ *       <TableHead>Status</TableHead>
+ *     </TableRow>
+ *   </TableHeader>
+ *   <TableBody>
+ *     <TableRow>
+ *       <TableCell>Maya Rodriguez</TableCell>
+ *       <TableCell>Admitted</TableCell>
+ *     </TableRow>
+ *   </TableBody>
+ * </Table>
+ * ```
+ */
 export function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
@@ -16,6 +38,7 @@ export function Table({ className, ...props }: React.ComponentProps<"table">) {
   )
 }
 
+/** The table's header rows. */
 export function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
@@ -26,6 +49,7 @@ export function TableHeader({ className, ...props }: React.ComponentProps<"thead
   )
 }
 
+/** The table's rows of data. */
 export function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
@@ -36,6 +60,7 @@ export function TableBody({ className, ...props }: React.ComponentProps<"tbody">
   )
 }
 
+/** The table's footer rows, such as totals. */
 export function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
@@ -49,6 +74,7 @@ export function TableFooter({ className, ...props }: React.ComponentProps<"tfoot
   )
 }
 
+/** One row. It shows the muted color on hover and when it has `data-state="selected"`. */
 export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
@@ -62,6 +88,7 @@ export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
+/** One column heading. */
 export function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
@@ -75,6 +102,7 @@ export function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   )
 }
 
+/** One cell. */
 export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
@@ -88,6 +116,7 @@ export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   )
 }
 
+/** A line under the table that says what it shows. */
 export function TableCaption({
   className,
   ...props

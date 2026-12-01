@@ -2,6 +2,21 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { cn } from "../lib/utils.js"
 import { CheckIcon } from "@phosphor-icons/react"
 
+/**
+ * A box that a person checks or clears. Put it with a `<label>` or in a field.
+ *
+ * In a school-branded app, a checked box takes the color of selected controls
+ * from `--school-selected` (see `schoolTheme`). Where selected controls keep
+ * the neutral look, it takes the primary color.
+ *
+ * @example
+ * ```tsx
+ * <label className="flex items-center gap-2">
+ *   <Checkbox defaultChecked />
+ *   Send a reminder text
+ * </label>
+ * ```
+ */
 export function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root

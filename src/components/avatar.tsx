@@ -4,6 +4,19 @@ import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cn } from "../lib/utils.js"
 
+/**
+ * A round picture of a person, with initials when there is no picture. Holds
+ * an {@link AvatarImage} and an {@link AvatarFallback}. `size` is `sm`,
+ * `default` or `lg`.
+ *
+ * @example
+ * ```tsx
+ * <Avatar>
+ *   <AvatarImage src={person.photoUrl} alt="" />
+ *   <AvatarFallback>MR</AvatarFallback>
+ * </Avatar>
+ * ```
+ */
 export function Avatar({
   className,
   size = "default",
@@ -24,6 +37,7 @@ export function Avatar({
   )
 }
 
+/** The picture in an {@link Avatar}. */
 export function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   return (
     <AvatarPrimitive.Image
@@ -37,6 +51,10 @@ export function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props
   )
 }
 
+/**
+ * What the {@link Avatar} shows while the picture loads or when there is none,
+ * usually initials.
+ */
 export function AvatarFallback({
   className,
   ...props
@@ -53,6 +71,7 @@ export function AvatarFallback({
   )
 }
 
+/** A small dot or icon at the bottom right of an {@link Avatar}, such as a status. */
 export function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -69,6 +88,7 @@ export function AvatarBadge({ className, ...props }: React.ComponentProps<"span"
   )
 }
 
+/** A row of overlapping avatars. */
 export function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -82,6 +102,10 @@ export function AvatarGroup({ className, ...props }: React.ComponentProps<"div">
   )
 }
 
+/**
+ * The circle at the end of an {@link AvatarGroup} that shows how many more
+ * people there are.
+ */
 export function AvatarGroupCount({
   className,
   ...props

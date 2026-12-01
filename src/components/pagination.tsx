@@ -4,6 +4,22 @@ import { cn } from "../lib/utils.js"
 import { Button } from "./button.js"
 import { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react"
 
+/**
+ * The page links under a long list or table. Holds a {@link
+ * PaginationContent}.
+ *
+ * @example
+ * ```tsx
+ * <Pagination>
+ *   <PaginationContent>
+ *     <PaginationItem><PaginationPrevious href="?page=1" /></PaginationItem>
+ *     <PaginationItem><PaginationLink href="?page=1">1</PaginationLink></PaginationItem>
+ *     <PaginationItem><PaginationLink href="?page=2" isActive>2</PaginationLink></PaginationItem>
+ *     <PaginationItem><PaginationNext href="?page=3" /></PaginationItem>
+ *   </PaginationContent>
+ * </Pagination>
+ * ```
+ */
 export function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
@@ -16,6 +32,7 @@ export function Pagination({ className, ...props }: React.ComponentProps<"nav">)
   )
 }
 
+/** The row of page links. */
 export function PaginationContent({
   className,
   ...props
@@ -29,15 +46,24 @@ export function PaginationContent({
   )
 }
 
+/** One place in the row. */
 export function PaginationItem({ ...props }: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />
 }
 
-type PaginationLinkProps = {
+/** Props for {@link PaginationLink}: every prop of an `<a>`, plus `isActive` and the button sizes. */
+export type PaginationLinkProps = {
   isActive?: boolean
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
   React.ComponentProps<"a">
 
+/**
+ * A link to one page. `isActive` marks the current page.
+ *
+ * In a school-branded app, the current page takes the color of selected
+ * controls from `--school-selected` (see `schoolTheme`). Where selected
+ * controls keep the neutral look, it has an outline.
+ */
 export function PaginationLink({
   className,
   isActive,
@@ -66,6 +92,7 @@ export function PaginationLink({
   )
 }
 
+/** The link to the page before. The text shows on screens wider than a phone. */
 export function PaginationPrevious({
   className,
   text = "Previous",
@@ -84,6 +111,7 @@ export function PaginationPrevious({
   )
 }
 
+/** The link to the page after. The text shows on screens wider than a phone. */
 export function PaginationNext({
   className,
   text = "Next",
@@ -102,6 +130,7 @@ export function PaginationNext({
   )
 }
 
+/** Three dots that stand for pages that the row does not show. */
 export function PaginationEllipsis({
   className,
   ...props

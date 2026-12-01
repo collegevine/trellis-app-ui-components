@@ -1,6 +1,24 @@
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../lib/utils.js"
 
+/**
+ * What a page or a list shows when it has nothing to show. Holds an {@link
+ * EmptyHeader} and an optional {@link EmptyContent}.
+ *
+ * @example
+ * ```tsx
+ * <Empty>
+ *   <EmptyHeader>
+ *     <EmptyMedia variant="icon"><TrayIcon /></EmptyMedia>
+ *     <EmptyTitle>No applications yet</EmptyTitle>
+ *     <EmptyDescription>New applications show here.</EmptyDescription>
+ *   </EmptyHeader>
+ *   <EmptyContent>
+ *     <Button>Import applications</Button>
+ *   </EmptyContent>
+ * </Empty>
+ * ```
+ */
 export function Empty({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -14,6 +32,10 @@ export function Empty({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * The top of the empty state. Holds the {@link EmptyMedia}, the {@link
+ * EmptyTitle} and the {@link EmptyDescription}.
+ */
 export function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -39,6 +61,7 @@ const emptyMediaVariants = cva(
   }
 )
 
+/** An icon or a picture above the title. `variant="icon"` puts the icon in a muted square. */
 export function EmptyMedia({
   className,
   variant = "default",
@@ -54,6 +77,7 @@ export function EmptyMedia({
   )
 }
 
+/** The empty state's title. */
 export function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -67,6 +91,7 @@ export function EmptyTitle({ className, ...props }: React.ComponentProps<"div">)
   )
 }
 
+/** Text under the empty state's title. */
 export function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <div
@@ -80,6 +105,7 @@ export function EmptyDescription({ className, ...props }: React.ComponentProps<"
   )
 }
 
+/** What the person can do next, such as a button. */
 export function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

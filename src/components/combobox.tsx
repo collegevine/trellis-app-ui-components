@@ -11,12 +11,33 @@ import {
 } from "./input-group.js"
 import { CaretDownIcon, XIcon, CheckIcon } from "@phosphor-icons/react"
 
+/**
+ * A text field with a list of options that filters as the person types. Pass
+ * the options as `items`. Holds a {@link ComboboxInput} and a {@link
+ * ComboboxContent}. With `multiple`, use {@link ComboboxChips} in place of the
+ * input.
+ *
+ * @example
+ * ```tsx
+ * <Combobox items={counselors}>
+ *   <ComboboxInput placeholder="Assign a counselor" />
+ *   <ComboboxContent>
+ *     <ComboboxEmpty>No counselor found.</ComboboxEmpty>
+ *     <ComboboxList>
+ *       {(name) => <ComboboxItem key={name} value={name}>{name}</ComboboxItem>}
+ *     </ComboboxList>
+ *   </ComboboxContent>
+ * </Combobox>
+ * ```
+ */
 export const Combobox = ComboboxPrimitive.Root
 
+/** The selected value, for custom display. */
 export function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
 }
 
+/** The button that opens the list. {@link ComboboxInput} has one already. */
 export function ComboboxTrigger({
   className,
   children,
@@ -47,6 +68,10 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   )
 }
 
+/**
+ * The text field of a {@link Combobox}, with a button that opens the list.
+ * `showClear` adds a button that clears the value.
+ */
 export function ComboboxInput({
   className,
   children,
@@ -82,6 +107,7 @@ export function ComboboxInput({
   )
 }
 
+/** The list's popup, under the field. */
 export function ComboboxContent({
   className,
   side = "bottom",
@@ -116,6 +142,10 @@ export function ComboboxContent({
   )
 }
 
+/**
+ * The list of options. Takes a function that renders one {@link ComboboxItem}
+ * for each option.
+ */
 export function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   return (
     <ComboboxPrimitive.List
@@ -129,6 +159,7 @@ export function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Pro
   )
 }
 
+/** One option in the list. A check marks the selected option. */
 export function ComboboxItem({
   className,
   children,
@@ -155,6 +186,7 @@ export function ComboboxItem({
   )
 }
 
+/** A group of options in the list. */
 export function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   return (
     <ComboboxPrimitive.Group
@@ -165,6 +197,7 @@ export function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.P
   )
 }
 
+/** The heading of a {@link ComboboxGroup}. */
 export function ComboboxLabel({
   className,
   ...props
@@ -178,12 +211,14 @@ export function ComboboxLabel({
   )
 }
 
+/** Renders the options of one group. */
 export function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
   return (
     <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />
   )
 }
 
+/** The text that the list shows when no option matches. */
 export function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
@@ -197,6 +232,7 @@ export function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.P
   )
 }
 
+/** A line between groups in the list. */
 export function ComboboxSeparator({
   className,
   ...props
@@ -210,6 +246,10 @@ export function ComboboxSeparator({
   )
 }
 
+/**
+ * The field of a {@link Combobox} with `multiple`, which shows each selected
+ * value as a chip.
+ */
 export function ComboboxChips({
   className,
   ...props
@@ -227,6 +267,7 @@ export function ComboboxChips({
   )
 }
 
+/** One selected value in {@link ComboboxChips}, with a button that removes it. */
 export function ComboboxChip({
   className,
   children,
@@ -258,6 +299,7 @@ export function ComboboxChip({
   )
 }
 
+/** The text field inside {@link ComboboxChips}. */
 export function ComboboxChipsInput({
   className,
   ...props
@@ -271,6 +313,7 @@ export function ComboboxChipsInput({
   )
 }
 
+/** A ref to put on {@link ComboboxChips}, so that the list opens under the whole field. */
 export function useComboboxAnchor() {
   return React.useRef<HTMLDivElement | null>(null)
 }

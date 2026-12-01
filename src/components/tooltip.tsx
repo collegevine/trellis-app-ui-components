@@ -3,6 +3,7 @@
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "../lib/utils.js"
 
+/** Shares the open delay between tooltips. Put one around the app. */
 export function TooltipProvider({
   delay = 0,
   ...props
@@ -16,14 +17,31 @@ export function TooltipProvider({
   )
 }
 
+/**
+ * A short label that shows when the pointer rests on a control or the control
+ * has focus. Use it to name an icon button. Holds a {@link TooltipTrigger} and
+ * a {@link TooltipContent}.
+ *
+ * @example
+ * ```tsx
+ * <Tooltip>
+ *   <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Export" />}>
+ *     <ExportIcon />
+ *   </TooltipTrigger>
+ *   <TooltipContent>Export</TooltipContent>
+ * </Tooltip>
+ * ```
+ */
 export function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
+/** The control that shows the tooltip. */
 export function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
+/** The tooltip's label. */
 export function TooltipContent({
   className,
   side = "top",

@@ -20,6 +20,20 @@ const ToggleGroupContext = React.createContext<
   orientation: "horizontal",
 })
 
+/**
+ * A row of buttons that a person turns on and off, such as a filter or a view
+ * switch. One button stays on unless `multiple` is set. Holds one {@link
+ * ToggleGroupItem} for each button. Its buttons keep the neutral look in a
+ * school-branded app.
+ *
+ * @example
+ * ```tsx
+ * <ToggleGroup defaultValue={["list"]} variant="outline">
+ *   <ToggleGroupItem value="list">List</ToggleGroupItem>
+ *   <ToggleGroupItem value="board">Board</ToggleGroupItem>
+ * </ToggleGroup>
+ * ```
+ */
 export function ToggleGroup({
   className,
   variant,
@@ -56,6 +70,7 @@ export function ToggleGroup({
   )
 }
 
+/** One button in a {@link ToggleGroup}. */
 export function ToggleGroupItem({
   className,
   children,

@@ -1,6 +1,22 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "../lib/utils.js"
 
+/**
+ * A control that turns a setting on or off at once. `size` is `sm` or
+ * `default`.
+ *
+ * In a school-branded app, a switch that is on takes the color of selected
+ * controls from `--school-selected` (see `schoolTheme`). Where selected
+ * controls keep the neutral look, it takes the primary color.
+ *
+ * @example
+ * ```tsx
+ * <label className="flex items-center gap-2">
+ *   <Switch defaultChecked />
+ *   Text reminders
+ * </label>
+ * ```
+ */
 export function Switch({
   className,
   size = "default",

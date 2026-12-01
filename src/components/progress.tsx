@@ -3,6 +3,19 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cn } from "../lib/utils.js"
 
+/**
+ * A bar that shows how much of a task is done. `value` is from 0 to 100.
+ * Children go above the bar, such as a {@link ProgressLabel} and a {@link
+ * ProgressValue}.
+ *
+ * @example
+ * ```tsx
+ * <Progress value={64}>
+ *   <ProgressLabel>Files checked</ProgressLabel>
+ *   <ProgressValue />
+ * </Progress>
+ * ```
+ */
 export function Progress({
   className,
   children,
@@ -24,6 +37,7 @@ export function Progress({
   )
 }
 
+/** The bar's background. {@link Progress} uses it already. */
 export function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
@@ -37,6 +51,7 @@ export function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.P
   )
 }
 
+/** The filled part of the bar. {@link Progress} uses it already. */
 export function ProgressIndicator({
   className,
   ...props
@@ -50,6 +65,7 @@ export function ProgressIndicator({
   )
 }
 
+/** The progress bar's name. */
 export function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
@@ -60,6 +76,7 @@ export function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.P
   )
 }
 
+/** The progress as a percent. */
 export function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value

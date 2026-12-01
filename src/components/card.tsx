@@ -1,6 +1,22 @@
 import * as React from "react"
 import { cn } from "../lib/utils.js"
 
+/**
+ * A white box with a border that holds one piece of content. Holds an optional
+ * {@link CardHeader}, a {@link CardContent} and an optional {@link
+ * CardFooter}. `size="sm"` makes the padding smaller.
+ *
+ * @example
+ * ```tsx
+ * <Card>
+ *   <CardHeader>
+ *     <CardTitle>Deposits</CardTitle>
+ *     <CardDescription>Fall 2027 entering class</CardDescription>
+ *   </CardHeader>
+ *   <CardContent>…</CardContent>
+ * </Card>
+ * ```
+ */
 export function Card({
   className,
   size = "default",
@@ -19,6 +35,10 @@ export function Card({
   )
 }
 
+/**
+ * The top of a card. Holds the {@link CardTitle}, an optional {@link
+ * CardDescription} and an optional {@link CardAction}.
+ */
 export function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -32,6 +52,7 @@ export function CardHeader({ className, ...props }: React.ComponentProps<"div">)
   )
 }
 
+/** The card's title. */
 export function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -45,6 +66,7 @@ export function CardTitle({ className, ...props }: React.ComponentProps<"div">) 
   )
 }
 
+/** A line under the card's title, in the muted color. */
 export function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -55,6 +77,7 @@ export function CardDescription({ className, ...props }: React.ComponentProps<"d
   )
 }
 
+/** A control at the top right of the card, such as a button or a menu. */
 export function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -68,6 +91,7 @@ export function CardAction({ className, ...props }: React.ComponentProps<"div">)
   )
 }
 
+/** The card's main content. */
 export function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -78,6 +102,7 @@ export function CardContent({ className, ...props }: React.ComponentProps<"div">
   )
 }
 
+/** The bottom of a card, on a muted background with a line above it. */
 export function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

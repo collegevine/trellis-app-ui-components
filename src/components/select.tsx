@@ -5,8 +5,24 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "../lib/utils.js"
 import { CaretDownIcon, CheckIcon, CaretUpIcon } from "@phosphor-icons/react"
 
+/**
+ * A button that opens a list of options, of which the person picks one. Holds
+ * a {@link SelectTrigger} and a {@link SelectContent}. For a long list that
+ * the person searches, use {@link Combobox}.
+ *
+ * @example
+ * ```tsx
+ * <Select items={terms} defaultValue="fall-2027">
+ *   <SelectTrigger><SelectValue /></SelectTrigger>
+ *   <SelectContent>
+ *     {terms.map((term) => <SelectItem key={term.value} value={term.value}>{term.label}</SelectItem>)}
+ *   </SelectContent>
+ * </Select>
+ * ```
+ */
 export const Select = SelectPrimitive.Root
 
+/** A group of options in the list. */
 export function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
     <SelectPrimitive.Group
@@ -17,6 +33,7 @@ export function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props
   )
 }
 
+/** The selected option's text, in the {@link SelectTrigger}. */
 export function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
@@ -27,6 +44,10 @@ export function SelectValue({ className, ...props }: SelectPrimitive.Value.Props
   )
 }
 
+/**
+ * The button that shows the selected option and opens the list. `size` is `sm`
+ * or `default`.
+ */
 export function SelectTrigger({
   className,
   size = "default",
@@ -55,6 +76,10 @@ export function SelectTrigger({
   )
 }
 
+/**
+ * The list's popup. By default, the list opens over the button with the
+ * selected option in line with it.
+ */
 export function SelectContent({
   className,
   children,
@@ -94,6 +119,7 @@ export function SelectContent({
   )
 }
 
+/** The heading of a {@link SelectGroup}. */
 export function SelectLabel({
   className,
   ...props
@@ -107,6 +133,7 @@ export function SelectLabel({
   )
 }
 
+/** One option in the list. A check marks the selected option. */
 export function SelectItem({
   className,
   children,
@@ -135,6 +162,7 @@ export function SelectItem({
   )
 }
 
+/** A line between groups in the list. */
 export function SelectSeparator({
   className,
   ...props
@@ -148,6 +176,7 @@ export function SelectSeparator({
   )
 }
 
+/** The arrow at the top of a long list. {@link SelectContent} uses it already. */
 export function SelectScrollUpButton({
   className,
   ...props
@@ -167,6 +196,7 @@ export function SelectScrollUpButton({
   )
 }
 
+/** The arrow at the bottom of a long list. {@link SelectContent} uses it already. */
 export function SelectScrollDownButton({
   className,
   ...props

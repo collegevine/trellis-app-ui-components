@@ -4,6 +4,25 @@ import { useRender } from "@base-ui/react/use-render"
 import { cn } from "../lib/utils.js"
 import { CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react"
 
+/**
+ * The path of pages from the top of the app to the current page. Holds a
+ * {@link BreadcrumbList}.
+ *
+ * @example
+ * ```tsx
+ * <Breadcrumb>
+ *   <BreadcrumbList>
+ *     <BreadcrumbItem>
+ *       <BreadcrumbLink href="/students">Students</BreadcrumbLink>
+ *     </BreadcrumbItem>
+ *     <BreadcrumbSeparator />
+ *     <BreadcrumbItem>
+ *       <BreadcrumbPage>Maya Rodriguez</BreadcrumbPage>
+ *     </BreadcrumbItem>
+ *   </BreadcrumbList>
+ * </Breadcrumb>
+ * ```
+ */
 export function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
@@ -15,6 +34,7 @@ export function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">)
   )
 }
 
+/** The list of pages in a {@link Breadcrumb}. */
 export function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
@@ -28,6 +48,7 @@ export function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol
   )
 }
 
+/** One page in the breadcrumb list. */
 export function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
@@ -38,6 +59,7 @@ export function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li
   )
 }
 
+/** A link to a page above the current one. Use `render` to render a router link. */
 export function BreadcrumbLink({
   className,
   render,
@@ -58,6 +80,7 @@ export function BreadcrumbLink({
   })
 }
 
+/** The current page, as text. */
 export function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -71,6 +94,7 @@ export function BreadcrumbPage({ className, ...props }: React.ComponentProps<"sp
   )
 }
 
+/** The mark between two pages. Shows a caret unless it has children. */
 export function BreadcrumbSeparator({
   children,
   className,
@@ -91,6 +115,7 @@ export function BreadcrumbSeparator({
   )
 }
 
+/** Three dots that stand for pages that the breadcrumb hides. */
 export function BreadcrumbEllipsis({
   className,
   ...props
