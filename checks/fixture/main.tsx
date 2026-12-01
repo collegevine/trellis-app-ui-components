@@ -592,6 +592,10 @@ function Settings() {
           Copy the assigned counselor on every email reminder
           <Switch />
         </label>
+        <label className="flex items-center justify-between gap-4 text-sm">
+          Call students who do not reply
+          <Switch disabled />
+        </label>
         <Separator />
         <div className="flex flex-col gap-2 text-sm">
           <span className="font-medium" id="remind-label">Remind students</span>
@@ -608,6 +612,10 @@ function Settings() {
               <RadioGroupItem value="deadline" />
               Only in the week before the deposit deadline of May 1
             </label>
+            <label className="flex items-center gap-2">
+              <RadioGroupItem value="monthly" disabled />
+              Once a month
+            </label>
           </RadioGroup>
         </div>
         <Separator />
@@ -618,6 +626,14 @@ function Settings() {
         <label className="flex items-center gap-2 text-sm">
           <Checkbox />
           Include students who applied before the early action deadline
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <Checkbox disabled defaultChecked />
+          Remind students who already deposited
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <Checkbox aria-invalid />
+          Students agreed to get text messages
         </label>
       </CardContent>
       <CardFooter className="justify-end gap-2">
@@ -701,7 +717,7 @@ function Form() {
         </FieldGroup>
       </CardContent>
       <CardFooter className="flex-wrap gap-2">
-        <Button>{current.action}</Button>
+        <Button onClick={() => toast.success(current.toast.title, { description: current.toast.description })}>{current.action}</Button>
         <Button variant="secondary">Save draft</Button>
         <Button variant="outline">Preview</Button>
         <Button variant="ghost">Cancel</Button>
