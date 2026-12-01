@@ -1,9 +1,9 @@
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
 import { cva } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 import { CaretDownIcon } from "@phosphor-icons/react"
 
-function NavigationMenu({
+export function NavigationMenu({
   align = "start",
   className,
   children,
@@ -25,7 +25,7 @@ function NavigationMenu({
   )
 }
 
-function NavigationMenuList({
+export function NavigationMenuList({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>) {
@@ -41,7 +41,7 @@ function NavigationMenuList({
   )
 }
 
-function NavigationMenuItem({
+export function NavigationMenuItem({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Item>) {
@@ -54,11 +54,11 @@ function NavigationMenuItem({
   )
 }
 
-const navigationMenuTriggerStyle = cva(
+export const navigationMenuTriggerStyle = cva(
   "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted"
 )
 
-function NavigationMenuTrigger({
+export function NavigationMenuTrigger({
   className,
   children,
   ...props
@@ -75,7 +75,7 @@ function NavigationMenuTrigger({
   )
 }
 
-function NavigationMenuContent({
+export function NavigationMenuContent({
   className,
   ...props
 }: NavigationMenuPrimitive.Content.Props) {
@@ -91,7 +91,7 @@ function NavigationMenuContent({
   )
 }
 
-function NavigationMenuPositioner({
+export function NavigationMenuPositioner({
   className,
   side = "bottom",
   sideOffset = 8,
@@ -120,7 +120,7 @@ function NavigationMenuPositioner({
   )
 }
 
-function NavigationMenuLink({
+export function NavigationMenuLink({
   className,
   ...props
 }: NavigationMenuPrimitive.Link.Props) {
@@ -136,7 +136,7 @@ function NavigationMenuLink({
   )
 }
 
-function NavigationMenuIndicator({
+export function NavigationMenuIndicator({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>) {
@@ -152,16 +152,4 @@ function NavigationMenuIndicator({
       <div className="relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md" />
     </NavigationMenuPrimitive.Icon>
   )
-}
-
-export {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuIndicator,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-  NavigationMenuPositioner,
 }

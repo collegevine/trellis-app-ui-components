@@ -1,26 +1,26 @@
 import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "./button.js"
 
-function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
+export function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
 }
 
-function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
+export function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
   return (
     <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
   )
 }
 
-function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
+export function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
   return (
     <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />
   )
 }
 
-function AlertDialogOverlay({
+export function AlertDialogOverlay({
   className,
   ...props
 }: AlertDialogPrimitive.Backdrop.Props) {
@@ -36,7 +36,7 @@ function AlertDialogOverlay({
   )
 }
 
-function AlertDialogContent({
+export function AlertDialogContent({
   className,
   size = "default",
   ...props
@@ -59,7 +59,7 @@ function AlertDialogContent({
   )
 }
 
-function AlertDialogHeader({
+export function AlertDialogHeader({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -75,7 +75,7 @@ function AlertDialogHeader({
   )
 }
 
-function AlertDialogFooter({
+export function AlertDialogFooter({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -91,7 +91,7 @@ function AlertDialogFooter({
   )
 }
 
-function AlertDialogMedia({
+export function AlertDialogMedia({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -107,7 +107,7 @@ function AlertDialogMedia({
   )
 }
 
-function AlertDialogTitle({
+export function AlertDialogTitle({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
@@ -123,7 +123,7 @@ function AlertDialogTitle({
   )
 }
 
-function AlertDialogDescription({
+export function AlertDialogDescription({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
@@ -139,7 +139,7 @@ function AlertDialogDescription({
   )
 }
 
-function AlertDialogAction({
+export function AlertDialogAction({
   className,
   ...props
 }: React.ComponentProps<typeof Button>) {
@@ -152,7 +152,7 @@ function AlertDialogAction({
   )
 }
 
-function AlertDialogCancel({
+export function AlertDialogCancel({
   className,
   variant = "outline",
   size = "default",
@@ -167,19 +167,4 @@ function AlertDialogCancel({
       {...props}
     />
   )
-}
-
-export {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogMedia,
-  AlertDialogOverlay,
-  AlertDialogPortal,
-  AlertDialogTitle,
-  AlertDialogTrigger,
 }
