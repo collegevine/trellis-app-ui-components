@@ -6,7 +6,6 @@ export interface RawFinding {
 
 export interface Probes {
   setRootFont(size: string): void
-  ready(): boolean
   layout(): RawFinding[]
   colors(): RawFinding[]
   snapshotFocus(): void
@@ -544,13 +543,6 @@ export function installProbes(): void {
     return []
   }
 
-  function ready() {
-    const logos = Array.from(document.querySelectorAll("[data-slot=app-frame-logo]"))
-    if (logos.some((logo) => getComputedStyle(logo).visibility === "hidden")) return false
-    const running = document.getAnimations().some((animation) => animation.playState === "running" && animation.effect?.getComputedTiming().iterations !== Infinity)
-    return document.fonts.status === "loaded" && !running && Boolean(document.querySelector("#root > *"))
-  }
-
   function whenRoot(apply: (root: HTMLElement) => void) {
     if (document.documentElement) return apply(document.documentElement)
     const observer = new MutationObserver(() => {
@@ -571,5 +563,5 @@ export function installProbes(): void {
     root.append(style)
   })
 
-  window.__probes = { setRootFont, ready, layout, colors, snapshotFocus, focused }
+  window.__probes = { setRootFont, layout, colors, snapshotFocus, focused }
 }

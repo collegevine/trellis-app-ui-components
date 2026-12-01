@@ -1,9 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs"
 import { availableParallelism } from "node:os"
-import { fileURLToPath } from "node:url"
-import { chromium, type Browser, type Page } from "playwright-core"
-import { preview } from "vite"
+import type { Browser, Page } from "playwright-core"
 
+import { settle, startFixture } from "./browser.ts"
 import { KNOWN_FAILURES, type KnownFailure } from "./known-failures.ts"
 import { installProbes, type RawFinding } from "./probes.ts"
 import { isMenuPopup, isPhone, label, query, states, viewportOf, VIEWPORTS, type Outcome, type State } from "./states.ts"
@@ -13,17 +12,11 @@ interface Finding extends RawFinding {
   state?: State
 }
 
-const ROOT = fileURLToPath(new URL("..", import.meta.url))
 const AXE = readFileSync(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8")
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 const MAX_FOCUS_STOPS = 120
 const MENU_STEPS = 2
 const WORKERS = Math.min(6, Math.max(2, availableParallelism()))
-
-async function settle(page: Page) {
-  await page.waitForFunction(() => window.__probes.ready(), undefined, { timeout: 15000, polling: 50 })
-  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
-}
 
 async function axe(page: Page, rules: { contrastOnly: boolean }) {
   return page.evaluate(async ({ contrastOnly, tags }) => {
@@ -198,9 +191,7 @@ function report(findings: Finding[], seconds: number, total: number) {
 
 async function main() {
   const started = Date.now()
-  const server = await preview({ configFile: `${ROOT}checks/vite.config.ts`, logLevel: "error", preview: { host: "127.0.0.1", port: 4319 } })
-  const base = server.resolvedUrls?.local[0] ?? "http://127.0.0.1:4319/"
-  const browser = await chromium.launch()
+  const { base, browser, close } = await startFixture()
   const only = process.argv[2]
   const queue = states().filter((state) => !only || label(state).includes(only))
   const total = queue.length
@@ -210,8 +201,7 @@ async function main() {
       for (let state = queue.shift(); state; state = queue.shift()) findings.push(...(await visit(browser, base, state)))
     })
   )
-  await browser.close()
-  await server.close()
+  await close()
   findings.push(...missingFromFixture())
   const failures = report(findings, Math.round((Date.now() - started) / 1000), total)
   process.exitCode = failures ? 1 : 0
