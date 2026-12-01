@@ -6,3 +6,4 @@ docs
 coverage
 .vscode
 .idea
+dist-fixture
