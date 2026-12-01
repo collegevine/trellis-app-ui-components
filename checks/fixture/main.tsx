@@ -176,7 +176,9 @@ import {
   type BrandingStep,
   type FrameSchool,
 } from "../../src/index.js"
+import { PreviewControls } from "./controls.js"
 import { DATASETS, type DataKey, type Dataset } from "./data.js"
+import { PAGE_PARTS, type PagePart } from "./parts.js"
 import { SCHOOLS } from "./schools.js"
 
 const params = new URLSearchParams(window.location.search)
@@ -186,6 +188,7 @@ const step = (params.get("step") ?? "medium") as BrandingStep
 const layout = (params.get("layout") ?? "top") as "top" | "left" | "plain"
 const show = params.get("show") ?? ""
 const section = params.get("section") ?? ""
+const only = params.get("only")?.split(",").filter(Boolean)
 const dataKey = (params.get("data") ?? "demo") as DataKey
 const data = DATASETS[dataKey] ?? DATASETS.demo
 
@@ -237,8 +240,13 @@ function portrait(name: string) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function shows(part: PagePart) {
+  return !only || PAGE_PARTS[part].some((component) => only.includes(component))
+}
+
+function Section({ id, title, children }: { id: PagePart; title: string; children: ReactNode }) {
   if (section && section !== id) return null
+  if (!shows(id)) return null
   return (
     <section id={id} className="flex flex-col gap-3">
       <h2 data-fixture="" className="text-sm font-medium">{title}</h2>
@@ -838,7 +846,7 @@ function Page() {
   const current = useData()
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-      <Breadcrumb>
+      {shows("breadcrumb") ? <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="#">Admissions</BreadcrumbLink>
@@ -856,10 +864,10 @@ function Page() {
             <BreadcrumbPage>Follow-up list</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
-      </Breadcrumb>
+      </Breadcrumb> : null}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 data-fixture="" className="text-2xl font-medium">Follow-up list</h1>
-        <ResourcesNav />
+        {shows("nav") ? <ResourcesNav /> : null}
       </div>
       <Section id="alerts" title="Alerts">
         <Alerts />
@@ -899,7 +907,7 @@ function App() {
   )
   const page = (
     <>
-      <Tabs defaultValue="list" className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-6">
+      {shows("tabs") ? <Tabs defaultValue="list" className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-6">
         <TabsList>
           <TabsTrigger value="list">All students</TabsTrigger>
           <TabsTrigger value="mine">My students</TabsTrigger>
@@ -909,7 +917,7 @@ function App() {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="list" />
-      </Tabs>
+      </Tabs> : null}
       <Page />
     </>
   )
@@ -928,6 +936,7 @@ function App() {
         </AppFrame>
       )}
       <Toasts />
+      {import.meta.env.DEV ? <PreviewControls /> : null}
     </TooltipProvider>
   )
 }
