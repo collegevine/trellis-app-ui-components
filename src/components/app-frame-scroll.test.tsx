@@ -51,6 +51,12 @@ describe("AppFrame scrolling", () => {
     expect(corners[1]?.firstElementChild?.className).toMatch(/(^|\s)rounded-tr-xl(\s|$)/)
   })
 
+  it("keeps the corner pieces inside the page area, so the menu and dialogs that open over the page cover them", () => {
+    renderApp()
+    const area = container.querySelector<HTMLElement>('[data-slot="app-frame-scroll"]')?.parentElement
+    expect(area?.className).toMatch(/(^|\s)isolate(\s|$)/)
+  })
+
   it("scrolls the page's bottom edge and the frame below it with the page, so they show only at the end", () => {
     renderApp()
     const scroll = container.querySelector<HTMLElement>('[data-slot="app-frame-scroll"]')
