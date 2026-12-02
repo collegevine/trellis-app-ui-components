@@ -390,7 +390,7 @@ export function AppFrame({
   const page = (
     <main
       className={cn(
-        "relative flex min-h-0 min-w-0 flex-1 flex-col",
+        "relative isolate flex min-h-0 min-w-0 flex-1 flex-col",
         layout === "left" ? "mx-2 md:mt-2 md:ml-0" : "mx-2"
       )}
     >
