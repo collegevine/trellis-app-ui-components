@@ -1,0 +1,158 @@
+@import "tailwindcss";
+/* Tailwind skips installed packages, so point it at the component package. */
+@source "../../src";
+@import "./shadcn-tailwind.css";
+/* The fonts are npm dependencies, so the bundle carries them. */
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+
+@theme inline {
+    /* Literal names: @theme inline resolves at parse time, so a var()
+       reference here silently resolves to nothing. */
+    --font-sans: "Roboto", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-heading: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-chart-other: var(--chart-other);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ---------------------------------------------------------------------------
+   CollegeVine theme.
+   Do not add a parallel set of --cv-* variables. Stock components read these
+   names, so a second set would brand nothing.
+--------------------------------------------------------------------------- */
+:root {
+    /* Paper. Warm background with white cards lifting off it. This establishes
+       how apps look and feel. */
+    --background: #fafaf8;              /* Paper 50 */
+    --card: #ffffff;
+    --popover: #ffffff;
+    --muted: #f5f5f2;                   /* Paper 100 */
+    --secondary: #eeede8;               /* Paper 200 */
+    --border: #e7e3d7;                  /* Paper 300, warm rather than gray */
+    --input: #e7e3d7;
+
+    /* Ink. #111111 is "Canopy black", never pure #000. */
+    --foreground: #111111;
+    --card-foreground: #111111;
+    --popover-foreground: #111111;
+    --secondary-foreground: #111111;
+    --muted-foreground: #757575;
+
+    /* Primary. Canopy black, so that buttons stay neutral in every app,
+       with or without a school brand. */
+    --primary: #111111;
+    --primary-foreground: #ffffff;
+    --accent: #eeede8;                  /* Paper 200 — interaction surface, not brand */
+    --accent-foreground: #111111;
+    --ring: #78756c;                    /* Charcoal 600 */
+
+    --destructive: #eb4246;             /* Red 600 */
+
+    /* Charts. Lilac leads. The rest stay distinguishable in grayscale and
+       for the common forms of color blindness. */
+    --chart-1: #4c41b6;
+    --chart-2: #0d74de;
+    --chart-3: #00935b;
+    --chart-4: #a87300;
+    --chart-5: #a61f2a;
+    --chart-other: #78756c;
+
+    --radius: 0.5rem;
+
+    /* Sidebar sits slightly back from the page so content leads. Active
+       and hover items are warm neutrals, same restraint as --accent. */
+    --sidebar: #f5f5f2;
+    --sidebar-foreground: #111111;
+    --sidebar-primary: #111111;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #eeede8;          /* Paper 200 */
+    --sidebar-accent-foreground: #111111;
+    --sidebar-border: #e7e3d7;
+    --sidebar-ring: #78756c;            /* Charcoal 600 */
+
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+    }
+  /* The components' own focus look, for controls that have no focus style
+     of their own. The solid edge carries the 3:1 contrast; the glow does not. */
+  :focus-visible {
+    outline: 1px solid var(--ring);
+    outline-offset: -1px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent);
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans antialiased;
+    /* Reserve the scrollbar track always, so content does not jump sideways
+       when a page grows past one screen or a filter changes the row count. */
+    scrollbar-gutter: stable;
+    }
+
+  /* A Select, Dialog, Sheet or Drawer locks the page while it is open. The
+     lock measures the scrollbar, hides it, and gives that width back as a
+     body margin. The gutter above already holds the space, so the two
+     together move centered content sideways every time a dropdown opens, on
+     any machine set to always show scrollbars. Keep the gutter, drop the
+     compensation. */
+  body[data-scroll-locked] {
+    margin-right: 0 !important;
+    }
+
+  .recharts-legend-item-text {
+    color: var(--foreground) !important;
+    }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      }
+    }
+}
