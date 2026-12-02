@@ -137,7 +137,7 @@ export function AppFrame({ layout = "top", appName, nav, children, className }: 
   const page = (
     <main
       className={cn(
-        "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-t-xl",
+        "relative flex min-h-0 min-w-0 flex-1 flex-col",
         layout === "left" ? "mx-2 md:mt-2 md:ml-0" : "mx-2"
       )}
     >
@@ -149,16 +149,16 @@ export function AppFrame({ layout = "top", appName, nav, children, className }: 
       >
         <div
           data-slot="app-frame-page"
-          className={cn(
-            "relative shrink-0 grow overflow-clip rounded-xl bg-(--frame-page) text-foreground",
-            hasScrollbar && "rounded-r-none",
-            className
-          )}
+          className={cn("relative shrink-0 grow overflow-clip bg-(--frame-page) text-foreground", className)}
         >
           {children}
+          <FrameCorner corner="bottom-left" />
+          {hasScrollbar ? null : <FrameCorner corner="bottom-right" />}
         </div>
         <div aria-hidden="true" className="h-2 shrink-0" />
       </div>
+      <FrameCorner corner="top-left" />
+      <FrameCorner corner="top-right" />
     </main>
   )
 
@@ -200,6 +200,27 @@ export function AppFrame({ layout = "top", appName, nav, children, className }: 
 
 /** Props for {@link AppFrameNavLink}: every prop of React Router's `NavLink`. */
 export type AppFrameNavLinkProps = NavLinkProps
+
+const FRAME_CORNERS = {
+  "top-left": ["top-0 left-0", "top-0 left-0 rounded-tl-xl"],
+  "top-right": ["top-0 right-0", "top-0 right-0 rounded-tr-xl"],
+  "bottom-left": ["bottom-0 left-0", "bottom-0 left-0 rounded-bl-xl"],
+  "bottom-right": ["right-0 bottom-0", "right-0 bottom-0 rounded-br-xl"],
+} as const
+
+function FrameCorner({ corner }: { corner: keyof typeof FRAME_CORNERS }) {
+  const [place, curve] = FRAME_CORNERS[corner]
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="app-frame-corner"
+      data-corner={corner}
+      className={cn("pointer-events-none absolute z-10 size-4 overflow-hidden", place)}
+    >
+      <span className={cn("absolute size-8 shadow-[0_0_0_calc(var(--spacing)*4)_var(--frame)]", curve)} />
+    </span>
+  )
+}
 
 /**
  * A nav item in the {@link AppFrame}. It is a React Router `NavLink`, so it
