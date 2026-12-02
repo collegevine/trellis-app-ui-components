@@ -41,12 +41,17 @@ function renderApp() {
 }
 
 describe("AppFrame scrolling", () => {
-  it("scrolls the page inside an area with rounded top corners that cuts off the scrollbar, so the scrollbar follows them", () => {
+  it("rounds the top of the scroll area with corner pieces that stay in place, and clips nothing to a rounded shape", () => {
     renderApp()
     const scroll = container.querySelector<HTMLElement>('[data-slot="app-frame-scroll"]')
+    const area = scroll?.parentElement
     expect(scroll?.className).toContain("overflow-y-auto")
-    expect(scroll?.parentElement?.className).toMatch(/(^|\s)rounded-t-xl(\s|$)/)
-    expect(scroll?.parentElement?.className).toMatch(/(^|\s)overflow-hidden(\s|$)/)
+    expect(area?.className).not.toMatch(/(^|\s)(overflow-hidden|overflow-clip|rounded-\S+)(\s|$)/)
+    expect(area?.className).toMatch(/(^|\s)relative(\s|$)/)
+    const corners = [...(area?.children ?? [])].filter((child) => child.getAttribute("data-slot") === "app-frame-corner")
+    expect(corners.map((corner) => corner.getAttribute("data-corner"))).toEqual(["top-left", "top-right"])
+    expect(corners[0]?.firstElementChild?.className).toMatch(/(^|\s)rounded-tl-xl(\s|$)/)
+    expect(corners[1]?.firstElementChild?.className).toMatch(/(^|\s)rounded-tr-xl(\s|$)/)
   })
 
   it("scrolls the page's bottom edge and the frame below it with the page, so they show only at the end", () => {
@@ -54,7 +59,8 @@ describe("AppFrame scrolling", () => {
     const scroll = container.querySelector<HTMLElement>('[data-slot="app-frame-scroll"]')
     const page = container.querySelector<HTMLElement>('[data-slot="app-frame-page"]')
     expect(page?.parentElement).toBe(scroll)
-    expect(page?.className).toMatch(/(^|\s)rounded-xl(\s|$)/)
+    expect(page?.className).not.toMatch(/(^|\s)rounded-\S+(\s|$)/)
+    expect(page?.querySelector('[data-corner="bottom-left"]')?.firstElementChild?.className).toMatch(/(^|\s)rounded-bl-xl(\s|$)/)
     expect(page?.nextElementSibling?.className).toMatch(/(^|\s)h-2(\s|$)/)
     expect(scroll?.parentElement?.className).not.toMatch(/(^|\s)mb-2(\s|$)/)
   })
@@ -89,15 +95,15 @@ describe("AppFrame page corners beside a scrollbar", () => {
 
   afterEach(() => vi.restoreAllMocks())
 
-  it("squares the page's right corners beside a scrollbar column, and rounds the scrollbar's top end with the frame", () => {
+  it("leaves the page's bottom right corner square beside a scrollbar column, and rounds the scrollbar's top end with the frame", () => {
     withScrollbarWidth(15)
     renderApp()
     const scroll = container.querySelector<HTMLElement>('[data-slot="app-frame-scroll"]')
     const page = container.querySelector<HTMLElement>('[data-slot="app-frame-page"]')
     expect(scroll?.hasAttribute("data-scrollbar")).toBe(true)
-    expect(scroll?.parentElement?.className).toMatch(/(^|\s)rounded-t-xl(\s|$)/)
-    expect(scroll?.parentElement?.className).not.toContain("rounded-tr-none")
-    expect(page?.className).toMatch(/(^|\s)rounded-r-none(\s|$)/)
+    expect(scroll?.parentElement?.querySelector(':scope > [data-corner="top-right"]')).not.toBeNull()
+    const pageCorners = [...(page?.querySelectorAll('[data-slot="app-frame-corner"]') ?? [])]
+    expect(pageCorners.map((corner) => corner.getAttribute("data-corner"))).toEqual(["bottom-left"])
   })
 
   it("keeps the corners rounded when the scrollbar floats over the page and takes no width", () => {
@@ -106,7 +112,7 @@ describe("AppFrame page corners beside a scrollbar", () => {
     const scroll = container.querySelector<HTMLElement>('[data-slot="app-frame-scroll"]')
     const page = container.querySelector<HTMLElement>('[data-slot="app-frame-page"]')
     expect(scroll?.hasAttribute("data-scrollbar")).toBe(false)
-    expect(scroll?.className).not.toContain("rounded-tr-none")
-    expect(page?.className).not.toContain("rounded-r-none")
+    const pageCorners = [...(page?.querySelectorAll('[data-slot="app-frame-corner"]') ?? [])]
+    expect(pageCorners.map((corner) => corner.getAttribute("data-corner"))).toEqual(["bottom-left", "bottom-right"])
   })
 })
