@@ -1,10 +1,21 @@
 import type { SchoolLogo } from "../components/app-frame.js"
 import type { LogoAnalysis, LogoTone } from "./analyze-logo.js"
 
+/**
+ * The room for a school logo in one place in the app frame, in pixels.
+ */
 export interface LogoSpace {
+  /**
+   * The area that every logo covers in this place. A wide logo gets less
+   * height and a compact logo more, so logos of different shapes look about
+   * equally heavy.
+   */
   area: number
+  /** The smallest height at which a logo still reads. */
   minHeight: number
+  /** The tallest that a compact logo grows, so that a square seal does not crowd the bar. */
   maxHeight: number
+  /** The widest that a logo grows, so that a long wordmark leaves room for the rest of the bar. */
   maxWidth: number
 }
 
@@ -13,6 +24,11 @@ export type LogoLook = "original" | "white" | "black"
 export interface LogoSize {
   width: number
   height: number
+  /**
+   * True when the logo, at this size, is at least the smallest height and at
+   * most the widest size of the space. A very wide logo that had to shrink
+   * below the smallest height does not fit, so another version reads better.
+   */
   fits: boolean
 }
 
@@ -23,6 +39,11 @@ export interface LogoChoice {
   size: LogoSize
 }
 
+/**
+ * Sizes a logo with the given width-to-height ratio to cover the area of the
+ * space, within its height limits. A logo so wide that it would pass the
+ * widest size shrinks to that width, even below the smallest height.
+ */
 export function logoSize(ratio: number, space: LogoSpace): LogoSize {
   const ideal = Math.sqrt(space.area / ratio)
   let height = Math.min(space.maxHeight, Math.max(space.minHeight, ideal))
@@ -35,7 +56,16 @@ export function logoSize(ratio: number, space: LogoSpace): LogoSize {
   }
 }
 
-export function pickLogo(versions: LogoAnalysis[], space: LogoSpace, look: LogoLook): LogoChoice | null {
+/**
+ * Picks the version of the school logo to show in one place of the app frame.
+ * It first keeps the versions whose tone suits the frame's look: a white
+ * version on the full-color frame, and a color or black version elsewhere.
+ * When no version suits, it takes another version and marks it to be recolored.
+ * Among the versions it keeps, it shows the widest one that still fits the
+ * space, so a one-line logo gives way to a stacked logo where space is short.
+ * When none fits, it shows the one that comes out tallest.
+ */
+export function pickBestLogoVersionForFrame(versions: LogoAnalysis[], space: LogoSpace, look: LogoLook): LogoChoice | null {
   if (versions.length === 0) return null
   const withTone = (tone: LogoTone) => versions.filter((v) => v.tone === tone)
   const preferred =
