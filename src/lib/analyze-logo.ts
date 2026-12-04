@@ -26,12 +26,17 @@ export interface LogoAnalysis {
   cleanSrc: string | null
 }
 
+/** Opacity, out of 255, at or below which a pixel is empty space. Smoothed edges leave faint pixels that are not part of the logo. */
 const CLEAR_ALPHA = 12
+/** How close a pixel's color must be to a solid background, summed over red, green and blue, to count as background. It absorbs compression noise. */
 const BACKGROUND_DISTANCE = 36
+/** A logo reads as white when at least WHITE_SHARE of its visible pixels have every color value above WHITE_CHANNEL. */
 const WHITE_CHANNEL = 180
 const WHITE_SHARE = 0.5
+/** A logo reads as black when at least BLACK_SHARE of its visible pixels have every color value below BLACK_CHANNEL. */
 const BLACK_CHANNEL = 80
 const BLACK_SHARE = 0.7
+/** The tallest image that the check reads. The platform's copies are this tall or shorter. */
 const MAX_CHECK_HEIGHT = 400
 const cache = new Map<string, Promise<LogoAnalysis | null>>()
 
@@ -50,6 +55,11 @@ function colorDistance(pixels: Uint8ClampedArray, i: number, color: Rgb) {
   return Math.abs(red - color[0]) + Math.abs(green - color[1]) + Math.abs(blue - color[2])
 }
 
+/**
+ * The background color of a file saved on a solid box, such as a JPEG. Such a
+ * file has the same opaque color in all four corners. A logo that runs into a
+ * corner does not, so a color it shares with the edges stays part of the logo.
+ */
 function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): Rgb | null {
   const corners = [0, width - 1, (height - 1) * width, height * width - 1].map((p) => p * 4)
   const first = corners[0] ?? 0
@@ -62,12 +72,18 @@ function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): 
   return same ? color : null
 }
 
+/** Makes a solid background clear, so a logo saved on a white box sits directly on a colored bar. */
 function clearBackground(pixels: Uint8ClampedArray, background: Rgb) {
   for (let i = 0; i < pixels.length; i += 4) {
     if (colorDistance(pixels, i, background) <= BACKGROUND_DISTANCE) pixels[i + 3] = 0
   }
 }
 
+/**
+ * The visible part of the logo, and whether it reads as white, black or in
+ * color. The tone decides where a version can show: a white logo never lands
+ * on a light bar.
+ */
 export function inkBounds(pixels: Uint8ClampedArray, width: number, height: number): InkBounds | null {
   const background = solidCorner(pixels, width, height)
   let top = height
@@ -108,11 +124,20 @@ function loadImage(src: string) {
   })
 }
 
+/**
+ * The size at which the check reads an image. A copy is read at its own size,
+ * because enlarging it adds pixels to read without adding detail.
+ */
 export function checkSize(width: number, height: number) {
   const scale = Math.min(1, MAX_CHECK_HEIGHT / height)
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) }
 }
 
+/**
+ * Checks one version of a logo: its visible area, its shape and its tone, and
+ * a version with its solid background made clear. Each address is checked
+ * once and the result is reused.
+ */
 export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
   let pending = cache.get(logo.src)
   if (!pending) {
