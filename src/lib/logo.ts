@@ -11,7 +11,7 @@ export interface LogoSpace {
    */
   area: number
   /** The minimum height at which a logo still reads. */
-  minHeight: number
+  preferredMinHeight: number
   /** The maximum height, so that a square seal does not crowd the bar. */
   maxHeight: number
   /** The maximum width, so that a long wordmark leaves room for the rest of the bar. */
@@ -30,7 +30,7 @@ export interface LogoSize {
  */
 export function logoSize(ratio: number, space: LogoSpace): LogoSize {
   const ideal = Math.sqrt(space.area / ratio)
-  let height = Math.min(space.maxHeight, Math.max(space.minHeight, ideal))
+  let height = Math.min(space.maxHeight, Math.max(space.preferredMinHeight, ideal))
   if (height * ratio > space.maxWidth) height = space.maxWidth / ratio
   return {
     width: Math.round(height * ratio),

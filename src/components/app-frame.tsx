@@ -103,10 +103,10 @@ export type AppFrameProps = AppFrameBrand & {
 const WHITE_LOGO = "brightness(0) invert(1)"
 const BLACK_LOGO = "brightness(0)"
 
-const TOP_EDGE: LogoSpace = { area: 3920, minHeight: 16, maxHeight: 32, maxWidth: 280 }
-const LEFT_NAV: LogoSpace = { area: 3920, minHeight: 16, maxHeight: 32, maxWidth: 192 }
-const PHONE_BAR: LogoSpace = { area: 3920, minHeight: 16, maxHeight: 32, maxWidth: 220 }
-const ABOVE_PAGE: LogoSpace = { area: 5120, minHeight: 18, maxHeight: 44, maxWidth: 320 }
+const TOP_EDGE: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 280 }
+const LEFT_NAV: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 192 }
+const PHONE_BAR: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 220 }
+const ABOVE_PAGE: LogoSpace = { area: 5120, preferredMinHeight: 18, maxHeight: 44, maxWidth: 320 }
 
 function Logo({ school, look, space }: { school: FrameSchool; look: FrameColors["logo"]; space: LogoSpace }) {
   const logo = school.logos[0]
