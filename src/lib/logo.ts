@@ -26,9 +26,9 @@ export interface LogoSpace {
    */
   preferredMinHeight: number
   /**
-   * The maximum height of a logo. It ensures that a narrow logo, such as a
-   * seal or a logo with elements stacked vertically, does not crowd the top
-   * and bottom edges of its container.
+   * The maximum height of a logo. It ensures that a narrow logo, with a design
+   * such as a seal or one that has elements stacked vertically, does not crowd
+   * the top and bottom edges of its container.
    */
   maxHeight: number
   /**
