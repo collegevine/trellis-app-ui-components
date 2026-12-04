@@ -59,20 +59,31 @@ function favicon() {
 }
 
 const monza = { name: "Monza University", primaryColor: "#7a1f2b" }
+const SEAL: SchoolLogo = { src: "/seal.png", width: 400, height: 400 }
+const ONE_LINE: SchoolLogo = { src: "/one-line.png", width: 1200, height: 230 }
 
 describe("AppFrame favicon", () => {
   it("shows the school's seal in the browser tab when the school has an about-square logo", async () => {
     await render(
-      <AppFrame school={{ ...monza, logos: [{ src: "/one-line.png" }, { src: "/seal.png" }] }} step="low" appName="Class progress">
+      <AppFrame school={{ ...monza, logos: [ONE_LINE, SEAL] }} step="low" appName="Class progress">
         <p>Page</p>
       </AppFrame>
     )
     expect(favicon()).toBe("icon:/seal.png")
   })
 
+  it("shows the CollegeVine mark when the seal has no width and height to check", async () => {
+    await render(
+      <AppFrame school={{ ...monza, logos: [{ src: "/seal.png" }] }} step="low" appName="Class progress">
+        <p>Page</p>
+      </AppFrame>
+    )
+    expect(favicon()).toBe("icon:mark")
+  })
+
   it("shows the CollegeVine mark when every logo is wide, also on a form page with no frame", async () => {
     await render(
-      <AppFrame school={{ ...monza, logos: [{ src: "/one-line.png" }] }} step="medium" layout="plain">
+      <AppFrame school={{ ...monza, logos: [ONE_LINE] }} step="medium" layout="plain">
         <p>Form</p>
       </AppFrame>
     )
