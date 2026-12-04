@@ -120,13 +120,17 @@ const WHITE_LOGO = "brightness(0) invert(1)"
 const BLACK_LOGO = "brightness(0)"
 
 /**
- * The space for the logo in each place where the frame shows it. The preferred
- * minimum heights and the maximum heights are based on the vertical space in
- * each place and on design judgment. In the left nav, the maximum width is the
- * width of the nav without its padding. In the header, the bar on mobile and
- * the area above the page, the maximum widths are based on design judgment
- * about how much width the logo can take and still leave room for its sibling
- * elements.
+ * The space for the logo in each place where the app frame displays it:
+ *
+ * - The top edge of the frame on desktop, in the layout with the nav at the top.
+ * - The left nav on desktop.
+ * - The top edge of the frame on mobile.
+ * - The area above the page for a page that includes only a form and does not
+ *   have a frame.
+ *
+ * The values are based on the available space in each place and on design
+ * judgment, except the maximum width in the left nav, which is based on the
+ * width of the nav minus its padding.
  */
 const TOP_EDGE: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 280 }
 const LEFT_NAV: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 192 }
