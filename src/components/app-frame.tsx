@@ -10,7 +10,7 @@ import {
   type BrandingStep,
   type FrameColors,
 } from "../lib/branding.js"
-import { pickLogo, type LogoSpace } from "../lib/logo.js"
+import { logoSize, pickLogo, type LogoSpace } from "../lib/logo.js"
 import { analyzeLogo, type LogoAnalysis } from "../lib/analyze-logo.js"
 import { cn } from "../lib/utils.js"
 
@@ -23,6 +23,15 @@ export interface SchoolLogo {
    * The frame then leaves out the name next to the logo.
    */
   showsName?: boolean
+  /**
+   * The image's width and height in pixels. The platform's web copy of an
+   * uploaded logo comes with both. With them, the frame checks the version
+   * and sizes it so that a wide logo and a compact logo cover about the same
+   * area. A version without them is not checked, and shows at a fixed height
+   * when the frame has no checked version to show.
+   */
+  width?: number
+  height?: number
 }
 
 /** The school whose brand the frame shows. */
@@ -33,11 +42,12 @@ export interface FrameSchool {
   primaryColor: string
   /**
    * Every version of the school logo that the app has, in any order. The frame
-   * removes the empty space around each logo and sizes each one so that a wide
-   * logo and a compact logo cover about the same area. In each place, it shows
-   * the widest version that is still large enough to read, so a one-line logo
-   * gives way to a stacked logo where space is short. The full-color frame
-   * shows a white version, or turns another version white when there is none.
+   * checks each version that comes with a width and height, and sizes each one
+   * so that a wide logo and a compact logo cover about the same area. In each
+   * place, it shows the widest version that is still large enough to read, so
+   * a one-line logo gives way to a stacked logo where space is short. The
+   * full-color frame shows a white version, or turns another version white
+   * when there is none.
    */
   logos: SchoolLogo[]
 }
@@ -106,19 +116,28 @@ const ABOVE_PAGE: LogoSpace = { area: 5120, minHeight: 18, maxHeight: 44, maxWid
 
 type LogoAnalyses = Map<string, LogoAnalysis | null>
 
+const NO_ANALYSES: LogoAnalyses = new Map()
+
+function hasSize(logo: SchoolLogo) {
+  return Boolean(logo.width && logo.height)
+}
+
 function useLogoAnalyses(logos: SchoolLogo[]): LogoAnalyses | null {
-  const key = logos.map((logo) => logo.src).join("\n")
+  const sized = logos.filter(hasSize)
+  const key = sized.map((logo) => logo.src).join("\n")
   const [analyses, setAnalyses] = useState<{ key: string; value: LogoAnalyses } | null>(null)
   useEffect(() => {
+    if (sized.length === 0) return
     let current = true
-    Promise.all(logos.map((logo) => analyzeLogo(logo))).then((results) => {
+    Promise.all(sized.map((logo) => analyzeLogo(logo))).then((results) => {
       if (!current) return
-      setAnalyses({ key, value: new Map(logos.map((logo, i) => [logo.src, results[i] ?? null])) })
+      setAnalyses({ key, value: new Map(sized.map((logo, i) => [logo.src, results[i] ?? null])) })
     })
     return () => {
       current = false
     }
   }, [key])
+  if (sized.length === 0) return NO_ANALYSES
   return analyses?.key === key ? analyses.value : null
 }
 
@@ -147,14 +166,19 @@ function Logo({
   const filter = recolor ? (look === "white" ? WHITE_LOGO : BLACK_LOGO) : undefined
   const name = logo.showsName ? null : <span className="truncate text-sm font-semibold">{school.name}</span>
   if (!choice) {
+    const size = logo.width && logo.height ? logoSize(logo.width / logo.height, space) : null
     return (
       <span className="flex min-w-0 items-center gap-2.5">
         <img
           data-slot="app-frame-logo"
           src={logo.src}
           alt={`${school.name} logo`}
-          className="h-7 w-auto shrink-0"
-          style={{ filter, visibility: analyses ? undefined : "hidden" }}
+          className={size ? "shrink-0" : "h-7 w-auto shrink-0"}
+          style={{
+            ...(size ? { width: size.width, height: size.height } : {}),
+            filter,
+            visibility: analyses ? undefined : "hidden",
+          }}
         />
         {name}
       </span>
