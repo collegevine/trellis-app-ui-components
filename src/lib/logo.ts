@@ -3,16 +3,17 @@
  */
 export interface LogoSpace {
   /**
-   * The area that every logo covers in this place. A wide logo gets less
-   * height and a compact logo more, so logos of different shapes look about
-   * equally heavy.
+   * The area, in square pixels, that every logo covers in this place. It makes
+   * logos of different shapes appear with the same visual weight, i.e. the
+   * same visual prominence or heaviness. For example, a wide logo gets less
+   * height and a narrow logo gets more height.
    */
   area: number
-  /** The smallest height at which a logo still reads. */
+  /** The minimum height at which a logo still reads. */
   minHeight: number
-  /** The tallest that a compact logo grows, so that a square seal does not crowd the bar. */
+  /** The maximum height, so that a square seal does not crowd the bar. */
   maxHeight: number
-  /** The widest that a logo grows, so that a long wordmark leaves room for the rest of the bar. */
+  /** The maximum width, so that a long wordmark leaves room for the rest of the bar. */
   maxWidth: number
 }
 
@@ -23,8 +24,8 @@ export interface LogoSize {
 
 /**
  * Sizes a logo with the given width-to-height ratio to cover the area of the
- * space, within its height limits. A logo so wide that it would pass the
- * widest size shrinks to that width, even below the smallest height.
+ * space, within its minimum and maximum heights. A logo so wide that it would
+ * pass the maximum width shrinks to that width, even below the minimum height.
  */
 export function logoSize(ratio: number, space: LogoSpace): LogoSize {
   const ideal = Math.sqrt(space.area / ratio)
