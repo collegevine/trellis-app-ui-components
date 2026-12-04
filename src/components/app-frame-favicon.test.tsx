@@ -82,12 +82,16 @@ function favicon() {
 }
 
 const monza = { name: "Monza University", primaryColor: "#7a1f2b" }
+const SEAL: SchoolLogo = { src: "/seal.png", width: 400, height: 400 }
+const ONE_LINE: SchoolLogo = { src: "/one-line.png", width: 1200, height: 230 }
+const SEAL_WHITE: SchoolLogo = { src: "/seal-white.png", width: 400, height: 400 }
+const SEAL_GOLD: SchoolLogo = { src: "/seal-gold.png", width: 400, height: 400 }
 
 describe("AppFrame favicon", () => {
   it("shows the school's seal in light mode and its white seal in dark mode", async () => {
     darkMode = true
     await render(
-      <AppFrame school={{ ...monza, logos: [{ src: "/one-line.png" }, { src: "/seal.png" }, { src: "/seal-white.png" }] }} step="low">
+      <AppFrame school={{ ...monza, logos: [ONE_LINE, SEAL, SEAL_WHITE] }} step="low">
         <p>Page</p>
       </AppFrame>
     )
@@ -98,7 +102,7 @@ describe("AppFrame favicon", () => {
     darkMode = true
     await render(
       <AppFrame
-        school={{ ...monza, logos: [{ src: "/seal.png", background: "light" }, { src: "/seal-gold.png", background: "dark" }] }}
+        school={{ ...monza, logos: [{ ...SEAL, background: "light" }, { ...SEAL_GOLD, background: "dark" }] }}
         step="low"
       >
         <p>Page</p>
@@ -109,7 +113,7 @@ describe("AppFrame favicon", () => {
 
   it("follows the dark mode setting when it changes while the app is open", async () => {
     await render(
-      <AppFrame school={{ ...monza, logos: [{ src: "/seal.png" }, { src: "/seal-white.png" }] }} step="low" appName="Class progress">
+      <AppFrame school={{ ...monza, logos: [SEAL, SEAL_WHITE] }} step="low" appName="Class progress">
         <p>Page</p>
       </AppFrame>
     )
@@ -120,9 +124,18 @@ describe("AppFrame favicon", () => {
     expect(favicon()).toBe("icon:/seal-white.png")
   })
 
+  it("shows the CollegeVine mark when the seal has no width and height to check", async () => {
+    await render(
+      <AppFrame school={{ ...monza, logos: [{ src: "/seal.png" }] }} step="low" appName="Class progress">
+        <p>Page</p>
+      </AppFrame>
+    )
+    expect(favicon()).toBe("icon:mark")
+  })
+
   it("shows the CollegeVine mark when every logo is wide, also on a form page with no frame", async () => {
     await render(
-      <AppFrame school={{ ...monza, logos: [{ src: "/one-line.png" }] }} step="medium" layout="plain">
+      <AppFrame school={{ ...monza, logos: [ONE_LINE] }} step="medium" layout="plain">
         <p>Form</p>
       </AppFrame>
     )

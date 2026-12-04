@@ -8,7 +8,7 @@ export interface InkBounds {
   top: number
   right: number
   bottom: number
-  background: [number, number, number] | null
+  background: Rgb | null
   tone: LogoTone
 }
 
@@ -28,61 +28,74 @@ export interface LogoAnalysis {
   cleanSrc: string | null
 }
 
+/** Opacity, out of 255, at or below which a pixel is empty space. Smoothed edges leave faint pixels that are not part of the logo. */
 const CLEAR_ALPHA = 12
+/** How close a pixel's color must be to a solid background, summed over red, green and blue, to count as background. It absorbs compression noise. */
 const BACKGROUND_DISTANCE = 36
+/** A logo reads as white when at least WHITE_SHARE of its visible pixels have every color value above WHITE_CHANNEL. */
 const WHITE_CHANNEL = 180
 const WHITE_SHARE = 0.5
+/** A logo reads as black when at least BLACK_SHARE of its visible pixels have every color value below BLACK_CHANNEL. */
 const BLACK_CHANNEL = 80
 const BLACK_SHARE = 0.7
-const RASTER_HEIGHT = 400
-const MAX_RASTER_WIDTH = 8000
+/** The tallest image that the check reads. The platform's copies are this tall or shorter. */
+const MAX_CHECK_HEIGHT = 400
 const cache = new Map<string, Promise<LogoAnalysis | null>>()
 
-function channel(pixels: Uint8ClampedArray, i: number) {
-  return pixels[i] ?? 0
+type Rgb = [number, number, number]
+
+function pixelColor(pixels: Uint8ClampedArray, i: number): Rgb {
+  return [pixels[i] ?? 0, pixels[i + 1] ?? 0, pixels[i + 2] ?? 0]
 }
 
-function distance(pixels: Uint8ClampedArray, i: number, color: [number, number, number]) {
-  return (
-    Math.abs(channel(pixels, i) - color[0]) +
-    Math.abs(channel(pixels, i + 1) - color[1]) +
-    Math.abs(channel(pixels, i + 2) - color[2])
-  )
+function pixelOpacity(pixels: Uint8ClampedArray, i: number) {
+  return pixels[i + 3] ?? 0
 }
 
-function isBackground(pixels: Uint8ClampedArray, i: number, background: [number, number, number]) {
-  return distance(pixels, i, background) <= BACKGROUND_DISTANCE
+function colorDistance(pixels: Uint8ClampedArray, i: number, color: Rgb) {
+  const [red, green, blue] = pixelColor(pixels, i)
+  return Math.abs(red - color[0]) + Math.abs(green - color[1]) + Math.abs(blue - color[2])
 }
 
-function isClear(pixels: Uint8ClampedArray, i: number, background: [number, number, number] | null) {
-  return channel(pixels, i + 3) <= CLEAR_ALPHA || (background !== null && isBackground(pixels, i, background))
+function isBackground(pixels: Uint8ClampedArray, i: number, background: Rgb) {
+  return colorDistance(pixels, i, background) <= BACKGROUND_DISTANCE
 }
 
-function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): [number, number, number] | null {
+function isClear(pixels: Uint8ClampedArray, i: number, background: Rgb | null) {
+  return pixelOpacity(pixels, i) <= CLEAR_ALPHA || (background !== null && isBackground(pixels, i, background))
+}
+
+/**
+ * The background color of a file saved on a solid box, such as a JPEG. Such a
+ * file has the same opaque color in all four corners. A logo that runs into a
+ * corner does not, so a color it shares with the edges stays part of the logo.
+ */
+function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): Rgb | null {
   const corners = [0, width - 1, (height - 1) * width, height * width - 1].map((p) => p * 4)
   const first = corners[0] ?? 0
-  const color: [number, number, number] = [channel(pixels, first), channel(pixels, first + 1), channel(pixels, first + 2)]
+  const color = pixelColor(pixels, first)
   const same = corners.every(
     (i) =>
-      channel(pixels, i + 3) > 200 &&
-      distance(pixels, i, color) + Math.abs(channel(pixels, i + 3) - channel(pixels, first + 3)) < 24
+      pixelOpacity(pixels, i) > 200 &&
+      colorDistance(pixels, i, color) + Math.abs(pixelOpacity(pixels, i) - pixelOpacity(pixels, first)) < 24
   )
   return same ? color : null
 }
 
-function clearBackground(pixels: Uint8ClampedArray, background: [number, number, number]) {
+/** Makes a solid background clear, so a logo saved on a white box sits directly on a colored bar. */
+function clearBackground(pixels: Uint8ClampedArray, background: Rgb) {
   for (let i = 0; i < pixels.length; i += 4) {
     if (isBackground(pixels, i, background)) pixels[i + 3] = 0
   }
 }
 
-export function inkBounds(
-  pixels: Uint8ClampedArray,
-  width: number,
-  height: number,
-  { solidBackground }: { solidBackground: boolean }
-): InkBounds | null {
-  const background = solidBackground ? solidCorner(pixels, width, height) : null
+/**
+ * The visible part of the logo, and whether it reads as white, black or in
+ * color. The tone decides where a version can show: a white logo never lands
+ * on a light bar.
+ */
+export function inkBounds(pixels: Uint8ClampedArray, width: number, height: number): InkBounds | null {
+  const background = solidCorner(pixels, width, height)
   let top = height
   let bottom = -1
   let left = width
@@ -95,8 +108,9 @@ export function inkBounds(
       const i = (y * width + x) * 4
       if (isClear(pixels, i, background)) continue
       ink++
-      if (Math.min(channel(pixels, i), channel(pixels, i + 1), channel(pixels, i + 2)) > WHITE_CHANNEL) whiteInk++
-      if (Math.max(channel(pixels, i), channel(pixels, i + 1), channel(pixels, i + 2)) < BLACK_CHANNEL) blackInk++
+      const color = pixelColor(pixels, i)
+      if (Math.min(...color) > WHITE_CHANNEL) whiteInk++
+      if (Math.max(...color) < BLACK_CHANNEL) blackInk++
       if (y < top) top = y
       if (y > bottom) bottom = y
       if (x < left) left = x
@@ -122,15 +136,10 @@ export function readsOnDark(pixels: Uint8ClampedArray, width: number, bounds: In
       const i = (y * width + x) * 4
       if (isClear(pixels, i, bounds.background)) continue
       ink++
-      const color: [number, number, number] = [channel(pixels, i), channel(pixels, i + 1), channel(pixels, i + 2)]
-      if (luminanceContrast(rgbLuminance(color), tab) >= DARK_TAB_CONTRAST) readable++
+      if (luminanceContrast(rgbLuminance(pixelColor(pixels, i)), tab) >= DARK_TAB_CONTRAST) readable++
     }
   }
   return ink > 0 && readable / ink >= READABLE_SHARE
-}
-
-function isSvg(src: string) {
-  return /\.svg(?:[?#]|$)/i.test(src) || src.startsWith("data:image/svg")
 }
 
 export function loadImage(src: string) {
@@ -143,35 +152,27 @@ export function loadImage(src: string) {
   })
 }
 
-async function svgSize(src: string) {
-  try {
-    const text = await (await fetch(src)).text()
-    const svg = new DOMParser().parseFromString(text, "image/svg+xml").documentElement
-    const width = parseFloat(svg.getAttribute("width") ?? "")
-    const height = parseFloat(svg.getAttribute("height") ?? "")
-    if (width > 0 && height > 0 && !/%/.test(svg.getAttribute("width") ?? "")) return { width, height }
-    const box = (svg.getAttribute("viewBox") ?? "").trim().split(/[\s,]+/).map(Number)
-    const [, , boxWidth = 0, boxHeight = 0] = box
-    if (box.length === 4 && boxWidth > 0 && boxHeight > 0) return { width: boxWidth, height: boxHeight }
-  } catch {
-    return null
-  }
-  return null
+/**
+ * The size at which the check reads an image. A copy is read at its own size,
+ * because enlarging it adds pixels to read without adding detail.
+ */
+export function checkSize(width: number, height: number) {
+  const scale = Math.min(1, MAX_CHECK_HEIGHT / height)
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) }
 }
 
+/**
+ * Checks one version of a logo: its visible area, its shape and its tone, and
+ * a version with its solid background made clear. Each address is checked
+ * once and the result is reused.
+ */
 export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
   let pending = cache.get(logo.src)
   if (!pending) {
     pending = (async (): Promise<LogoAnalysis | null> => {
+      if (!logo.width || !logo.height) return null
       const image = await loadImage(logo.src)
-      const svg = isSvg(logo.src)
-      const natural = (svg ? await svgSize(logo.src) : null) ?? {
-        width: image.naturalWidth,
-        height: image.naturalHeight,
-      }
-      if (!natural.width || !natural.height) return null
-      const height = RASTER_HEIGHT
-      const width = Math.min(MAX_RASTER_WIDTH, Math.max(1, Math.round((natural.width / natural.height) * height)))
+      const { width, height } = checkSize(logo.width, logo.height)
       const canvas = document.createElement("canvas")
       canvas.width = width
       canvas.height = height
@@ -179,7 +180,7 @@ export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
       if (!context) return null
       context.drawImage(image, 0, 0, width, height)
       const pixels = context.getImageData(0, 0, width, height).data
-      const bounds = inkBounds(pixels, width, height, { solidBackground: !svg })
+      const bounds = inkBounds(pixels, width, height)
       if (!bounds) return null
       const inkWidth = bounds.right - bounds.left + 1
       const inkHeight = bounds.bottom - bounds.top + 1
