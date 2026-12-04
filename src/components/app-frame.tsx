@@ -34,11 +34,11 @@ export interface SchoolLogo {
    */
   background?: "light" | "dark"
   /**
-   * The image's width and height in pixels. The platform's web copy of an
+   * The image's width and height in pixels. The platform's small copy of an
    * uploaded logo comes with both. With them, the frame checks the version
-   * and sizes it so that a wide logo and a compact logo cover about the same
-   * area. A version without them is not checked, and shows at a fixed height
-   * when the frame has no checked version to show.
+   * and sizes it so that logos of different shapes appear with the same
+   * visual weight. A version without them is not checked, and shows at a
+   * fixed height when the frame has no checked version to show.
    */
   width?: number
   height?: number
@@ -53,7 +53,7 @@ export interface FrameSchool {
   /**
    * Every version of the school logo that the app has, in any order. The frame
    * checks each version that comes with a width and height, and sizes each one
-   * so that a wide logo and a compact logo cover about the same area. In each
+   * so that logos of different shapes appear with the same visual weight. In each
    * place, it shows the widest version that is still large enough to read, so
    * a one-line logo gives way to a stacked logo where space is short. The
    * full-color frame shows a white version, or turns another version white
