@@ -4,7 +4,7 @@ import { act, useState, type ReactElement } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { SidePanelLayout, type SidePanelLayoutProps } from "./side-panel-layout.js"
+import { LayoutWithSidePanel, type LayoutWithSidePanelProps } from "./layout-with-side-panel.js"
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean
@@ -44,28 +44,31 @@ afterEach(() => {
   wide = true
 })
 
-function render(props: Partial<SidePanelLayoutProps> = {}) {
+function render(props: Partial<LayoutWithSidePanelProps> = {}) {
   mount(
-    <SidePanelLayout panel={<p>Applicants waiting for review</p>} panelLabel="Review queue" {...props}>
-      <p>Transcript for Jordan Alvarez</p>
-    </SidePanelLayout>
+    <LayoutWithSidePanel
+      panel={<p>Applicants waiting for review</p>}
+      panelLabel="Review queue"
+      mainContent={<p>Transcript for Jordan Alvarez</p>}
+      {...props}
+    />
   )
 }
 
 const byslot = (slot: string) => document.querySelector<HTMLElement>(`[data-slot="${slot}"]`)
 const trigger = () => byslot("side-panel-trigger")
 const panel = () => byslot("side-panel")
-const main = () => byslot("side-panel-main")
+const main = () => byslot("main-content")
 const closeButton = () => document.querySelector<HTMLButtonElement>('[aria-label="Close Review queue"]')
 const settle = () => act(async () => new Promise((resolve) => setTimeout(resolve, 50)))
 
-describe("SidePanelLayout on a wide screen", () => {
+describe("LayoutWithSidePanel on a wide screen", () => {
   it("puts the panel beside the main content at the width that the resize handle sets", () => {
     render()
     expect(panel()!.tagName).toBe("ASIDE")
     expect(panel()!.className.split(" ")).toContain("w-(--side-panel-width)")
     expect(panel()!.textContent).toBe("Applicants waiting for review")
-    expect(byslot("side-panel-layout")!.className.split(" ")).toContain("flex-row")
+    expect(byslot("layout-with-side-panel")!.className.split(" ")).toContain("flex-row")
   })
 
   it("names the panel for screen readers", () => {
@@ -91,7 +94,7 @@ describe("SidePanelLayout on a wide screen", () => {
 
   it("puts the main content first in reading order", () => {
     render({ side: "start" })
-    const children = [...byslot("side-panel-layout")!.children]
+    const children = [...byslot("layout-with-side-panel")!.children]
     expect(children.indexOf(main()!)).toBeLessThan(children.indexOf(panel()!))
   })
 
@@ -103,24 +106,24 @@ describe("SidePanelLayout on a wide screen", () => {
 
   it("adds the classes that a page passes to the layout", () => {
     render({ className: "mt-8 gap-8" })
-    expect(byslot("side-panel-layout")!.className.split(" ")).toEqual(expect.arrayContaining(["mt-8", "gap-8"]))
+    expect(byslot("layout-with-side-panel")!.className.split(" ")).toEqual(expect.arrayContaining(["mt-8", "gap-8"]))
   })
 
   it("does not type check without a panel name", () => {
     // @ts-expect-error A panel must have a name.
-    const layout = <SidePanelLayout panel={<p>Queue</p>}>Details</SidePanelLayout>
+    const layout = <LayoutWithSidePanel panel={<p>Queue</p>} mainContent="Details" />
     expect(layout).toBeTruthy()
   })
 })
 
-describe("SidePanelLayout on a small screen", () => {
+describe("LayoutWithSidePanel on a small screen", () => {
   it("hides the panel behind a button above the main content, named for the panel", () => {
     wide = false
     render()
     expect(panel()).toBeNull()
     expect(trigger()!.textContent).toBe("Review queue")
     expect(main()!.textContent).toBe("Transcript for Jordan Alvarez")
-    const children = [...byslot("side-panel-layout")!.children]
+    const children = [...byslot("layout-with-side-panel")!.children]
     expect(children.indexOf(trigger()!)).toBeLessThan(children.indexOf(main()!))
   })
 
@@ -160,7 +163,7 @@ describe("SidePanelLayout on a small screen", () => {
     function Page() {
       const [open, setOpen] = useState(false)
       return (
-        <SidePanelLayout
+        <LayoutWithSidePanel
           panelLabel="Review queue"
           panelOpen={open}
           onPanelOpenChange={setOpen}
@@ -169,9 +172,8 @@ describe("SidePanelLayout on a small screen", () => {
               Jordan Alvarez
             </button>
           }
-        >
-          <p>Transcript</p>
-        </SidePanelLayout>
+          mainContent={<p>Transcript</p>}
+        />
       )
     }
     mount(<Page />)
@@ -240,13 +242,13 @@ function drag(from: number, to: number) {
   pointer("pointerup", to)
 }
 
-describe("SidePanelLayout resizing", () => {
+describe("LayoutWithSidePanel resizing", () => {
   it("opens the panel at its default width, inside its bounds", () => {
     render()
     expect(width()).toBe(384)
     expect(handle().getAttribute("aria-valuemin")).toBe("256")
     expect(handle().getAttribute("aria-valuemax")).toBe("576")
-    expect(panel()!.closest<HTMLElement>('[data-slot="side-panel-layout"]')!.style.getPropertyValue("--side-panel-width")).toBe(
+    expect(panel()!.closest<HTMLElement>('[data-slot="layout-with-side-panel"]')!.style.getPropertyValue("--side-panel-width")).toBe(
       "384px"
     )
   })
@@ -358,7 +360,7 @@ describe("SidePanelLayout resizing", () => {
 
   it("stops text selection on the page while a drag runs", () => {
     render({ side: "start" })
-    const layout = container.querySelector<HTMLElement>('[data-slot="side-panel-layout"]')!
+    const layout = container.querySelector<HTMLElement>('[data-slot="layout-with-side-panel"]')!
     pointer("pointerdown", 400)
     expect(layout.hasAttribute("data-resizing")).toBe(true)
     expect(layout.className).toContain("data-resizing:select-none")

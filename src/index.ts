@@ -40,4 +40,4 @@ export {
   type ContentColumnProps,
   type ContentColumnWidth,
 } from "./components/content-column.js"
-export { SidePanelLayout, type SidePanelLayoutProps } from "./components/side-panel-layout.js"
+export { LayoutWithSidePanel, type LayoutWithSidePanelProps } from "./components/layout-with-side-panel.js"

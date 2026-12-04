@@ -42,8 +42,8 @@ function useWideScreen() {
   )
 }
 
-/** Props for {@link SidePanelLayout}. */
-export type SidePanelLayoutProps = Omit<ComponentProps<"div">, "children"> & {
+/** Props for {@link LayoutWithSidePanel}. */
+export type LayoutWithSidePanelProps = Omit<ComponentProps<"div">, "children"> & {
   /** What the panel holds, such as a list that picks what the main content shows. */
   panel: ReactNode
   /** A short name for the panel. Screen readers announce it, and the button that opens the panel on a small screen shows it. */
@@ -59,7 +59,7 @@ export type SidePanelLayoutProps = Omit<ComponentProps<"div">, "children"> & {
   /** Called when the panel's drawer opens or closes on a small screen. */
   onPanelOpenChange?: (open: boolean) => void
   /** The main content. */
-  children: ReactNode
+  mainContent: ReactNode
 }
 
 /**
@@ -81,13 +81,17 @@ export type SidePanelLayoutProps = Omit<ComponentProps<"div">, "children"> & {
  * @example
  * ```tsx
  * <ContentColumn width="full">
- *   <SidePanelLayout side="start" panelLabel="Applicants" panel={<ApplicantList />} className="gap-6">
- *     <ApplicantDetails />
- *   </SidePanelLayout>
+ *   <LayoutWithSidePanel
+ *     side="start"
+ *     panelLabel="Applicants"
+ *     panel={<ApplicantList />}
+ *     mainContent={<ApplicantDetails />}
+ *     className="gap-6"
+ *   />
  * </ContentColumn>
  * ```
  */
-export function SidePanelLayout({
+export function LayoutWithSidePanel({
   panel,
   panelLabel,
   side = "end",
@@ -95,9 +99,9 @@ export function SidePanelLayout({
   onPanelOpenChange,
   className,
   style,
-  children,
+  mainContent,
   ...props
-}: SidePanelLayoutProps) {
+}: LayoutWithSidePanelProps) {
   const wide = useWideScreen()
   const panelId = useId()
   const [width, setWidth] = useState(DEFAULT_WIDTH)
@@ -149,14 +153,14 @@ export function SidePanelLayout({
   if (wide) {
     return (
       <div
-        data-slot="side-panel-layout"
+        data-slot="layout-with-side-panel"
         data-resizing={resizing ? "" : undefined}
         className={cn("group/layout flex flex-row items-start data-resizing:select-none", className)}
         style={{ ...style, "--side-panel-width": `${width}px` } as CSSProperties}
         {...props}
       >
-        <div data-slot="side-panel-main" className={cn("min-w-0 flex-1", side === "start" ? "order-3" : "order-1")}>
-          {children}
+        <div data-slot="main-content" className={cn("min-w-0 flex-1", side === "start" ? "order-3" : "order-1")}>
+          {mainContent}
         </div>
         <div
           role="separator"
@@ -204,7 +208,7 @@ export function SidePanelLayout({
 
   const fromStart = side === "start"
   return (
-    <div data-slot="side-panel-layout" className={cn("flex flex-col", className)} style={style} {...props}>
+    <div data-slot="layout-with-side-panel" className={cn("flex flex-col", className)} style={style} {...props}>
       <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection={fromStart ? "left" : "right"}>
         <Drawer.Trigger
           data-slot="side-panel-trigger"
@@ -239,8 +243,8 @@ export function SidePanelLayout({
           </Drawer.Viewport>
         </Drawer.Portal>
       </Drawer.Root>
-      <div data-slot="side-panel-main" className="min-w-0">
-        {children}
+      <div data-slot="main-content" className="min-w-0">
+        {mainContent}
       </div>
     </div>
   )
