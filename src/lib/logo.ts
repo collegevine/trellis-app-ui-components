@@ -46,10 +46,10 @@ export interface LogoSize {
   height: number
   /**
    * Whether the logo fits into the space allotted for the logo in this place.
-   * Specifically, whether the logo's height is at least the minimum height and
-   * its width is at most the maximum width of that space. A very wide logo that
-   * had to shrink below the minimum height does not fit, so another version
-   * reads better.
+   * Specifically, whether the logo's height is at least the preferred minimum
+   * height and its width is at most the maximum width of that space. A very
+   * wide logo that had to shrink below the preferred minimum height does not
+   * fit, so another version reads better.
    */
   fits: boolean
 }
