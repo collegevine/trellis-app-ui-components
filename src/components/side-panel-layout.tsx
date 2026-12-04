@@ -40,7 +40,7 @@ export type SidePanelLayoutProps = Omit<ComponentProps<"div">, "children"> & {
   /** Called when the panel's drawer opens or closes on a small screen. */
   onPanelOpenChange?: (open: boolean) => void
   /** The main content. */
-  children: ReactNode
+  mainContent: ReactNode
 }
 
 /**
@@ -58,9 +58,13 @@ export type SidePanelLayoutProps = Omit<ComponentProps<"div">, "children"> & {
  * @example
  * ```tsx
  * <ContentColumn width="full">
- *   <SidePanelLayout side="start" panelLabel="Applicants" panel={<ApplicantList />} className="gap-6">
- *     <ApplicantDetails />
- *   </SidePanelLayout>
+ *   <SidePanelLayout
+ *     side="start"
+ *     panelLabel="Applicants"
+ *     panel={<ApplicantList />}
+ *     mainContent={<ApplicantDetails />}
+ *     className="gap-6"
+ *   />
  * </ContentColumn>
  * ```
  */
@@ -71,7 +75,7 @@ export function SidePanelLayout({
   panelOpen,
   onPanelOpenChange,
   className,
-  children,
+  mainContent,
   ...props
 }: SidePanelLayoutProps) {
   const wide = useWideScreen()
@@ -90,7 +94,7 @@ export function SidePanelLayout({
     return (
       <div data-slot="side-panel-layout" className={cn("flex flex-row items-start", className)} {...props}>
         <div data-slot="side-panel-main" className={cn("min-w-0 flex-1", side === "start" ? "order-3" : "order-1")}>
-          {children}
+          {mainContent}
         </div>
         <aside
           aria-label={panelLabel}
@@ -141,7 +145,7 @@ export function SidePanelLayout({
         </Drawer.Portal>
       </Drawer.Root>
       <div data-slot="side-panel-main" className="min-w-0">
-        {children}
+        {mainContent}
       </div>
     </div>
   )

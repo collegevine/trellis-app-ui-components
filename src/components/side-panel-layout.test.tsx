@@ -46,9 +46,12 @@ afterEach(() => {
 
 function render(props: Partial<SidePanelLayoutProps> = {}) {
   mount(
-    <SidePanelLayout panel={<p>Applicants waiting for review</p>} panelLabel="Review queue" {...props}>
-      <p>Transcript for Jordan Alvarez</p>
-    </SidePanelLayout>
+    <SidePanelLayout
+      panel={<p>Applicants waiting for review</p>}
+      panelLabel="Review queue"
+      mainContent={<p>Transcript for Jordan Alvarez</p>}
+      {...props}
+    />
   )
 }
 
@@ -107,7 +110,7 @@ describe("SidePanelLayout on a wide screen", () => {
 
   it("does not type check without a panel name", () => {
     // @ts-expect-error A panel must have a name.
-    const layout = <SidePanelLayout panel={<p>Queue</p>}>Details</SidePanelLayout>
+    const layout = <SidePanelLayout panel={<p>Queue</p>} mainContent="Details" />
     expect(layout).toBeTruthy()
   })
 })
@@ -168,9 +171,8 @@ describe("SidePanelLayout on a small screen", () => {
               Jordan Alvarez
             </button>
           }
-        >
-          <p>Transcript</p>
-        </SidePanelLayout>
+          mainContent={<p>Transcript</p>}
+        />
       )
     }
     mount(<Page />)
