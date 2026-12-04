@@ -32,8 +32,7 @@ const WHITE_CHANNEL = 180
 const WHITE_SHARE = 0.5
 const BLACK_CHANNEL = 80
 const BLACK_SHARE = 0.7
-const RASTER_HEIGHT = 400
-const MAX_RASTER_WIDTH = 8000
+const MAX_CHECK_HEIGHT = 400
 const cache = new Map<string, Promise<LogoAnalysis | null>>()
 
 function channel(pixels: Uint8ClampedArray, i: number) {
@@ -66,13 +65,8 @@ function clearBackground(pixels: Uint8ClampedArray, background: [number, number,
   }
 }
 
-export function inkBounds(
-  pixels: Uint8ClampedArray,
-  width: number,
-  height: number,
-  { solidBackground }: { solidBackground: boolean }
-): InkBounds | null {
-  const background = solidBackground ? solidCorner(pixels, width, height) : null
+export function inkBounds(pixels: Uint8ClampedArray, width: number, height: number): InkBounds | null {
+  const background = solidCorner(pixels, width, height)
   let top = height
   let bottom = -1
   let left = width
@@ -100,10 +94,6 @@ export function inkBounds(
   return { left, top, right, bottom, background, tone }
 }
 
-function isSvg(src: string) {
-  return /\.svg(?:[?#]|$)/i.test(src) || src.startsWith("data:image/svg")
-}
-
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image()
@@ -114,35 +104,18 @@ function loadImage(src: string) {
   })
 }
 
-async function svgSize(src: string) {
-  try {
-    const text = await (await fetch(src)).text()
-    const svg = new DOMParser().parseFromString(text, "image/svg+xml").documentElement
-    const width = parseFloat(svg.getAttribute("width") ?? "")
-    const height = parseFloat(svg.getAttribute("height") ?? "")
-    if (width > 0 && height > 0 && !/%/.test(svg.getAttribute("width") ?? "")) return { width, height }
-    const box = (svg.getAttribute("viewBox") ?? "").trim().split(/[\s,]+/).map(Number)
-    const [, , boxWidth = 0, boxHeight = 0] = box
-    if (box.length === 4 && boxWidth > 0 && boxHeight > 0) return { width: boxWidth, height: boxHeight }
-  } catch {
-    return null
-  }
-  return null
+export function checkSize(width: number, height: number) {
+  const scale = Math.min(1, MAX_CHECK_HEIGHT / height)
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) }
 }
 
 export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
   let pending = cache.get(logo.src)
   if (!pending) {
     pending = (async (): Promise<LogoAnalysis | null> => {
+      if (!logo.width || !logo.height) return null
       const image = await loadImage(logo.src)
-      const svg = isSvg(logo.src)
-      const natural = (svg ? await svgSize(logo.src) : null) ?? {
-        width: image.naturalWidth,
-        height: image.naturalHeight,
-      }
-      if (!natural.width || !natural.height) return null
-      const height = RASTER_HEIGHT
-      const width = Math.min(MAX_RASTER_WIDTH, Math.max(1, Math.round((natural.width / natural.height) * height)))
+      const { width, height } = checkSize(logo.width, logo.height)
       const canvas = document.createElement("canvas")
       canvas.width = width
       canvas.height = height
@@ -150,7 +123,7 @@ export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
       if (!context) return null
       context.drawImage(image, 0, 0, width, height)
       const pixels = context.getImageData(0, 0, width, height).data
-      const bounds = inkBounds(pixels, width, height, { solidBackground: !svg })
+      const bounds = inkBounds(pixels, width, height)
       if (!bounds) return null
       const inkWidth = bounds.right - bounds.left + 1
       const inkHeight = bounds.bottom - bounds.top + 1
