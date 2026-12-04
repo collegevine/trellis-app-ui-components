@@ -30,10 +30,10 @@ export interface LogoAnalysis {
 const CLEAR_ALPHA = 12
 /** How close a pixel's color must be to a solid background, summed over red, green and blue, to count as background. It absorbs compression noise. */
 const BACKGROUND_DISTANCE = 36
-/** A logo reads as white when at least WHITE_SHARE of its visible pixels have every color value above WHITE_CHANNEL. */
+/** The check considers a logo white when at least WHITE_SHARE of its visible pixels have every color value above WHITE_CHANNEL. */
 const WHITE_CHANNEL = 180
 const WHITE_SHARE = 0.5
-/** A logo reads as black when at least BLACK_SHARE of its visible pixels have every color value below BLACK_CHANNEL. */
+/** The check considers a logo black when at least BLACK_SHARE of its visible pixels have every color value below BLACK_CHANNEL. */
 const BLACK_CHANNEL = 80
 const BLACK_SHARE = 0.7
 /** The tallest image that the check reads. The platform's copies are this tall or shorter. */
@@ -56,9 +56,10 @@ function colorDistance(pixels: Uint8ClampedArray, i: number, color: Rgb) {
 }
 
 /**
- * The background color of a file saved on a solid box, such as a JPEG. Such a
- * file has the same opaque color in all four corners. A logo that runs into a
- * corner does not, so a color it shares with the edges stays part of the logo.
+ * The background color of a file with a solid background, such as a JPEG.
+ * Such a file has the same opaque color in all four corners. If the logo
+ * touches a corner, the corners' colors won't all match, so the check
+ * determines that none of the logo's colors are background colors.
  */
 function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): Rgb | null {
   const corners = [0, width - 1, (height - 1) * width, height * width - 1].map((p) => p * 4)
@@ -72,7 +73,7 @@ function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): 
   return same ? color : null
 }
 
-/** Makes a solid background clear, so a logo saved on a white box sits directly on a colored bar. */
+/** Makes a solid background clear, so a logo with a white background sits directly on a colored background. */
 function clearBackground(pixels: Uint8ClampedArray, background: Rgb) {
   for (let i = 0; i < pixels.length; i += 4) {
     if (colorDistance(pixels, i, background) <= BACKGROUND_DISTANCE) pixels[i + 3] = 0
@@ -80,9 +81,9 @@ function clearBackground(pixels: Uint8ClampedArray, background: Rgb) {
 }
 
 /**
- * The visible part of the logo, and whether it reads as white, black or in
- * color. The tone decides where a version can show: a white logo never lands
- * on a light bar.
+ * The visible part of the logo, and whether the check considers it white,
+ * black or in color. The tone decides where a version can appear: a white
+ * logo never lands on a light background.
  */
 export function inkBounds(pixels: Uint8ClampedArray, width: number, height: number): InkBounds | null {
   const background = solidCorner(pixels, width, height)
@@ -126,7 +127,8 @@ export function loadImage(src: string) {
 
 /**
  * The size at which the check reads an image. A copy is read at its own size,
- * because enlarging it adds pixels to read without adding detail.
+ * because enlarging it adds pixels that the check must read without adding
+ * detail to the image.
  */
 export function checkSize(width: number, height: number) {
   const scale = Math.min(1, MAX_CHECK_HEIGHT / height)
@@ -134,9 +136,21 @@ export function checkSize(width: number, height: number) {
 }
 
 /**
- * Checks one version of a logo: its visible area, its shape and its tone, and
- * a version with its solid background made clear. Each address is checked
- * once and the result is reused.
+ * Runs the whole check on one version of the logo and returns four results:
+ *
+ * - The visible area: where the logo sits inside the image, as fractions of
+ *   its width and height. The frame uses it to cut away any padding that is
+ *   left.
+ * - The shape: the visible area's width divided by its height. The sizing
+ *   uses it to give wide and compact logos equal weight, and the version
+ *   picker uses it to choose a one-line or a stacked logo.
+ * - The tone: white, black or in color. The picker uses it so that a white
+ *   logo never appears on a light background.
+ * - A clean version: only for a logo with a solid background, a new image
+ *   with that background made clear. The frame shows it instead of the
+ *   original.
+ *
+ * It checks each address once and reuses the result.
  */
 export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
   let pending = cache.get(logo.src)
