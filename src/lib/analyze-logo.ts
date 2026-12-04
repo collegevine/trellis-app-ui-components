@@ -7,7 +7,7 @@ export interface InkBounds {
   top: number
   right: number
   bottom: number
-  background: [number, number, number] | null
+  background: Rgb | null
   tone: LogoTone
 }
 
@@ -35,33 +35,36 @@ const BLACK_SHARE = 0.7
 const MAX_CHECK_HEIGHT = 400
 const cache = new Map<string, Promise<LogoAnalysis | null>>()
 
-function channel(pixels: Uint8ClampedArray, i: number) {
-  return pixels[i] ?? 0
+type Rgb = [number, number, number]
+
+function pixelColor(pixels: Uint8ClampedArray, i: number): Rgb {
+  return [pixels[i] ?? 0, pixels[i + 1] ?? 0, pixels[i + 2] ?? 0]
 }
 
-function distance(pixels: Uint8ClampedArray, i: number, color: [number, number, number]) {
-  return (
-    Math.abs(channel(pixels, i) - color[0]) +
-    Math.abs(channel(pixels, i + 1) - color[1]) +
-    Math.abs(channel(pixels, i + 2) - color[2])
-  )
+function pixelOpacity(pixels: Uint8ClampedArray, i: number) {
+  return pixels[i + 3] ?? 0
 }
 
-function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): [number, number, number] | null {
+function colorDistance(pixels: Uint8ClampedArray, i: number, color: Rgb) {
+  const [red, green, blue] = pixelColor(pixels, i)
+  return Math.abs(red - color[0]) + Math.abs(green - color[1]) + Math.abs(blue - color[2])
+}
+
+function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): Rgb | null {
   const corners = [0, width - 1, (height - 1) * width, height * width - 1].map((p) => p * 4)
   const first = corners[0] ?? 0
-  const color: [number, number, number] = [channel(pixels, first), channel(pixels, first + 1), channel(pixels, first + 2)]
+  const color = pixelColor(pixels, first)
   const same = corners.every(
     (i) =>
-      channel(pixels, i + 3) > 200 &&
-      distance(pixels, i, color) + Math.abs(channel(pixels, i + 3) - channel(pixels, first + 3)) < 24
+      pixelOpacity(pixels, i) > 200 &&
+      colorDistance(pixels, i, color) + Math.abs(pixelOpacity(pixels, i) - pixelOpacity(pixels, first)) < 24
   )
   return same ? color : null
 }
 
-function clearBackground(pixels: Uint8ClampedArray, background: [number, number, number]) {
+function clearBackground(pixels: Uint8ClampedArray, background: Rgb) {
   for (let i = 0; i < pixels.length; i += 4) {
-    if (distance(pixels, i, background) <= BACKGROUND_DISTANCE) pixels[i + 3] = 0
+    if (colorDistance(pixels, i, background) <= BACKGROUND_DISTANCE) pixels[i + 3] = 0
   }
 }
 
@@ -77,11 +80,12 @@ export function inkBounds(pixels: Uint8ClampedArray, width: number, height: numb
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4
-      if (channel(pixels, i + 3) <= CLEAR_ALPHA) continue
-      if (background && distance(pixels, i, background) <= BACKGROUND_DISTANCE) continue
+      if (pixelOpacity(pixels, i) <= CLEAR_ALPHA) continue
+      if (background && colorDistance(pixels, i, background) <= BACKGROUND_DISTANCE) continue
       ink++
-      if (Math.min(channel(pixels, i), channel(pixels, i + 1), channel(pixels, i + 2)) > WHITE_CHANNEL) whiteInk++
-      if (Math.max(channel(pixels, i), channel(pixels, i + 1), channel(pixels, i + 2)) < BLACK_CHANNEL) blackInk++
+      const color = pixelColor(pixels, i)
+      if (Math.min(...color) > WHITE_CHANNEL) whiteInk++
+      if (Math.max(...color) < BLACK_CHANNEL) blackInk++
       if (y < top) top = y
       if (y > bottom) bottom = y
       if (x < left) left = x
