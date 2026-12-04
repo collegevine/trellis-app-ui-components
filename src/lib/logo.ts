@@ -10,11 +10,29 @@ export interface LogoSpace {
    * logo gets more height to compensate for their width.
    */
   area: number
-  /** The minimum height at which a logo still reads. */
+  /**
+   * This is the height below which a logo gets hard to read, based on design
+   * judgment. The logo sizing logic keeps a logo at this height or taller in
+   * most cases. The exception is a logo so wide that keeping it at this height
+   * would make it wider than the maximum width. A logo that is too wide can
+   * push its sibling elements out of their row or run past the edge of its
+   * container, but a logo that is too short only gets harder to read, so the
+   * maximum width matters more. Therefore, in that case, the logo's width
+   * adheres to the maximum width, which causes the logo's height to drop below
+   * this preferred minimum height.
+   */
   preferredMinHeight: number
-  /** The maximum height, so that a square seal does not crowd the bar. */
+  /**
+   * The maximum height of a logo. It ensures that a narrow logo, such as a
+   * seal or a logo with elements stacked vertically, does not crowd the top
+   * and bottom edges of its container.
+   */
   maxHeight: number
-  /** The maximum width, so that a long wordmark leaves room for the rest of the bar. */
+  /**
+   * The maximum width of a logo. It ensures that a wide logo, such as a long
+   * wordmark, does not push its sibling elements out of their row or run past
+   * the edge of its container.
+   */
   maxWidth: number
 }
 
@@ -25,8 +43,9 @@ export interface LogoSize {
 
 /**
  * Sizes a logo with the given width-to-height ratio to cover the area of the
- * space, within its minimum and maximum heights. A logo so wide that it would
- * pass the maximum width shrinks to that width, even below the minimum height.
+ * space, within its preferred minimum height and its maximum height. A logo so
+ * wide that it would pass the maximum width shrinks to that width, even below
+ * the preferred minimum height.
  */
 export function logoSize(ratio: number, space: LogoSpace): LogoSize {
   const ideal = Math.sqrt(space.area / ratio)
