@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import type { LogoAnalysis, LogoTone } from "./analyze-logo.js"
 import { logoSize, pickBestLogoVersionForFrame, type LogoSpace } from "./logo.js"
 
-const topEdge: LogoSpace = { area: 28 * 28 * 5, minHeight: 16, maxHeight: 36, maxWidth: 240 }
+const topEdge: LogoSpace = { area: 28 * 28 * 5, preferredMinHeight: 16, maxHeight: 36, maxWidth: 240 }
 
 function analysis(src: string, ratio: number, tone: LogoTone = "color"): LogoAnalysis {
   return { logo: { src }, ratio, tone, readsOnDark: false, crop: { x: 0, y: 0, width: 1, height: 1 }, cleanSrc: null }
@@ -24,7 +24,7 @@ describe("logoSize", () => {
   it("shrinks a very wide logo to the width of the space, even below the smallest height", () => {
     const size = logoSize(22, topEdge)
     expect(size.width).toBeLessThanOrEqual(topEdge.maxWidth)
-    expect(size.height).toBeLessThan(topEdge.minHeight)
+    expect(size.height).toBeLessThan(topEdge.preferredMinHeight)
     expect(size.fits).toBe(false)
   })
 
