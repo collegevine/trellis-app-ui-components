@@ -109,10 +109,19 @@ export type AppFrameProps = AppFrameBrand & {
 const WHITE_LOGO = "brightness(0) invert(1)"
 const BLACK_LOGO = "brightness(0)"
 
-const TOP_EDGE: LogoSpace = { area: 3920, minHeight: 16, maxHeight: 32, maxWidth: 280 }
-const LEFT_NAV: LogoSpace = { area: 3920, minHeight: 16, maxHeight: 32, maxWidth: 192 }
-const PHONE_BAR: LogoSpace = { area: 3920, minHeight: 16, maxHeight: 32, maxWidth: 220 }
-const ABOVE_PAGE: LogoSpace = { area: 5120, minHeight: 18, maxHeight: 44, maxWidth: 320 }
+/**
+ * The space for the logo in each place where the frame shows it. The preferred
+ * minimum heights and the maximum heights are based on the vertical space in
+ * each place and on design judgment. In the left nav, the maximum width is the
+ * width of the nav without its padding. In the header, the bar on mobile and
+ * the area above the page, the maximum widths are based on design judgment
+ * about how much width the logo can take and still leave room for its sibling
+ * elements.
+ */
+const TOP_EDGE: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 280 }
+const LEFT_NAV: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 192 }
+const PHONE_BAR: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 220 }
+const ABOVE_PAGE: LogoSpace = { area: 5120, preferredMinHeight: 18, maxHeight: 44, maxWidth: 320 }
 
 type LogoAnalyses = Map<string, LogoAnalysis | null>
 
