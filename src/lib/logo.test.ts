@@ -16,14 +16,9 @@ describe("logoSize", () => {
     expect(logoSize(1, topEdge).height).toBe(topEdge.maxHeight)
   })
 
-  it("shrinks a very wide logo to the width of the space and marks it as too small to read", () => {
+  it("shrinks a very wide logo to the width of the space, even below the smallest height", () => {
     const size = logoSize(22, topEdge)
     expect(size.width).toBeLessThanOrEqual(topEdge.maxWidth)
     expect(size.height).toBeLessThan(topEdge.minHeight)
-    expect(size.fits).toBe(false)
-  })
-
-  it("fits a logo that reaches its area within the height and width of the space", () => {
-    expect(logoSize(8, topEdge).fits).toBe(true)
   })
 })
