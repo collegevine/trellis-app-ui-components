@@ -36,7 +36,7 @@ const WHITE_SHARE = 0.5
 /** The check considers a logo black when at least BLACK_SHARE of its visible pixels have every color value below BLACK_CHANNEL. */
 const BLACK_CHANNEL = 80
 const BLACK_SHARE = 0.7
-/** The tallest image that the check reads. The platform's copies are this tall or shorter. */
+/** The tallest image that the check reads. The platform's small copies of logos are this tall or shorter. */
 const MAX_CHECK_HEIGHT = 400
 const cache = new Map<string, Promise<LogoAnalysis | null>>()
 
@@ -142,8 +142,8 @@ export function checkSize(width: number, height: number) {
  *   its width and height. The frame uses it to cut away any padding that is
  *   left.
  * - The shape: the visible area's width divided by its height. The sizing
- *   uses it to give wide and compact logos equal weight, and the version
- *   picker uses it to choose a one-line or a stacked logo.
+ *   uses it to give logos of different shapes the same visual weight, and the
+ *   version picker uses it to choose a one-line or a stacked logo.
  * - The tone: white, black or in color. The picker uses it so that a white
  *   logo never appears on a light background.
  * - A clean version: only for a logo with a solid background, a new image
