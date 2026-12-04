@@ -1,12 +1,13 @@
 /**
- * The room for a school logo in one place in the app frame, in pixels.
+ * The space for a school logo in one place in the app frame, in pixels.
  */
 export interface LogoSpace {
   /**
-   * The area, in square pixels, that every logo covers in this place. It makes
-   * logos of different shapes appear with the same visual weight, i.e. the
-   * same visual prominence or heaviness. For example, a wide logo gets less
-   * height and a narrow logo gets more height.
+   * The target area, in square pixels, for every logo to take up when it is
+   * displayed in this place. The goal is to ensure consistency in the visual
+   * weight, i.e. the visual prominence or heaviness, of different logos across
+   * schools and apps. For example, a wide logo gets less height and a narrow
+   * logo gets more height to compensate for their width.
    */
   area: number
   /** The minimum height at which a logo still reads. */
