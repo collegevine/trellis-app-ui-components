@@ -56,7 +56,16 @@ export function logoSize(ratio: number, space: LogoSpace): LogoSize {
   }
 }
 
-export function pickLogo(versions: LogoAnalysis[], space: LogoSpace, look: LogoLook): LogoChoice | null {
+/**
+ * Picks the version of the school logo to show in one place of the app frame.
+ * It first keeps the versions whose tone suits the frame's look: a white
+ * version on the full-color frame, and a color or black version elsewhere.
+ * When no version suits, it takes another version and marks it to be recolored.
+ * Among the versions it keeps, it shows the widest one that still fits the
+ * space, so a one-line logo gives way to a stacked logo where space is short.
+ * When none fits, it shows the one that comes out tallest.
+ */
+export function pickBestLogoVersionForFrame(versions: LogoAnalysis[], space: LogoSpace, look: LogoLook): LogoChoice | null {
   if (versions.length === 0) return null
   const withTone = (tone: LogoTone) => versions.filter((v) => v.tone === tone)
   const preferred =

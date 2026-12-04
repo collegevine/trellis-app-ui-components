@@ -10,7 +10,7 @@ import {
   type BrandingStep,
   type FrameColors,
 } from "../lib/branding.js"
-import { logoSize, pickLogo, type LogoSpace } from "../lib/logo.js"
+import { logoSize, pickBestLogoVersionForFrame, type LogoSpace } from "../lib/logo.js"
 import { analyzeLogo, type LogoAnalysis } from "../lib/analyze-logo.js"
 import { cn } from "../lib/utils.js"
 
@@ -158,7 +158,7 @@ function Logo({
         return analysis ? [analysis] : []
       })
     : []
-  const choice = pickLogo(versions, space, look)
+  const choice = pickBestLogoVersionForFrame(versions, space, look)
   const fallback = school.logos[0]
   const logo = choice?.logo ?? fallback
   if (!logo) return null
