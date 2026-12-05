@@ -10,7 +10,7 @@ import {
   type BrandingStep,
   type FrameColors,
 } from "../lib/branding.js"
-import { logoSize, type LogoSpace } from "../lib/logo.js"
+import { calculateLogoDisplaySize, type LogoSpace } from "../lib/logo.js"
 import { cn } from "../lib/utils.js"
 
 /** One version of a school logo, such as the one-line logo, the stacked logo or the white logo. */
@@ -126,7 +126,7 @@ function Logo({ school, look, space }: { school: FrameSchool; look: FrameColors[
   if (!logo) return null
   const filter = look === "white" ? WHITE_LOGO : look === "black" ? BLACK_LOGO : undefined
   const name = logo.showsName ? null : <span className="truncate text-sm font-semibold">{school.name}</span>
-  const size = logo.width && logo.height ? logoSize(logo.width / logo.height, space) : null
+  const size = logo.width && logo.height ? calculateLogoDisplaySize(logo.width / logo.height, space) : null
   return (
     <span className="flex min-w-0 items-center gap-2.5">
       <img

@@ -47,7 +47,7 @@ export interface LogoSize {
  * wide that it would pass the maximum width shrinks to that width, even below
  * the preferred minimum height.
  */
-export function logoSize(ratio: number, space: LogoSpace): LogoSize {
+export function calculateLogoDisplaySize(ratio: number, space: LogoSpace): LogoSize {
   const ideal = Math.sqrt(space.area / ratio)
   let height = Math.min(space.maxHeight, Math.max(space.preferredMinHeight, ideal))
   if (height * ratio > space.maxWidth) height = space.maxWidth / ratio
