@@ -10,7 +10,8 @@ import {
   type BrandingStep,
   type FrameColors,
 } from "../lib/branding.js"
-import { calculateLogoDisplaySize, type LogoSpace } from "../lib/logo.js"
+import { calculateLogoDisplaySize, pickBestLogoVersionForFrame, type LogoSpace } from "../lib/logo.js"
+import { analyzeLogo, type LogoAnalysis } from "../lib/analyze-logo.js"
 import { cn } from "../lib/utils.js"
 
 /** One version of a school logo, such as the one-line logo, the stacked logo or the white logo. */
@@ -22,6 +23,13 @@ export interface SchoolLogo {
    * The frame then leaves out the name next to the logo.
    */
   showsName?: boolean
+  /**
+   * The image's width and height in pixels. The platform's small copy of an
+   * uploaded logo comes with both. With them, the frame checks the version
+   * and sizes it so that logos of different shapes appear with the same
+   * visual weight. A version without them is not checked, and shows at a
+   * fixed height when the frame has no checked version to show.
+   */
   width?: number
   height?: number
 }
@@ -33,9 +41,13 @@ export interface FrameSchool {
   /** The school's primary color, as a hex value. */
   primaryColor: string
   /**
-   * Every version of the school logo that the app has. The frame shows the
-   * first one, sized by its width and height when it has them. The full-color
-   * frame turns it white, or black when the school color is light.
+   * Every version of the school logo that the app has, in any order. The frame
+   * checks each version that comes with a width and height, and sizes each one
+   * so that logos of different shapes appear with the same visual weight. In each
+   * place, it shows the widest version that is still large enough to read, so
+   * a one-line logo gives way to a stacked logo where space is short. The
+   * full-color frame shows a white version, or turns another version white
+   * when there is none.
    */
   logos: SchoolLogo[]
 }
@@ -115,21 +127,89 @@ const LEFT_NAV: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32,
 const PHONE_BAR: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 220 }
 const ABOVE_PAGE: LogoSpace = { area: 5120, preferredMinHeight: 18, maxHeight: 44, maxWidth: 320 }
 
-function Logo({ school, look, space }: { school: FrameSchool; look: FrameColors["logo"]; space: LogoSpace }) {
-  const logo = school.logos[0]
+type LogoAnalyses = Map<string, LogoAnalysis | null>
+
+const NO_ANALYSES: LogoAnalyses = new Map()
+
+function hasSize(logo: SchoolLogo) {
+  return Boolean(logo.width && logo.height)
+}
+
+function useLogoAnalyses(logos: SchoolLogo[]): LogoAnalyses | null {
+  const sized = logos.filter(hasSize)
+  const key = sized.map((logo) => logo.src).join("\n")
+  const [analyses, setAnalyses] = useState<{ key: string; value: LogoAnalyses } | null>(null)
+  useEffect(() => {
+    if (sized.length === 0) return
+    let current = true
+    Promise.all(sized.map((logo) => analyzeLogo(logo))).then((results) => {
+      if (!current) return
+      setAnalyses({ key, value: new Map(sized.map((logo, i) => [logo.src, results[i] ?? null])) })
+    })
+    return () => {
+      current = false
+    }
+  }, [key])
+  if (sized.length === 0) return NO_ANALYSES
+  return analyses?.key === key ? analyses.value : null
+}
+
+function Logo({
+  school,
+  look,
+  space,
+  analyses,
+}: {
+  school: FrameSchool
+  look: FrameColors["logo"]
+  space: LogoSpace
+  analyses: LogoAnalyses | null
+}) {
+  const versions = analyses
+    ? school.logos.flatMap((logo) => {
+        const analysis = analyses.get(logo.src)
+        return analysis ? [analysis] : []
+      })
+    : []
+  const choice = pickBestLogoVersionForFrame(versions, space, look)
+  const fallback = school.logos[0]
+  const logo = choice?.logo ?? fallback
   if (!logo) return null
-  const filter = look === "white" ? WHITE_LOGO : look === "black" ? BLACK_LOGO : undefined
+  const recolor = choice ? choice.recolor : look !== "original"
+  const filter = recolor ? (look === "white" ? WHITE_LOGO : BLACK_LOGO) : undefined
   const name = logo.showsName ? null : <span className="truncate text-sm font-semibold">{school.name}</span>
-  const size = logo.width && logo.height ? calculateLogoDisplaySize(logo.width / logo.height, space) : null
+  if (!choice) {
+    const size = logo.width && logo.height ? calculateLogoDisplaySize(logo.width / logo.height, space) : null
+    return (
+      <span className="flex min-w-0 items-center gap-2.5">
+        <img
+          data-slot="app-frame-logo"
+          src={logo.src}
+          alt={`${school.name} logo`}
+          className={size ? "shrink-0" : "h-7 w-auto shrink-0"}
+          style={{
+            ...(size ? { width: size.width, height: size.height } : {}),
+            filter,
+            visibility: analyses ? undefined : "hidden",
+          }}
+        />
+        {name}
+      </span>
+    )
+  }
+  const { width, height } = choice.size
+  const image = (
+    <img
+      data-slot="app-frame-logo"
+      src={choice.analysis.cleanSrc ?? logo.src}
+      alt={`${school.name} logo`}
+      className="block shrink-0"
+      style={{ width, height, filter }}
+    />
+  )
   return (
     <span className="flex min-w-0 items-center gap-2.5">
-      <img
-        data-slot="app-frame-logo"
-        src={logo.src}
-        alt={`${school.name} logo`}
-        className={size ? "shrink-0" : "h-7 w-auto shrink-0"}
-        style={size ? { width: size.width, height: size.height, filter } : { filter }}
-      />
+      {image}
       {name}
     </span>
   )
@@ -170,7 +250,7 @@ function Logo({ school, look, space }: { school: FrameSchool; look: FrameColors[
  * @example
  * ```tsx
  * <AppFrame
- *   school={{ name: "Northfield University", primaryColor: brand.primaryColor, logos: brand.logos }}
+ *   school={{ name: "Monza University", primaryColor: brand.primaryColor, logos: brand.logos }}
  *   step={defaultBrandingStep("staff")}
  *   appName="Admissions dashboard"
  *   nav={
@@ -215,8 +295,9 @@ export function AppFrame({
 
   const colors = school ? frameColors(school.primaryColor, step) : unbrandedFrameColors()
   const hasLogo = Boolean(school && school.logos.length > 0)
+  const analyses = useLogoAnalyses(school?.logos ?? [])
   const logoIn = (space: LogoSpace, look: FrameColors["logo"] = colors.logo) =>
-    school ? <Logo school={school} look={look} space={space} /> : null
+    school ? <Logo school={school} look={look} space={space} analyses={analyses} /> : null
   const schoolName = school ? <span className="min-w-0 truncate text-sm font-semibold">{school.name}</span> : null
   const identityIn = (logo: ReactNode) => (hasLogo ? logo : schoolName)
 

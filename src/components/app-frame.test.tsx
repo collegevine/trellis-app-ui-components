@@ -108,7 +108,7 @@ describe("AppFrame", () => {
     expect(render(<AppFrame school={redmond} step="high" layout="plain" />)).not.toContain("<style>")
   })
 
-  it("sizes a logo from its width and height, so a wide logo and a compact logo look equally heavy", () => {
+  it("keeps the room for a logo with a width and height, out of sight until the frame has checked it", () => {
     const sized = (width: number, height: number): FrameSchool => ({
       ...northfield,
       logos: [{ src: "/logos/northfield-web.png", width, height }],
@@ -123,7 +123,7 @@ describe("AppFrame", () => {
       pixels(compact, "width") * pixels(compact, "height"),
       -2
     )
-    expect(wide).not.toContain("visibility:hidden")
+    expect(wide).toContain("visibility:hidden")
   })
 
   it("shows a logo without a size at once, at the fixed height", () => {
@@ -132,7 +132,7 @@ describe("AppFrame", () => {
     expect(tag).not.toContain("visibility:hidden")
   })
 
-  it("turns the logo white on the full-color frame", () => {
+  it("turns the full-color logo white on the full-color frame when there is no white logo", () => {
     const html = render(<AppFrame school={redmond} step="high" />)
     expect(logoTag(html)).toContain("redmond.svg")
     expect(logoTag(html)).toContain("filter:brightness(0) invert(1)")
