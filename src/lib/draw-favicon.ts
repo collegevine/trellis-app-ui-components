@@ -27,11 +27,8 @@ function fitted(ratio: number, size: number): Box {
 
 async function drawLogo(context: CanvasRenderingContext2D, logo: LogoAnalysis) {
   const image = await loadImage(logo.cleanSrc ?? logo.logo.src)
-  const crop = logo.cleanSrc ? { x: 0, y: 0, width: 1, height: 1 } : logo.crop
-  const ink = fitted(logo.ratio, ICON_SIZE)
-  const width = ink.width / crop.width
-  const height = ink.height / crop.height
-  context.drawImage(image, ink.x - crop.x * width, ink.y - crop.y * height, width, height)
+  const box = fitted(logo.ratio, ICON_SIZE)
+  context.drawImage(image, box.x, box.y, box.width, box.height)
 }
 
 async function drawMark(context: CanvasRenderingContext2D) {

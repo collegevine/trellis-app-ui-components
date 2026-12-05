@@ -4,7 +4,7 @@ import type { LogoAnalysis, LogoTone } from "./analyze-logo.js"
 import { faviconPlan } from "./favicon.js"
 
 function analysis(src: string, ratio: number, tone: LogoTone = "color"): LogoAnalysis {
-  return { logo: { src }, ratio, tone, crop: { x: 0, y: 0, width: 1, height: 1 }, cleanSrc: null }
+  return { logo: { src }, ratio, tone, cleanSrc: null }
 }
 
 const mark = { kind: "mark" }

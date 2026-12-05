@@ -17,7 +17,7 @@ vi.mock("../lib/analyze-logo.js", () => ({
   analyzeLogo: (logo: SchoolLogo) =>
     Promise.resolve(
       LOGOS[logo.src]
-        ? { logo, ...LOGOS[logo.src], crop: { x: 0, y: 0, width: 1, height: 1 }, cleanSrc: null }
+        ? { logo, ...LOGOS[logo.src], cleanSrc: null }
         : null
     ),
 }))
