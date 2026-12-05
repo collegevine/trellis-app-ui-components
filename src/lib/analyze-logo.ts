@@ -2,27 +2,15 @@ import type { SchoolLogo } from "../components/app-frame.js"
 
 export type LogoTone = "white" | "black" | "color"
 
-export interface InkBounds {
-  left: number
-  top: number
-  right: number
-  bottom: number
+export interface LogoColors {
   background: Rgb | null
   tone: LogoTone
-}
-
-export interface Crop {
-  x: number
-  y: number
-  width: number
-  height: number
 }
 
 export interface LogoAnalysis {
   logo: SchoolLogo
   ratio: number
   tone: LogoTone
-  crop: Crop
   cleanSrc: string | null
 }
 
@@ -85,16 +73,12 @@ function clearBackground(pixels: Uint8ClampedArray, background: Rgb) {
 }
 
 /**
- * The visible part of the logo, and whether the check considers it white,
- * black or in color. The tone decides where a version can appear: a white
- * logo never lands on a light background.
+ * The solid background of the image, if it has one, and whether the check
+ * considers the logo white, black or in color. The tone decides where a
+ * version can appear: a white logo never lands on a light background.
  */
-export function inkBounds(pixels: Uint8ClampedArray, width: number, height: number): InkBounds | null {
+export function readLogoColors(pixels: Uint8ClampedArray, width: number, height: number): LogoColors | null {
   const background = solidCorner(pixels, width, height)
-  let top = height
-  let bottom = -1
-  let left = width
-  let right = -1
   let ink = 0
   let whiteInk = 0
   let blackInk = 0
@@ -107,16 +91,12 @@ export function inkBounds(pixels: Uint8ClampedArray, width: number, height: numb
       const color = pixelColor(pixels, i)
       if (Math.min(...color) > WHITE_CHANNEL) whiteInk++
       if (Math.max(...color) < BLACK_CHANNEL) blackInk++
-      if (y < top) top = y
-      if (y > bottom) bottom = y
-      if (x < left) left = x
-      if (x > right) right = x
     }
   }
-  if (bottom < 0) return null
+  if (ink === 0) return null
   const tone: LogoTone =
     whiteInk / ink >= WHITE_SHARE ? "white" : blackInk / ink >= BLACK_SHARE ? "black" : "color"
-  return { left, top, right, bottom, background, tone }
+  return { background, tone }
 }
 
 function loadImage(src: string) {
@@ -140,21 +120,17 @@ export function checkSize(width: number, height: number) {
 }
 
 /**
- * Runs the whole check on one version of the logo and returns four results:
+ * Runs the whole check on one version of the logo and returns two results:
  *
- * - The visible area: where the logo sits inside the image, as fractions of
- *   its width and height. The frame uses it to cut away any padding that is
- *   left.
- * - The shape: the visible area's width divided by its height. The sizing
- *   uses it to give logos of different shapes the same visual weight, and the
- *   version picker uses it to choose a one-line or a stacked logo.
  * - The tone: white, black or in color. The picker uses it so that a white
  *   logo never appears on a light background.
  * - A clean version: only for a logo with a solid background, a new image
  *   with that background made clear. The frame shows it instead of the
  *   original.
  *
- * It checks each address once and reuses the result.
+ * The analysis also carries the logo's shape, its width divided by its
+ * height, for the sizing and the version picker. It checks each address once
+ * and reuses the result.
  */
 export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
   let pending = cache.get(logo.src)
@@ -170,30 +146,22 @@ export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
       if (!context) return null
       context.drawImage(image, 0, 0, width, height)
       const pixels = context.getImageData(0, 0, width, height).data
-      const bounds = inkBounds(pixels, width, height)
-      if (!bounds) return null
-      const inkWidth = bounds.right - bounds.left + 1
-      const inkHeight = bounds.bottom - bounds.top + 1
+      const colors = readLogoColors(pixels, width, height)
+      if (!colors) return null
       let cleanSrc: string | null = null
-      if (bounds.background) {
-        const cropped = context.getImageData(bounds.left, bounds.top, inkWidth, inkHeight)
-        clearBackground(cropped.data, bounds.background)
+      if (colors.background) {
+        const clean = context.getImageData(0, 0, width, height)
+        clearBackground(clean.data, colors.background)
         const out = document.createElement("canvas")
-        out.width = inkWidth
-        out.height = inkHeight
-        out.getContext("2d")?.putImageData(cropped, 0, 0)
+        out.width = width
+        out.height = height
+        out.getContext("2d")?.putImageData(clean, 0, 0)
         cleanSrc = out.toDataURL("image/png")
       }
       return {
         logo,
-        ratio: inkWidth / inkHeight,
-        tone: bounds.tone,
-        crop: {
-          x: bounds.left / width,
-          y: bounds.top / height,
-          width: inkWidth / width,
-          height: inkHeight / height,
-        },
+        ratio: logo.width / logo.height,
+        tone: colors.tone,
         cleanSrc,
       }
     })().catch(() => null)
