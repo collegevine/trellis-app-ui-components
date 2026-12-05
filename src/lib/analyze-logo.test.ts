@@ -2,7 +2,7 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { analyzeLogo, checkSize, readLogoColors } from "./analyze-logo.js"
+import { analyzeLogo, checkSize, readLogoColors, readsOnDark } from "./analyze-logo.js"
 
 type Rgba = [number, number, number, number]
 
@@ -33,8 +33,56 @@ describe("readLogoColors", () => {
     expect(readLogoColors(image(100, 40, PAPER, NAVY, [20, 5, 79, 34]), 100, 40)?.background).toEqual([255, 255, 255])
   })
 
+  it("marks a logo drawn in white", () => {
+    const white = readLogoColors(image(60, 20, NAVY, PAPER, [5, 5, 54, 14]), 60, 20)
+    const red = readLogoColors(image(60, 20, CLEAR, RED, [5, 5, 54, 14]), 60, 20)
+    expect(white?.tone).toBe("white")
+    expect(red?.tone).toBe("color")
+  })
+
+  it("marks a white logo whose soft edges blend into a dark background", () => {
+    const pixels = image(60, 20, NAVY, [140, 143, 160, 255], [5, 5, 54, 14])
+    for (let y = 7; y <= 12; y++) {
+      for (let x = 7; x <= 52; x++) pixels.set(PAPER, (y * 60 + x) * 4)
+    }
+    expect(readLogoColors(pixels, 60, 20)?.tone).toBe("white")
+  })
+
+  it("does not mark a colored logo with white parts as white", () => {
+    const pixels = image(60, 20, CLEAR, RED, [5, 5, 54, 14])
+    for (let y = 5; y <= 7; y++) {
+      for (let x = 5; x <= 54; x++) pixels.set(PAPER, (y * 60 + x) * 4)
+    }
+    expect(readLogoColors(pixels, 60, 20)?.tone).toBe("color")
+  })
+
+  it("marks a logo drawn in black", () => {
+    expect(readLogoColors(image(60, 20, CLEAR, BLACK, [5, 5, 54, 14]), 60, 20)?.tone).toBe("black")
+  })
+
   it("finds nothing in an empty file", () => {
     expect(readLogoColors(image(10, 10, CLEAR, CLEAR, [0, 0, 9, 9]), 10, 10)).toBeNull()
+  })
+})
+
+describe("readsOnDark", () => {
+  const GOLD: Rgba = [234, 170, 0, 255]
+  const MID_NAVY: Rgba = [0, 33, 71, 255]
+  function reads(ink: Rgba) {
+    const pixels = image(40, 40, CLEAR, ink, [5, 5, 34, 34])
+    const colors = readLogoColors(pixels, 40, 40)
+    if (!colors) throw new Error("expected ink")
+    return readsOnDark(pixels, colors)
+  }
+
+  it("passes a logo that stands out from a dark browser tab, such as a gold or white one", () => {
+    expect(reads(GOLD)).toBe(true)
+    expect(reads(PAPER)).toBe(true)
+  })
+
+  it("fails a navy or black logo, which a dark browser tab hides", () => {
+    expect(reads(MID_NAVY)).toBe(false)
+    expect(reads(BLACK)).toBe(false)
   })
 })
 

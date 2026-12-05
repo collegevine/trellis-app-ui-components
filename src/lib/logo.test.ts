@@ -6,7 +6,7 @@ import { calculateLogoDisplaySize, pickBestLogoVersionForFrame, type LogoSpace }
 const topEdge: LogoSpace = { area: 28 * 28 * 5, preferredMinHeight: 16, maxHeight: 36, maxWidth: 240 }
 
 function analysis(src: string, ratio: number, tone: LogoTone = "color"): LogoAnalysis {
-  return { logo: { src }, ratio, tone, cleanSrc: null }
+  return { logo: { src }, ratio, tone, readsOnDark: false, cleanSrc: null }
 }
 
 describe("calculateLogoDisplaySize", () => {

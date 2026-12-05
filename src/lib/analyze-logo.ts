@@ -1,4 +1,5 @@
 import type { SchoolLogo } from "../components/app-frame.js"
+import { luminanceContrast, parseHex, rgbLuminance } from "./color.js"
 
 export type LogoTone = "white" | "black" | "color"
 
@@ -11,6 +12,7 @@ export interface LogoAnalysis {
   logo: SchoolLogo
   ratio: number
   tone: LogoTone
+  readsOnDark: boolean
   cleanSrc: string | null
 }
 
@@ -47,6 +49,14 @@ function colorDistance(pixels: Uint8ClampedArray, i: number, color: Rgb) {
   return Math.abs(red - color[0]) + Math.abs(green - color[1]) + Math.abs(blue - color[2])
 }
 
+function isBackground(pixels: Uint8ClampedArray, i: number, background: Rgb) {
+  return colorDistance(pixels, i, background) <= BACKGROUND_DISTANCE
+}
+
+function isClear(pixels: Uint8ClampedArray, i: number, background: Rgb | null) {
+  return pixelOpacity(pixels, i) <= CLEAR_ALPHA || (background !== null && isBackground(pixels, i, background))
+}
+
 /**
  * The background color of a file with a solid background, such as a JPEG.
  * Such a file has the same opaque color in all four corners. If the logo
@@ -68,7 +78,7 @@ function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): 
 /** Makes a solid background clear, so a logo with a white background sits directly on a colored background. */
 function clearBackground(pixels: Uint8ClampedArray, background: Rgb) {
   for (let i = 0; i < pixels.length; i += 4) {
-    if (colorDistance(pixels, i, background) <= BACKGROUND_DISTANCE) pixels[i + 3] = 0
+    if (isBackground(pixels, i, background)) pixels[i + 3] = 0
   }
 }
 
@@ -85,8 +95,7 @@ export function readLogoColors(pixels: Uint8ClampedArray, width: number, height:
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4
-      if (pixelOpacity(pixels, i) <= CLEAR_ALPHA) continue
-      if (background && colorDistance(pixels, i, background) <= BACKGROUND_DISTANCE) continue
+      if (isClear(pixels, i, background)) continue
       ink++
       const color = pixelColor(pixels, i)
       if (Math.min(...color) > WHITE_CHANNEL) whiteInk++
@@ -97,6 +106,22 @@ export function readLogoColors(pixels: Uint8ClampedArray, width: number, height:
   const tone: LogoTone =
     whiteInk / ink >= WHITE_SHARE ? "white" : blackInk / ink >= BLACK_SHARE ? "black" : "color"
   return { background, tone }
+}
+
+const DARK_TAB = "#35363a"
+const DARK_TAB_CONTRAST = 3
+const READABLE_SHARE = 0.5
+
+export function readsOnDark(pixels: Uint8ClampedArray, colors: LogoColors) {
+  const tab = rgbLuminance(parseHex(DARK_TAB))
+  let ink = 0
+  let readable = 0
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (isClear(pixels, i, colors.background)) continue
+    ink++
+    if (luminanceContrast(rgbLuminance(pixelColor(pixels, i)), tab) >= DARK_TAB_CONTRAST) readable++
+  }
+  return ink > 0 && readable / ink >= READABLE_SHARE
 }
 
 export function loadImage(src: string) {
@@ -162,6 +187,7 @@ export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
         logo,
         ratio: logo.width / logo.height,
         tone: colors.tone,
+        readsOnDark: readsOnDark(pixels, colors),
         cleanSrc,
       }
     })().catch(() => null)
