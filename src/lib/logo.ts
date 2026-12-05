@@ -67,7 +67,7 @@ export interface LogoChoice {
  * wide that it would pass the maximum width shrinks to that width, even below
  * the preferred minimum height.
  */
-export function logoSize(ratio: number, space: LogoSpace): LogoSize {
+export function calculateLogoDisplaySize(ratio: number, space: LogoSpace): LogoSize {
   const ideal = Math.sqrt(space.area / ratio)
   let height = Math.min(space.maxHeight, Math.max(space.preferredMinHeight, ideal))
   if (height * ratio > space.maxWidth) height = space.maxWidth / ratio
@@ -101,7 +101,7 @@ export function pickBestLogoVersionForFrame(versions: LogoAnalysis[], space: Log
   const nonWhite = versions.filter((v) => v.tone !== "white")
   const candidates = matching ?? (look === "white" || nonWhite.length === 0 ? versions : nonWhite)
   const recolor = !matching
-  const sized = candidates.map((analysis) => ({ analysis, size: logoSize(analysis.ratio, space) }))
+  const sized = candidates.map((analysis) => ({ analysis, size: calculateLogoDisplaySize(analysis.ratio, space) }))
   const fitting = sized.filter((s) => s.size.fits)
   const pool = fitting.length > 0 ? fitting : sized
   const best = pool.reduce((a, b) =>
