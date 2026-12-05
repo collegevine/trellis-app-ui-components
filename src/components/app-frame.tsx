@@ -198,31 +198,14 @@ function Logo({
     )
   }
   const { width, height } = choice.size
-  const { crop, cleanSrc } = choice.analysis
-  const image = cleanSrc ? (
+  const image = (
     <img
       data-slot="app-frame-logo"
-      src={cleanSrc}
+      src={choice.analysis.cleanSrc ?? logo.src}
       alt={`${school.name} logo`}
       className="block shrink-0"
       style={{ width, height, filter }}
     />
-  ) : (
-    <span className="relative block shrink-0 overflow-hidden" style={{ width, height }}>
-      <img
-        data-slot="app-frame-logo"
-        src={logo.src}
-        alt={`${school.name} logo`}
-        className="absolute max-w-none"
-        style={{
-          width: width / crop.width,
-          height: height / crop.height,
-          left: -(crop.x * width) / crop.width,
-          top: -(crop.y * height) / crop.height,
-          filter,
-        }}
-      />
-    </span>
   )
   return (
     <span className="flex min-w-0 items-center gap-2.5">
