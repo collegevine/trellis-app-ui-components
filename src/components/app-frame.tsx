@@ -22,12 +22,6 @@ export interface SchoolLogo {
    * The frame then leaves out the name next to the logo.
    */
   showsName?: boolean
-  /**
-   * The image's width and height in pixels. The platform's small copy of an
-   * uploaded logo comes with both. With them, the frame sizes the logo so that
-   * logos of different shapes appear with the same visual weight. Without
-   * them, it shows the logo at a fixed height.
-   */
   width?: number
   height?: number
 }
