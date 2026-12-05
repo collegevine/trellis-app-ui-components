@@ -12,7 +12,7 @@ import {
 } from "../lib/branding.js"
 import { drawFavicon } from "../lib/draw-favicon.js"
 import { faviconPlans, type FaviconPlan } from "../lib/favicon.js"
-import { logoSize, pickBestLogoVersionForFrame, type LogoSpace } from "../lib/logo.js"
+import { calculateLogoDisplaySize, pickBestLogoVersionForFrame, type LogoSpace } from "../lib/logo.js"
 import { analyzeLogo, type LogoAnalysis } from "../lib/analyze-logo.js"
 import { cn } from "../lib/utils.js"
 
@@ -238,7 +238,7 @@ function Logo({
   const filter = recolor ? (look === "white" ? WHITE_LOGO : BLACK_LOGO) : undefined
   const name = logo.showsName ? null : <span className="truncate text-sm font-semibold">{school.name}</span>
   if (!choice) {
-    const size = logo.width && logo.height ? logoSize(logo.width / logo.height, space) : null
+    const size = logo.width && logo.height ? calculateLogoDisplaySize(logo.width / logo.height, space) : null
     return (
       <span className="flex min-w-0 items-center gap-2.5">
         <img
