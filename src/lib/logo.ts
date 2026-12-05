@@ -45,11 +45,8 @@ export interface LogoSize {
   width: number
   height: number
   /**
-   * Whether the logo fits into the space allotted for the logo in this place.
-   * Specifically, whether the logo's height is at least the preferred minimum
-   * height and its width is at most the maximum width of that space. A very
-   * wide logo that had to shrink below the preferred minimum height does not
-   * fit, so another version reads better.
+   * Whether the logo fits into the space allotted for the logo in this place:
+   * whether its height is at least the preferred minimum height.
    */
   fits: boolean
 }
@@ -74,7 +71,7 @@ export function calculateLogoDisplaySize(ratio: number, space: LogoSpace): LogoS
   return {
     width: Math.round(width),
     height: Math.round(height),
-    fits: height >= space.preferredMinHeight && width <= space.maxWidth,
+    fits: height >= space.preferredMinHeight,
   }
 }
 

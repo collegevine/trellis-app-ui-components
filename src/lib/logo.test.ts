@@ -31,6 +31,12 @@ describe("calculateLogoDisplaySize", () => {
   it("fits a logo that reaches its area within the height and width of the space", () => {
     expect(calculateLogoDisplaySize(8, topEdge).fits).toBe(true)
   })
+
+  it("fits a wide logo that shrinks to the width of the space and stays at least the preferred minimum height", () => {
+    const size = calculateLogoDisplaySize(14.71, topEdge)
+    expect(size.height).toBeGreaterThanOrEqual(topEdge.preferredMinHeight)
+    expect(size.fits).toBe(true)
+  })
 })
 
 describe("pickBestLogoVersionForFrame", () => {
