@@ -99,7 +99,7 @@ export function readLogoColors(pixels: Uint8ClampedArray, width: number, height:
   return { background, tone }
 }
 
-function loadImage(src: string) {
+export function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image()
     image.decoding = "async"
