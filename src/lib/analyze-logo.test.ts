@@ -1,6 +1,8 @@
-import { describe, expect, it } from "vitest"
+// @vitest-environment jsdom
 
-import { checkSize, inkBounds, readsOnDark } from "./analyze-logo.js"
+import { afterEach, describe, expect, it, vi } from "vitest"
+
+import { analyzeLogo, checkSize, readLogoColors, readsOnDark } from "./analyze-logo.js"
 
 type Rgba = [number, number, number, number]
 
@@ -22,20 +24,18 @@ function image(width: number, height: number, fill: Rgba, ink: Rgba, box: [numbe
   return pixels
 }
 
-describe("inkBounds", () => {
-  it("finds the edges of the logo inside the empty space of a clear file", () => {
-    const bounds = inkBounds(image(100, 40, CLEAR, RED, [10, 12, 89, 27]), 100, 40)
-    expect(bounds).toMatchObject({ left: 10, top: 12, right: 89, bottom: 27, background: null })
+describe("readLogoColors", () => {
+  it("finds no solid background in a clear file", () => {
+    expect(readLogoColors(image(100, 40, CLEAR, RED, [10, 12, 89, 27]), 100, 40)?.background).toBeNull()
   })
 
-  it("treats a solid background around the logo as empty space", () => {
-    const bounds = inkBounds(image(100, 40, PAPER, NAVY, [20, 5, 79, 34]), 100, 40)
-    expect(bounds).toMatchObject({ left: 20, top: 5, right: 79, bottom: 34, background: [255, 255, 255] })
+  it("finds the solid background around the logo", () => {
+    expect(readLogoColors(image(100, 40, PAPER, NAVY, [20, 5, 79, 34]), 100, 40)?.background).toEqual([255, 255, 255])
   })
 
   it("marks a logo drawn in white", () => {
-    const white = inkBounds(image(60, 20, NAVY, PAPER, [5, 5, 54, 14]), 60, 20)
-    const red = inkBounds(image(60, 20, CLEAR, RED, [5, 5, 54, 14]), 60, 20)
+    const white = readLogoColors(image(60, 20, NAVY, PAPER, [5, 5, 54, 14]), 60, 20)
+    const red = readLogoColors(image(60, 20, CLEAR, RED, [5, 5, 54, 14]), 60, 20)
     expect(white?.tone).toBe("white")
     expect(red?.tone).toBe("color")
   })
@@ -45,7 +45,7 @@ describe("inkBounds", () => {
     for (let y = 7; y <= 12; y++) {
       for (let x = 7; x <= 52; x++) pixels.set(PAPER, (y * 60 + x) * 4)
     }
-    expect(inkBounds(pixels, 60, 20)?.tone).toBe("white")
+    expect(readLogoColors(pixels, 60, 20)?.tone).toBe("white")
   })
 
   it("does not mark a colored logo with white parts as white", () => {
@@ -53,15 +53,15 @@ describe("inkBounds", () => {
     for (let y = 5; y <= 7; y++) {
       for (let x = 5; x <= 54; x++) pixels.set(PAPER, (y * 60 + x) * 4)
     }
-    expect(inkBounds(pixels, 60, 20)?.tone).toBe("color")
+    expect(readLogoColors(pixels, 60, 20)?.tone).toBe("color")
   })
 
   it("marks a logo drawn in black", () => {
-    expect(inkBounds(image(60, 20, CLEAR, BLACK, [5, 5, 54, 14]), 60, 20)?.tone).toBe("black")
+    expect(readLogoColors(image(60, 20, CLEAR, BLACK, [5, 5, 54, 14]), 60, 20)?.tone).toBe("black")
   })
 
   it("finds nothing in an empty file", () => {
-    expect(inkBounds(image(10, 10, CLEAR, CLEAR, [0, 0, 9, 9]), 10, 10)).toBeNull()
+    expect(readLogoColors(image(10, 10, CLEAR, CLEAR, [0, 0, 9, 9]), 10, 10)).toBeNull()
   })
 })
 
@@ -70,9 +70,9 @@ describe("readsOnDark", () => {
   const MID_NAVY: Rgba = [0, 33, 71, 255]
   function reads(ink: Rgba) {
     const pixels = image(40, 40, CLEAR, ink, [5, 5, 34, 34])
-    const bounds = inkBounds(pixels, 40, 40)
-    if (!bounds) throw new Error("expected ink")
-    return readsOnDark(pixels, 40, bounds)
+    const colors = readLogoColors(pixels, 40, 40)
+    if (!colors) throw new Error("expected ink")
+    return readsOnDark(pixels, colors)
   }
 
   it("passes a logo that stands out from a dark browser tab, such as a gold or white one", () => {
@@ -93,5 +93,40 @@ describe("checkSize", () => {
 
   it("shrinks a tall image to the check height and keeps its shape", () => {
     expect(checkSize(3000, 1000)).toEqual({ width: 1200, height: 400 })
+  })
+})
+
+describe("analyzeLogo", () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  function stubImage(pixels: Uint8ClampedArray) {
+    vi.stubGlobal(
+      "Image",
+      class {
+        onload: (() => void) | null = null
+        set src(_: string) {
+          queueMicrotask(() => this.onload?.())
+        }
+      }
+    )
+    const context = {
+      drawImage: () => {},
+      getImageData: (_x: number, _y: number, width: number, height: number) => ({
+        data: width * height * 4 === pixels.length ? pixels : new Uint8ClampedArray(width * height * 4),
+      }),
+      putImageData: () => {},
+    }
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(context as unknown as CanvasRenderingContext2D)
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:clean")
+  }
+
+  it("takes the logo's shape from its width and height, not from the padding in its pixels", async () => {
+    stubImage(image(100, 40, CLEAR, RED, [10, 12, 89, 27]))
+    const analysis = await analyzeLogo({ src: "/padded.png", width: 100, height: 40 })
+    expect(analysis?.ratio).toBe(2.5)
+    expect(analysis).not.toHaveProperty("crop")
   })
 })
