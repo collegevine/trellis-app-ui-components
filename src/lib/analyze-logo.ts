@@ -38,7 +38,11 @@ const WHITE_SHARE = 0.5
 /** The check considers a logo black when at least BLACK_SHARE of its visible pixels have every color value below BLACK_CHANNEL. */
 const BLACK_CHANNEL = 80
 const BLACK_SHARE = 0.7
-/** The tallest image that the check reads. The platform's small copies of logos are this tall or shorter. */
+/**
+ * The check is designed to read images at this height or less. If an image
+ * arrives taller than this, the check scales it down to this height before
+ * running. The platform's small copies of logos are at most this height.
+ */
 const MAX_CHECK_HEIGHT = 400
 const cache = new Map<string, Promise<LogoAnalysis | null>>()
 
