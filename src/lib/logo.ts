@@ -42,10 +42,9 @@ export interface LogoSize {
 }
 
 /**
- * Sizes a logo with the given width-to-height ratio to cover the area of the
- * space, within its preferred minimum height and its maximum height. A logo so
- * wide that it would pass the maximum width shrinks to that width, even below
- * the preferred minimum height.
+ * Calculates the size at which a logo is displayed in a given space, based on
+ * the logo's width-to-height ratio and on the target area, preferred minimum
+ * height, maximum height and maximum width of that space.
  */
 export function calculateLogoDisplaySize(ratio: number, space: LogoSpace): LogoSize {
   const ideal = Math.sqrt(space.area / ratio)
