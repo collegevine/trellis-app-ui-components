@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import type { LogoAnalysis, LogoTone } from "./analyze-logo.js"
-import { logoSize, pickBestLogoVersionForFrame, type LogoSpace } from "./logo.js"
+import { calculateLogoDisplaySize, pickBestLogoVersionForFrame, type LogoSpace } from "./logo.js"
 
 const topEdge: LogoSpace = { area: 28 * 28 * 5, preferredMinHeight: 16, maxHeight: 36, maxWidth: 240 }
 
@@ -9,27 +9,27 @@ function analysis(src: string, ratio: number, tone: LogoTone = "color"): LogoAna
   return { logo: { src }, ratio, tone, crop: { x: 0, y: 0, width: 1, height: 1 }, cleanSrc: null }
 }
 
-describe("logoSize", () => {
+describe("calculateLogoDisplaySize", () => {
   it("gives a wide logo and a compact logo about the same area", () => {
-    const wide = logoSize(8, topEdge)
-    const compact = logoSize(4, topEdge)
+    const wide = calculateLogoDisplaySize(8, topEdge)
+    const compact = calculateLogoDisplaySize(4, topEdge)
     expect(wide.height).toBeLessThan(compact.height)
     expect(Math.abs(wide.width * wide.height - compact.width * compact.height)).toBeLessThan(topEdge.area * 0.05)
   })
 
   it("keeps a square logo within the tallest size of the space", () => {
-    expect(logoSize(1, topEdge).height).toBe(topEdge.maxHeight)
+    expect(calculateLogoDisplaySize(1, topEdge).height).toBe(topEdge.maxHeight)
   })
 
   it("shrinks a very wide logo to the width of the space, even below the smallest height", () => {
-    const size = logoSize(22, topEdge)
+    const size = calculateLogoDisplaySize(22, topEdge)
     expect(size.width).toBeLessThanOrEqual(topEdge.maxWidth)
     expect(size.height).toBeLessThan(topEdge.preferredMinHeight)
     expect(size.fits).toBe(false)
   })
 
   it("fits a logo that reaches its area within the height and width of the space", () => {
-    expect(logoSize(8, topEdge).fits).toBe(true)
+    expect(calculateLogoDisplaySize(8, topEdge).fits).toBe(true)
   })
 })
 
