@@ -8,11 +8,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { FaviconPlan } from "../lib/favicon.js"
 import type { SchoolLogo } from "./app-frame.js"
 
-const LOGOS: Record<string, { ratio: number; tone: string; readsOnDark: boolean }> = {
-  "/seal.png": { ratio: 1, tone: "color", readsOnDark: false },
-  "/seal-white.png": { ratio: 1, tone: "white", readsOnDark: true },
-  "/one-line.png": { ratio: 5.2, tone: "color", readsOnDark: false },
-  "/seal-gold.png": { ratio: 1, tone: "color", readsOnDark: true },
+const LOGOS: Record<string, { aspectRatio: number; tone: string; readsOnDark: boolean }> = {
+  "/seal.png": { aspectRatio: 1, tone: "color", readsOnDark: false },
+  "/seal-white.png": { aspectRatio: 1, tone: "white", readsOnDark: true },
+  "/one-line.png": { aspectRatio: 5.2, tone: "color", readsOnDark: false },
+  "/seal-gold.png": { aspectRatio: 1, tone: "color", readsOnDark: true },
 }
 
 vi.mock("../lib/analyze-logo.js", () => ({

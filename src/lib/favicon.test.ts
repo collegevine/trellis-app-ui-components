@@ -5,14 +5,14 @@ import { faviconPlans } from "./favicon.js"
 
 function analysis(
   src: string,
-  ratio: number,
+  aspectRatio: number,
   tone: LogoTone = "color",
   readsOnDark = false,
   background?: "light" | "dark"
 ): LogoAnalysis {
   return {
     logo: background ? { src, background } : { src },
-    ratio,
+    aspectRatio,
     tone,
     readsOnDark,
     cleanSrc: null,

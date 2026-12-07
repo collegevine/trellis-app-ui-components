@@ -60,14 +60,14 @@ export interface LogoChoice {
 
 /**
  * Calculates the size at which a logo is displayed in a given space, based on
- * the logo's width-to-height ratio and on the target area, preferred minimum
+ * the logo's aspect ratio and on the target area, preferred minimum
  * height, maximum height and maximum width of that space.
  */
-export function calculateLogoDisplaySize(ratio: number, space: LogoSpace): LogoSize {
-  const ideal = Math.sqrt(space.area / ratio)
+export function calculateLogoDisplaySize(aspectRatio: number, space: LogoSpace): LogoSize {
+  const ideal = Math.sqrt(space.area / aspectRatio)
   let height = Math.min(space.maxHeight, Math.max(space.preferredMinHeight, ideal))
-  if (height * ratio > space.maxWidth) height = space.maxWidth / ratio
-  const width = height * ratio
+  if (height * aspectRatio > space.maxWidth) height = space.maxWidth / aspectRatio
+  const width = height * aspectRatio
   return {
     width: Math.round(width),
     height: Math.round(height),
@@ -97,11 +97,11 @@ export function pickBestLogoVersionForFrame(versions: LogoAnalysis[], space: Log
   const nonWhite = versions.filter((v) => v.tone !== "white")
   const candidates = matching ?? (look === "white" || nonWhite.length === 0 ? versions : nonWhite)
   const recolor = !matching
-  const sized = candidates.map((analysis) => ({ analysis, size: calculateLogoDisplaySize(analysis.ratio, space) }))
+  const sized = candidates.map((analysis) => ({ analysis, size: calculateLogoDisplaySize(analysis.aspectRatio, space) }))
   const fitting = sized.filter((s) => s.size.fits)
   const pool = fitting.length > 0 ? fitting : sized
   const best = pool.reduce((a, b) =>
-    fitting.length > 0 ? (b.analysis.ratio > a.analysis.ratio ? b : a) : b.size.height > a.size.height ? b : a
+    fitting.length > 0 ? (b.analysis.aspectRatio > a.analysis.aspectRatio ? b : a) : b.size.height > a.size.height ? b : a
   )
   return { logo: best.analysis.logo, analysis: best.analysis, recolor, size: best.size }
 }

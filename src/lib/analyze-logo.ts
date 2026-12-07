@@ -10,7 +10,7 @@ export interface LogoColors {
 
 export interface LogoAnalysis {
   logo: SchoolLogo
-  ratio: number
+  aspectRatio: number
   tone: LogoTone
   readsOnDark: boolean
   cleanSrc: string | null
@@ -185,7 +185,7 @@ export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
       }
       return {
         logo,
-        ratio: logo.width / logo.height,
+        aspectRatio: logo.width / logo.height,
         tone: colors.tone,
         readsOnDark: readsOnDark(pixels, colors),
         cleanSrc,
