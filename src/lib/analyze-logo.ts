@@ -18,18 +18,18 @@ export interface LogoAnalysis {
 const CLEAR_ALPHA = 12
 /** How close a pixel's color must be to a solid background, summed over red, green and blue, to count as background. It absorbs compression noise. */
 const BACKGROUND_DISTANCE = 36
-/** The check considers a logo white when at least WHITE_SHARE of its visible pixels have every color value above WHITE_CHANNEL. */
+/** The analysis considers a logo white when at least WHITE_SHARE of its visible pixels have every color value above WHITE_CHANNEL. */
 const WHITE_CHANNEL = 180
 const WHITE_SHARE = 0.5
-/** The check considers a logo black when at least BLACK_SHARE of its visible pixels have every color value below BLACK_CHANNEL. */
+/** The analysis considers a logo black when at least BLACK_SHARE of its visible pixels have every color value below BLACK_CHANNEL. */
 const BLACK_CHANNEL = 80
 const BLACK_SHARE = 0.7
 /**
- * The check is designed to read images at this height or less. If an image
- * arrives taller than this, the check scales it down to this height before
+ * The analysis is designed to read images at this height or less. If an image
+ * arrives taller than this, the analysis scales it down to this height before
  * running. The platform's small copies of logos are at most this height.
  */
-const MAX_CHECK_HEIGHT = 400
+const MAX_ANALYSIS_HEIGHT = 400
 const cache = new Map<string, Promise<LogoAnalysis | null>>()
 
 type Rgb = [number, number, number]
@@ -50,7 +50,7 @@ function colorDistance(pixels: Uint8ClampedArray, i: number, color: Rgb) {
 /**
  * The background color of a file with a solid background, such as a JPEG.
  * Such a file has the same opaque color in all four corners. If the logo
- * touches a corner, the corners' colors won't all match, so the check
+ * touches a corner, the corners' colors won't all match, so the analysis
  * determines that none of the logo's colors are background colors.
  */
 function solidCorner(pixels: Uint8ClampedArray, width: number, height: number): Rgb | null {
@@ -73,7 +73,7 @@ function clearBackground(pixels: Uint8ClampedArray, background: Rgb) {
 }
 
 /**
- * The solid background of the image, if it has one, and whether the check
+ * The solid background of the image, if it has one, and whether the analysis
  * considers the logo white, black or in color.
  */
 export function readLogoColors(pixels: Uint8ClampedArray, width: number, height: number): LogoColors | null {
@@ -109,23 +109,22 @@ export function loadImage(src: string) {
 }
 
 /**
- * The size at which the check reads an image. A copy is read at its own size,
- * because enlarging it adds pixels that the check must read without adding
- * detail to the image.
+ * Calculates the size at which the logo is analyzed, to ensure that the
+ * analysis is efficient.
  */
-export function checkSize(width: number, height: number) {
-  const scale = Math.min(1, MAX_CHECK_HEIGHT / height)
+export function sizeOfLogoToAnalyze(width: number, height: number) {
+  const scale = Math.min(1, MAX_ANALYSIS_HEIGHT / height)
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) }
 }
 
 /**
- * The check reads the logo's pixels to determine:
+ * The analysis reads the logo's pixels to determine:
  *
  * - The tone of the logo: white, black or in color. The logo version picker
  *   uses the tone to ensure that the logo stands out from the frame behind it.
  *   For example, a white logo never appears on a light frame, and a black logo
  *   never appears on a dark frame.
- * - Whether the logo has a solid background. If it does, the check creates a
+ * - Whether the logo has a solid background. If it does, the analysis creates a
  *   version of the logo with that background removed, and the frame displays
  *   that version instead of the original. If it does not, the frame displays
  *   the original.
@@ -140,7 +139,7 @@ export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
     pending = (async (): Promise<LogoAnalysis | null> => {
       if (!logo.width || !logo.height) return null
       const image = await loadImage(logo.src)
-      const { width, height } = checkSize(logo.width, logo.height)
+      const { width, height } = sizeOfLogoToAnalyze(logo.width, logo.height)
       const canvas = document.createElement("canvas")
       canvas.width = width
       canvas.height = height
