@@ -12,15 +12,15 @@ function squareness(logo: SchoolLogo) {
   return logo.width && logo.height ? Math.abs(Math.log(logo.width / logo.height)) : Infinity
 }
 
-function squarestFavicon(logos: SchoolLogo[], background: "light" | "dark") {
+function faviconClosestToSquare(logos: SchoolLogo[], background: "light" | "dark") {
   const candidates = logos.filter(
     (logo) => (logo.background ?? "light") === background && logo.faviconSrc && squareness(logo) <= Math.log(MAX_FAVICON_RATIO)
   )
-  const squarest = candidates.reduce<SchoolLogo | null>(
+  const closestToSquare = candidates.reduce<SchoolLogo | null>(
     (best, logo) => (best && squareness(best) <= squareness(logo) ? best : logo),
     null
   )
-  return squarest?.faviconSrc ?? null
+  return closestToSquare?.faviconSrc ?? null
 }
 
 /**
@@ -32,5 +32,5 @@ function squarestFavicon(logos: SchoolLogo[], background: "light" | "dark") {
  * chooses nothing, so that dark tabs show the light favicon.
  */
 export function faviconsFor(logos: SchoolLogo[]): { light: string; dark: string | null } {
-  return { light: squarestFavicon(logos, "light") ?? COLLEGEVINE_MARK, dark: squarestFavicon(logos, "dark") }
+  return { light: faviconClosestToSquare(logos, "light") ?? COLLEGEVINE_MARK, dark: faviconClosestToSquare(logos, "dark") }
 }
