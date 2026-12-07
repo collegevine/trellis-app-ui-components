@@ -157,7 +157,7 @@ export interface FrameColors {
   navSelected: string
   navSelectedText: string
   navHover: string
-  logo: "original" | "white" | "black"
+  logoBackground: "light" | "dark"
 }
 
 
@@ -213,7 +213,7 @@ export function frameColors(color: string, step: BrandingStep): FrameColors {
       navSelected: tint(mainColor, 8),
       navSelectedText: DARK_TEXT,
       navHover: `color-mix(in srgb, ${frameText} 14%, transparent)`,
-      logo: frameText === LIGHT_TEXT ? "white" : "black",
+      logoBackground: frameText === LIGHT_TEXT ? "dark" : "light",
     }
   }
   if (step === "medium" && !isNeutral(mainColor)) {
@@ -222,7 +222,7 @@ export function frameColors(color: string, step: BrandingStep): FrameColors {
       frameText: DARK_TEXT,
       page: PAGE,
       navSelectedText: DARK_TEXT,
-      logo: "original",
+      logoBackground: "light",
     }
   }
   return {
@@ -232,7 +232,7 @@ export function frameColors(color: string, step: BrandingStep): FrameColors {
     navSelected: darken(LIGHT_GRAY_FRAME, 8),
     navSelectedText: DARK_TEXT,
     navHover: darken(LIGHT_GRAY_FRAME, 4),
-    logo: "original",
+    logoBackground: "light",
   }
 }
 
@@ -258,6 +258,6 @@ export function unbrandedFrameColors(): FrameColors {
     navSelected: `color-mix(in oklab, ${frame}, var(--foreground) 8%)`,
     navSelectedText: "var(--foreground)",
     navHover: `color-mix(in oklab, ${frame}, var(--foreground) 4%)`,
-    logo: "original",
+    logoBackground: "light",
   }
 }

@@ -12,7 +12,7 @@ import {
 } from "../lib/branding.js"
 import { cn } from "../lib/utils.js"
 
-/** One version of a school logo, such as the one-line logo, the stacked logo or the white logo. */
+/** One version of a school logo, such as its logo for light backgrounds or its logo for dark backgrounds. */
 export interface SchoolLogo {
   /** The address of the image. */
   src: string
@@ -21,6 +21,11 @@ export interface SchoolLogo {
    * The frame then leaves out the name next to the logo.
    */
   showsName?: boolean
+  /**
+   * The background that the school uploaded this version for: `light` or
+   * `dark`. A version without one counts as a logo for light backgrounds.
+   */
+  background?: "light" | "dark"
 }
 
 /** The school whose brand the frame shows. */
@@ -31,8 +36,9 @@ export interface FrameSchool {
   primaryColor: string
   /**
    * Every version of the school logo that the app has. The frame shows the
-   * first one at a fixed height. The full-color frame turns it white, or black
-   * when the school color is light.
+   * school's logo for the frame's background, as the school uploaded it. When
+   * the school has no logo for that background, the frame shows the school's
+   * name instead.
    */
   logos: SchoolLogo[]
 }
@@ -91,13 +97,11 @@ export type AppFrameProps = AppFrameBrand & {
   className?: string
 }
 
-const WHITE_LOGO = "brightness(0) invert(1)"
-const BLACK_LOGO = "brightness(0)"
+function logoFor(school: FrameSchool, background: FrameColors["logoBackground"]) {
+  return school.logos.find((logo) => (logo.background ?? "light") === background)
+}
 
-function Logo({ school, look }: { school: FrameSchool; look: FrameColors["logo"] }) {
-  const logo = school.logos[0]
-  if (!logo) return null
-  const filter = look === "white" ? WHITE_LOGO : look === "black" ? BLACK_LOGO : undefined
+function Logo({ school, logo }: { school: FrameSchool; logo: SchoolLogo }) {
   const name = logo.showsName ? null : <span className="truncate text-sm font-semibold">{school.name}</span>
   return (
     <span className="flex min-w-0 items-center gap-2.5">
@@ -106,7 +110,6 @@ function Logo({ school, look }: { school: FrameSchool; look: FrameColors["logo"]
         src={logo.src}
         alt={`${school.name} logo`}
         className="h-7 w-auto shrink-0"
-        style={{ filter }}
       />
       {name}
     </span>
@@ -138,8 +141,8 @@ function Logo({ school, look }: { school: FrameSchool; look: FrameColors["logo"]
  * - `medium`: a light frame in the hue of the school's primary color, around
  *   a white page. A primary color close to gray, black or white gets the light
  *   gray frame of the `low` level.
- * - `high`: the school's primary color around a white page, with
- *   the logo in white.
+ * - `high`: the school's primary color around a white page, with the
+ *   school's logo for dark backgrounds when the color is dark.
  *
  * The selected nav item takes its fill from the frame, so it shows on every
  * frame. Put the values from `schoolTheme` on the `<html>` element too, for
@@ -192,10 +195,11 @@ export function AppFrame({
   }, [layout])
 
   const colors = school ? frameColors(school.primaryColor, step) : unbrandedFrameColors()
-  const hasLogo = Boolean(school && school.logos.length > 0)
-  const logoIn = (look: FrameColors["logo"] = colors.logo) => (school ? <Logo school={school} look={look} /> : null)
   const schoolName = school ? <span className="min-w-0 truncate text-sm font-semibold">{school.name}</span> : null
-  const identityIn = (logo: ReactNode) => (hasLogo ? logo : schoolName)
+  const identityOn = (background: FrameColors["logoBackground"] = colors.logoBackground) => {
+    const logo = school ? logoFor(school, background) : undefined
+    return school && logo ? <Logo school={school} logo={logo} /> : schoolName
+  }
 
   if (layout === "plain" || (!school && !nav)) {
     return (
@@ -207,7 +211,7 @@ export function AppFrame({
       >
         {school ? (
           <header className="flex h-14 items-center px-6">
-            {identityIn(logoIn("original"))}
+            {identityOn("light")}
           </header>
         ) : null}
         <main className={className}>{children}</main>
@@ -229,7 +233,7 @@ export function AppFrame({
   )
   const sideNav = (
     <>
-      <div className="flex h-14 shrink-0 items-center px-6">{school ? identityIn(logoIn()) : title}</div>
+      <div className="flex h-14 shrink-0 items-center px-6">{school ? identityOn() : title}</div>
       {school && appName ? <div className="px-6 pt-2 pb-2 text-sm font-semibold">{appName}</div> : null}
       {nav ? (
         <nav data-slot="app-frame-nav" className="flex flex-col gap-0.5 px-3 pb-3">
@@ -263,7 +267,7 @@ export function AppFrame({
           </Drawer.Portal>
         </Drawer.Root>
       ) : null}
-      <span className={cn("flex min-w-0 items-center", nav ? "" : "px-2")}>{school ? identityIn(logoIn()) : title}</span>
+      <span className={cn("flex min-w-0 items-center", nav ? "" : "px-2")}>{school ? identityOn() : title}</span>
     </div>
   )
   const page = (
@@ -322,7 +326,7 @@ export function AppFrame({
       {canvas}
       {mobileBar}
       <header className="hidden h-14 shrink-0 items-center gap-4 px-4 md:flex">
-        {school ? identityIn(logoIn()) : title}
+        {school ? identityOn() : title}
         {school && title ? (
           <>
             <span aria-hidden="true" className="h-5 w-px shrink-0 bg-current opacity-30" />
