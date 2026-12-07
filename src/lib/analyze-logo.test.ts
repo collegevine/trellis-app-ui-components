@@ -78,7 +78,7 @@ describe("analyzeLogo", () => {
   it("takes the logo's shape from its width and height, not from the padding in its pixels", async () => {
     stubImage(image(100, 40, CLEAR, RED, [10, 12, 89, 27]))
     const analysis = await analyzeLogo({ src: "/padded.png", width: 100, height: 40 })
-    expect(analysis?.ratio).toBe(2.5)
+    expect(analysis?.aspectRatio).toBe(2.5)
     expect(analysis).not.toHaveProperty("crop")
   })
 })

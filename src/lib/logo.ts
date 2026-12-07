@@ -97,11 +97,11 @@ export function pickBestLogoVersionForFrame(versions: LogoAnalysis[], space: Log
   const nonWhite = versions.filter((v) => v.tone !== "white")
   const candidates = matching ?? (look === "white" || nonWhite.length === 0 ? versions : nonWhite)
   const recolor = !matching
-  const sized = candidates.map((analysis) => ({ analysis, size: calculateLogoDisplaySize(analysis.ratio, space) }))
+  const sized = candidates.map((analysis) => ({ analysis, size: calculateLogoDisplaySize(analysis.aspectRatio, space) }))
   const fitting = sized.filter((s) => s.size.fits)
   const pool = fitting.length > 0 ? fitting : sized
   const best = pool.reduce((a, b) =>
-    fitting.length > 0 ? (b.analysis.ratio > a.analysis.ratio ? b : a) : b.size.height > a.size.height ? b : a
+    fitting.length > 0 ? (b.analysis.aspectRatio > a.analysis.aspectRatio ? b : a) : b.size.height > a.size.height ? b : a
   )
   return { logo: best.analysis.logo, analysis: best.analysis, recolor, size: best.size }
 }
