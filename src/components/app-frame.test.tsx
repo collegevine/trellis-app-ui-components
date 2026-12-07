@@ -10,7 +10,7 @@ const northfield: FrameSchool = {
   primaryColor: "#003da5",
   logos: [
     { src: "/logos/northfield.svg", background: "light" },
-    { src: "/logos/northfield-white.svg", background: "dark" },
+    { src: "/logos/northfield-dark.svg", background: "dark" },
   ],
 }
 
@@ -21,7 +21,7 @@ const goldfield: FrameSchool = {
   primaryColor: "#ffcd00",
   logos: [
     { src: "/logos/goldfield.svg", background: "light" },
-    { src: "/logos/goldfield-white.svg", background: "dark" },
+    { src: "/logos/goldfield-dark.svg", background: "dark" },
   ],
 }
 
@@ -146,14 +146,14 @@ describe("AppFrame", () => {
 
   it("shows the school's logo for dark backgrounds, unchanged, on a full-color frame in a dark color", () => {
     const html = render(<AppFrame school={northfield} step="high" />)
-    expect(logoTag(html)).toContain("northfield-white.svg")
+    expect(logoTag(html)).toContain("northfield-dark.svg")
     expect(logoTag(html)).not.toContain("filter")
   })
 
   it("shows the school's logo for light backgrounds, unchanged, on a full-color frame in a light color", () => {
     const html = render(<AppFrame school={goldfield} step="high" />)
     expect(logoTag(html)).toContain("goldfield.svg")
-    expect(logoTag(html)).not.toContain("goldfield-white.svg")
+    expect(logoTag(html)).not.toContain("goldfield-dark.svg")
     expect(logoTag(html)).not.toContain("filter")
   })
 

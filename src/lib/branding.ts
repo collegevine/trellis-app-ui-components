@@ -11,8 +11,9 @@ import { contrastRatio, fromOklch, normalizeHex, toOklch } from "./color.js"
  *   to show, so it gets the light gray frame of the `low` level. Selected
  *   controls take the school's primary color when it stands out from the page (see {@link selectedFill}).
  * - `high`: the school's primary color as the frame, around a white
- *   page. The logo shows in white. Selected controls take the school's primary
- *   color when it stands out from the page.
+ *   page. The frame shows the school's logo for dark backgrounds when the
+ *   color is dark. Selected controls take the school's primary color when it
+ *   stands out from the page.
  */
 export type BrandingStep = "low" | "medium" | "high"
 
