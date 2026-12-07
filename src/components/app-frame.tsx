@@ -31,7 +31,7 @@ export interface SchoolLogo {
    */
   background?: "light" | "dark"
   /**
-   * The address of the favicon generated from this version of the logo.
+   * The address of the favicon for this version of the logo.
    */
   faviconSrc?: string
 }
@@ -173,10 +173,10 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  *   school's logo for dark backgrounds when the color is dark.
  *
  * The frame also sets the favicon, in the page that the server sends: the
- * favicon generated from the version of the school's logo for light
- * backgrounds, when that logo is square enough, and the CollegeVine mark
- * otherwise. When the school also has a square enough logo for dark
- * backgrounds, dark browser tabs show the favicon generated from that logo.
+ * favicon of the school's logo for light backgrounds, when that logo is square
+ * enough, and the CollegeVine mark otherwise. When the school also has a
+ * square enough logo for dark backgrounds, dark browser tabs show that logo's
+ * favicon.
  *
  * The selected nav item takes its fill from the frame, so it shows on every
  * frame. Put the values from `schoolTheme` on the `<html>` element too, for

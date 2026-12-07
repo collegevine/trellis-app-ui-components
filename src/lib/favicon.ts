@@ -24,11 +24,11 @@ function squarestFavicon(logos: SchoolLogo[], background: "light" | "dark") {
 }
 
 /**
- * The school's favicons. For light browser tabs: the favicon generated from
- * the logo that is closest in shape to a square and intended for display
- * against light backgrounds, or the CollegeVine mark when no such logo is
- * square enough or has a favicon. For dark browser tabs: the same choice among
- * the logos intended for display against dark backgrounds, or nothing, so that
+ * The school's favicons. For light browser tabs: the favicon of the school's
+ * logo that is closest in shape to a square and intended for display against
+ * light backgrounds, or the CollegeVine mark when no such logo is square
+ * enough or has a favicon. For dark browser tabs: the same choice among the
+ * logos intended for display against dark backgrounds, or nothing, so that
  * dark tabs use the light favicon.
  */
 export function faviconsFor(logos: SchoolLogo[]): { light: string; dark: string | null } {
