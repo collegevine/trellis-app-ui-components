@@ -376,9 +376,34 @@ describe("LayoutWithSidePanel resizing", () => {
     })
     expect(width()).toBe(384)
   })
+})
 
+describe("LayoutWithSidePanel when the screen crosses the drawer width", () => {
+  function Recording() {
+    const [plays, setPlays] = useState(0)
+    return (
+      <button type="button" onClick={() => setPlays(plays + 1)}>
+        Played {plays} times
+      </button>
+    )
+  }
 
+  it("keeps the main content running as the screen narrows, so a video or a half-filled form keeps its state", () => {
+    render({ mainContent: <Recording /> })
+    const before = main()!.querySelector("button")!
+    act(() => before.click())
+    setScreen(false)
+    expect(main()!.querySelector("button")).toBe(before)
+    expect(before.textContent).toBe("Played 1 times")
+  })
 
-
-
+  it("keeps the main content running as the screen widens", () => {
+    wide = false
+    render({ mainContent: <Recording /> })
+    const before = main()!.querySelector("button")!
+    act(() => before.click())
+    setScreen(true)
+    expect(main()!.querySelector("button")).toBe(before)
+    expect(before.textContent).toBe("Played 1 times")
+  })
 })

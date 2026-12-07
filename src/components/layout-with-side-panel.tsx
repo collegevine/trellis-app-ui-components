@@ -78,6 +78,9 @@ export type LayoutWithSidePanelProps = Omit<ComponentProps<"div">, "children"> &
  * the panel's side and covers most of the screen, above a dimmed page. It
  * closes from its close button, a tap on the dimmed page, a swipe, or Escape.
  *
+ * The main content stays in place when the screen crosses 1024px, so a video
+ * keeps playing and a half-filled form keeps what a person typed.
+ *
  * @example
  * ```tsx
  * <ContentColumn width="full">
@@ -150,102 +153,104 @@ export function LayoutWithSidePanel({
     setWidth(clamp(next))
   }
 
-  if (wide) {
-    return (
-      <div
-        data-slot="layout-with-side-panel"
-        data-resizing={resizing ? "" : undefined}
-        className={cn("group/layout flex flex-row items-start data-resizing:select-none", className)}
-        style={{ ...style, "--side-panel-width": `${width}px` } as CSSProperties}
-        {...props}
-      >
-        <div data-slot="main-content" className={cn("min-w-0 flex-1", side === "start" ? "order-3" : "order-1")}>
-          {mainContent}
-        </div>
-        <div
-          role="separator"
-          aria-orientation="vertical"
-          aria-label={`Resize ${panelLabel}`}
-          aria-controls={panelId}
-          aria-valuenow={width}
-          aria-valuemin={MIN_WIDTH}
-          aria-valuemax={MAX_WIDTH}
-          tabIndex={0}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={endDrag}
-          onLostPointerCapture={endDrag}
-          onKeyDown={onKeyDown}
-          onDoubleClick={() => setWidth(DEFAULT_WIDTH)}
-          data-slot="side-panel-handle"
-          className="group/handle order-2 flex w-4 shrink-0 cursor-col-resize touch-none justify-center self-stretch outline-none"
-        >
-          <span
-            aria-hidden
-            className="w-px bg-border group-hover/handle:w-0.5 group-hover/handle:bg-foreground/30 group-focus-visible/handle:w-0.5 group-focus-visible/handle:bg-ring group-data-resizing/layout:w-0.5 group-data-resizing/layout:bg-foreground/30"
-          />
-        </div>
-        {resizing && (
-          <div
-            data-slot="side-panel-resize-shield"
-            aria-hidden
-            onPointerMove={onPointerMove}
-            onPointerUp={endDrag}
-            className="fixed inset-0 z-50 cursor-col-resize"
-          />
-        )}
-        <aside
-          id={panelId}
-          aria-label={panelLabel}
-          data-slot="side-panel"
-          className={cn("w-(--side-panel-width) min-w-0 shrink-0", side === "start" ? "order-1" : "order-3")}
-        >
-          {panel}
-        </aside>
-      </div>
-    )
-  }
-
   const fromStart = side === "start"
   return (
-    <div data-slot="layout-with-side-panel" className={cn("flex flex-col", className)} style={style} {...props}>
-      <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection={fromStart ? "left" : "right"}>
-        <Drawer.Trigger
-          data-slot="side-panel-trigger"
-          className={buttonVariants({ variant: "outline", className: "self-start" })}
-        >
-          <SidebarSimple aria-hidden="true" className={cn(!fromStart && "-scale-x-100")} />
-          {panelLabel}
-        </Drawer.Trigger>
-        <Drawer.Portal>
-          <Drawer.Backdrop className="fixed inset-0 bg-foreground/30 transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 motion-reduce:transition-none" />
-          <Drawer.Viewport className="fixed inset-0">
-            <Drawer.Popup
-              data-slot="side-panel"
-              className={cn(
-                "fixed inset-y-0 flex w-11/12 max-w-sm flex-col bg-background text-foreground shadow-lg outline-none transition-transform duration-200 ease-out motion-reduce:transition-none",
-                fromStart
-                  ? "left-0 translate-x-(--drawer-swipe-movement-x,0px) data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full"
-                  : "right-0 translate-x-(--drawer-swipe-movement-x,0px) data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full"
-              )}
-            >
-              <div className="flex h-14 shrink-0 items-center justify-between gap-2 pr-2 pl-4">
-                <Drawer.Title className="text-base font-medium">{panelLabel}</Drawer.Title>
-                <Drawer.Close
-                  aria-label={`Close ${panelLabel}`}
-                  className={buttonVariants({ variant: "ghost", size: "icon-lg" })}
-                >
-                  <X aria-hidden="true" />
-                </Drawer.Close>
-              </div>
-              <div className="min-h-0 flex-1 overflow-y-auto">{panel}</div>
-            </Drawer.Popup>
-          </Drawer.Viewport>
-        </Drawer.Portal>
-      </Drawer.Root>
-      <div data-slot="main-content" className="min-w-0">
+    <div
+      data-slot="layout-with-side-panel"
+      data-resizing={wide && resizing ? "" : undefined}
+      className={cn(
+        wide ? "group/layout flex flex-row items-start data-resizing:select-none" : "flex flex-col",
+        className
+      )}
+      style={wide ? ({ ...style, "--side-panel-width": `${width}px` } as CSSProperties) : style}
+      {...props}
+    >
+      {!wide && (
+        <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection={fromStart ? "left" : "right"}>
+          <Drawer.Trigger
+            data-slot="side-panel-trigger"
+            className={buttonVariants({ variant: "outline", className: "self-start" })}
+          >
+            <SidebarSimple aria-hidden="true" className={cn(!fromStart && "-scale-x-100")} />
+            {panelLabel}
+          </Drawer.Trigger>
+          <Drawer.Portal>
+            <Drawer.Backdrop className="fixed inset-0 bg-foreground/30 transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 motion-reduce:transition-none" />
+            <Drawer.Viewport className="fixed inset-0">
+              <Drawer.Popup
+                data-slot="side-panel"
+                className={cn(
+                  "fixed inset-y-0 flex w-11/12 max-w-sm flex-col bg-background text-foreground shadow-lg outline-none transition-transform duration-200 ease-out motion-reduce:transition-none",
+                  fromStart
+                    ? "left-0 translate-x-(--drawer-swipe-movement-x,0px) data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full"
+                    : "right-0 translate-x-(--drawer-swipe-movement-x,0px) data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full"
+                )}
+              >
+                <div className="flex h-14 shrink-0 items-center justify-between gap-2 pr-2 pl-4">
+                  <Drawer.Title className="text-base font-medium">{panelLabel}</Drawer.Title>
+                  <Drawer.Close
+                    aria-label={`Close ${panelLabel}`}
+                    className={buttonVariants({ variant: "ghost", size: "icon-lg" })}
+                  >
+                    <X aria-hidden="true" />
+                  </Drawer.Close>
+                </div>
+                <div className="min-h-0 flex-1 overflow-y-auto">{panel}</div>
+              </Drawer.Popup>
+            </Drawer.Viewport>
+          </Drawer.Portal>
+        </Drawer.Root>
+      )}
+      <div
+        data-slot="main-content"
+        className={cn("min-w-0", wide && "flex-1", wide && (fromStart ? "order-3" : "order-1"))}
+      >
         {mainContent}
       </div>
+      {wide && (
+        <>
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label={`Resize ${panelLabel}`}
+            aria-controls={panelId}
+            aria-valuenow={width}
+            aria-valuemin={MIN_WIDTH}
+            aria-valuemax={MAX_WIDTH}
+            tabIndex={0}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={endDrag}
+            onLostPointerCapture={endDrag}
+            onKeyDown={onKeyDown}
+            onDoubleClick={() => setWidth(DEFAULT_WIDTH)}
+            data-slot="side-panel-handle"
+            className="group/handle order-2 flex w-4 shrink-0 cursor-col-resize touch-none justify-center self-stretch outline-none"
+          >
+            <span
+              aria-hidden
+              className="w-px bg-border group-hover/handle:w-0.5 group-hover/handle:bg-foreground/30 group-focus-visible/handle:w-0.5 group-focus-visible/handle:bg-ring group-data-resizing/layout:w-0.5 group-data-resizing/layout:bg-foreground/30"
+            />
+          </div>
+          {resizing && (
+            <div
+              data-slot="side-panel-resize-shield"
+              aria-hidden
+              onPointerMove={onPointerMove}
+              onPointerUp={endDrag}
+              className="fixed inset-0 z-50 cursor-col-resize"
+            />
+          )}
+          <aside
+            id={panelId}
+            aria-label={panelLabel}
+            data-slot="side-panel"
+            className={cn("w-(--side-panel-width) min-w-0 shrink-0", fromStart ? "order-1" : "order-3")}
+          >
+            {panel}
+          </aside>
+        </>
+      )}
     </div>
   )
 }
