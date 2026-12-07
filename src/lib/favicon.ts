@@ -17,6 +17,10 @@ function squareness(logo: SchoolLogo) {
  * logos. It chooses the favicon of the logo for light backgrounds that is
  * closest in shape to a square. When no logo for light backgrounds is square
  * enough or has a favicon, it chooses the CollegeVine mark.
+ *
+ * Only the logo for light backgrounds counts, because this one favicon shows
+ * in every browser tab, and most tabs are light. A logo for dark backgrounds is
+ * often white, so it can disappear in a light tab.
  */
 export function faviconFor(logos: SchoolLogo[]): string {
   const candidates = logos.filter(
