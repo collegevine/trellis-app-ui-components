@@ -24,12 +24,12 @@ function squarestIcon(logos: SchoolLogo[], background: "light" | "dark") {
 }
 
 /**
- * The browser tab icons for a school. For light tabs: the square icon of its
- * squarest logo for light backgrounds, or the CollegeVine mark when no such
- * logo is square enough or has an icon. For dark tabs: the same choice among
- * its logos for dark backgrounds, or nothing, so that dark tabs use the light
- * icon.
+ * The favicons for a school. For light browser tabs: the platform's favicon of
+ * its squarest logo for light backgrounds, or the CollegeVine mark when no
+ * such logo is square enough or has a favicon. For dark browser tabs: the same
+ * choice among its logos for dark backgrounds, or nothing, so that dark tabs
+ * use the light favicon.
  */
-export function tabIconsFor(logos: SchoolLogo[]): { light: string; dark: string | null } {
+export function faviconsFor(logos: SchoolLogo[]): { light: string; dark: string | null } {
   return { light: squarestIcon(logos, "light") ?? COLLEGEVINE_MARK, dark: squarestIcon(logos, "dark") }
 }
