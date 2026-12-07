@@ -43,15 +43,7 @@ export interface FrameSchool {
   name: string
   /** The school's primary color, as a hex value. */
   primaryColor: string
-  /**
-   * Every version of the school logo that the app has, in any order. The frame
-   * checks each version that comes with a width and height, and sizes each one
-   * so that logos of different shapes appear with the same visual weight. In each
-   * place, it shows the widest version that is still large enough to read, so
-   * a one-line logo gives way to a stacked logo where space is short. The
-   * full-color frame shows a white version, or turns another version white
-   * when there is none.
-   */
+  /** All versions of the school's logo that the app has access to. */
   logos: SchoolLogo[]
 }
 
