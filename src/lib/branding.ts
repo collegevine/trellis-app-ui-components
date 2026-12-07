@@ -14,9 +14,9 @@ import { contrastRatio, fromOklch, normalizeHex, toOklch } from "./color.js"
  *   page (see {@link selectedFill}). Charts open with the school colors (see
  *   `chartColors`).
  * - `high`: the school's primary color as the frame, around a white
- *   page. The logo shows in white. Selected controls take the school's primary
- *   color when it stands out from the page, and charts open with the school
- *   colors.
+ *   page. The frame shows the school's logo for dark backgrounds when the
+ *   color is dark. Selected controls take the school's primary color when it
+ *   stands out from the page, and charts open with the school colors.
  */
 export type BrandingStep = "low" | "medium" | "high"
 
