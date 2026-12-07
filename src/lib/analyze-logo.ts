@@ -145,7 +145,7 @@ export function checkSize(width: number, height: number) {
 }
 
 /**
- * The check reads the logo's pixels to determine two things:
+ * The check reads the logo's pixels to determine:
  *
  * - The tone of the logo: white, black or in color. The logo version picker
  *   uses the tone to ensure that a white logo never appears on a light
