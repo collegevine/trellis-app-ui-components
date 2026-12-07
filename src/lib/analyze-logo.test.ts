@@ -2,7 +2,7 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { analyzeLogo, checkSize, readLogoColors, readsOnDark } from "./analyze-logo.js"
+import { analyzeLogo, readLogoColors, readsOnDark, sizeOfLogoToAnalyze } from "./analyze-logo.js"
 
 type Rgba = [number, number, number, number]
 
@@ -86,13 +86,13 @@ describe("readsOnDark", () => {
   })
 })
 
-describe("checkSize", () => {
-  it("checks a small copy at its own size and never enlarges it", () => {
-    expect(checkSize(1200, 60)).toEqual({ width: 1200, height: 60 })
+describe("sizeOfLogoToAnalyze", () => {
+  it("analyzes a small copy at its own size and never enlarges it", () => {
+    expect(sizeOfLogoToAnalyze(1200, 60)).toEqual({ width: 1200, height: 60 })
   })
 
-  it("shrinks a tall image to the check height and keeps its shape", () => {
-    expect(checkSize(3000, 1000)).toEqual({ width: 1200, height: 400 })
+  it("shrinks a tall image to the analysis height and keeps its shape", () => {
+    expect(sizeOfLogoToAnalyze(3000, 1000)).toEqual({ width: 1200, height: 400 })
   })
 })
 
