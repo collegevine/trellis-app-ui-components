@@ -84,8 +84,7 @@ function clearBackground(pixels: Uint8ClampedArray, background: Rgb) {
 
 /**
  * The solid background of the image, if it has one, and whether the check
- * considers the logo white, black or in color. The tone decides where a
- * version can appear: a white logo never lands on a light background.
+ * considers the logo white, black or in color.
  */
 export function readLogoColors(pixels: Uint8ClampedArray, width: number, height: number): LogoColors | null {
   const background = solidCorner(pixels, width, height)
@@ -148,8 +147,9 @@ export function checkSize(width: number, height: number) {
  * The check reads the logo's pixels to determine:
  *
  * - The tone of the logo: white, black or in color. The logo version picker
- *   uses the tone to ensure that a white logo never appears on a light
- *   background.
+ *   uses the tone to ensure that the logo stands out from the frame behind it.
+ *   For example, a white logo never appears on a light frame, and a black logo
+ *   never appears on a dark frame.
  * - Whether the logo has a solid background. If it does, the check creates a
  *   version of the logo with that background removed, and the frame displays
  *   that version instead of the original. If it does not, the frame displays
