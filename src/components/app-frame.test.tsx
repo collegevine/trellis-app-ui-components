@@ -108,7 +108,7 @@ describe("AppFrame", () => {
     expect(render(<AppFrame school={redmond} step="high" layout="plain" />)).not.toContain("<style>")
   })
 
-  it("keeps the room for a logo with a width and height, out of sight until the frame has checked it", () => {
+  it("keeps the room for a logo with a width and height, out of sight until the frame has analyzed it", () => {
     const sized = (width: number, height: number): FrameSchool => ({
       ...northfield,
       logos: [{ src: "/logos/northfield-web.png", width, height }],
