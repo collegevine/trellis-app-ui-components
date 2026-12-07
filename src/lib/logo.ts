@@ -26,15 +26,16 @@ export interface LogoSpace {
    */
   preferredMinHeight: number
   /**
-   * The maximum height of a logo. It ensures that a narrow logo, with a design
-   * such as a seal or one that has elements stacked vertically, does not crowd
-   * the top and bottom edges of its container.
+   * The maximum display height allotted for a logo in this place. It ensures
+   * that a narrow logo, with a design such as a seal or one that has elements
+   * stacked vertically, does not crowd the top and bottom edges of its
+   * container.
    */
   maxHeight: number
   /**
-   * The maximum width of a logo. It ensures that a wide logo, such as a long
-   * wordmark, does not push its sibling elements out of their row or run past
-   * the edge of its container.
+   * The maximum display width allotted for a logo in this place. It ensures
+   * that a wide logo, such as a long wordmark, does not push its sibling
+   * elements out of their row or run past the edge of its container.
    */
   maxWidth: number
 }
