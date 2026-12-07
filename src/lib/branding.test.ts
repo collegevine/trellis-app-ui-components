@@ -169,7 +169,7 @@ describe("frameColors", () => {
     expect(colors.frame).toBe("#c41230")
     expect(colors.frameText).toBe("#ffffff")
     expect(colors.page).toBe("#ffffff")
-    expect(colors.logo).toBe("white")
+    expect(colors.logoBackground).toBe("dark")
   })
 
   it("fills the selected nav item in the full-color frame with a light tint and dark text", () => {
@@ -181,7 +181,7 @@ describe("frameColors", () => {
   it("puts dark text on a full-color frame in a light color", () => {
     const colors = frameColors("#ffcd00", "high")
     expect(colors.frameText).toBe("#111111")
-    expect(colors.logo).toBe("black")
+    expect(colors.logoBackground).toBe("light")
   })
 
   it("draws a light gray frame with no school color around a white page at the low level", () => {
@@ -189,7 +189,7 @@ describe("frameColors", () => {
     expect(colors.frame).toBe("#f5f5f5")
     expect(colors.page).toBe("#ffffff")
     expect(colors.frameText).toBe("#111111")
-    expect(colors.logo).toBe("original")
+    expect(colors.logoBackground).toBe("light")
     expect(JSON.stringify(colors)).not.toContain("#c41230")
   })
 
