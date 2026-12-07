@@ -8,24 +8,24 @@ const SEAL: SchoolLogo = {
   src: "/brand/seal.png",
   width: 400,
   height: 400,
-  icon: "/brand/seal-icon.png",
+  faviconSrc: "/brand/seal-favicon.png",
   background: "light",
 }
 const ONE_LINE: SchoolLogo = {
   src: "/brand/one-line.png",
   width: 1200,
   height: 230,
-  icon: "/brand/one-line-icon.png",
+  faviconSrc: "/brand/one-line-favicon.png",
   background: "light",
 }
 const NEARLY_SQUARE: SchoolLogo = {
   src: "/brand/stacked.png",
   width: 440,
   height: 400,
-  icon: "/brand/stacked-icon.png",
+  faviconSrc: "/brand/stacked-favicon.png",
   background: "light",
 }
-const DARK_SEAL: SchoolLogo = { ...SEAL, src: "/brand/seal-dark.png", icon: "/brand/seal-dark-icon.png", background: "dark" }
+const DARK_SEAL: SchoolLogo = { ...SEAL, src: "/brand/seal-dark.png", faviconSrc: "/brand/seal-dark-favicon.png", background: "dark" }
 
 function monza(logos: SchoolLogo[]): FrameSchool {
   return { name: "Monza University", primaryColor: "#7a1f2b", logos }
@@ -38,11 +38,11 @@ function faviconIn(element: React.ReactElement) {
 
 describe("AppFrame favicon", () => {
   it("puts the favicon of the school's logo in the page that the server sends", () => {
-    expect(faviconIn(<AppFrame school={monza([ONE_LINE, SEAL])} step="low" />)).toBe("/brand/seal-icon.png")
+    expect(faviconIn(<AppFrame school={monza([ONE_LINE, SEAL])} step="low" />)).toBe("/brand/seal-favicon.png")
   })
 
   it("picks the squarest logo when several are square enough", () => {
-    expect(faviconIn(<AppFrame school={monza([NEARLY_SQUARE, SEAL])} step="low" />)).toBe("/brand/seal-icon.png")
+    expect(faviconIn(<AppFrame school={monza([NEARLY_SQUARE, SEAL])} step="low" />)).toBe("/brand/seal-favicon.png")
   })
 
   it("shows the CollegeVine mark when every logo is too wide for a favicon", () => {
@@ -50,9 +50,9 @@ describe("AppFrame favicon", () => {
   })
 
   it("shows the CollegeVine mark when the logo has no favicon or no size", () => {
-    const { icon: _icon, ...noIcon } = SEAL
+    const { faviconSrc: _faviconSrc, ...noFavicon } = SEAL
     const { width: _width, height: _height, ...noSize } = SEAL
-    expect(faviconIn(<AppFrame school={monza([noIcon])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
+    expect(faviconIn(<AppFrame school={monza([noFavicon])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
     expect(faviconIn(<AppFrame school={monza([noSize])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
   })
 
@@ -61,7 +61,7 @@ describe("AppFrame favicon", () => {
   })
 
   it("shows the favicon on a form page with no frame, and in an app with no school brand", () => {
-    expect(faviconIn(<AppFrame school={monza([SEAL])} step="medium" layout="plain" />)).toBe("/brand/seal-icon.png")
+    expect(faviconIn(<AppFrame school={monza([SEAL])} step="medium" layout="plain" />)).toBe("/brand/seal-favicon.png")
     expect(faviconIn(<AppFrame appName="Admissions dashboard" />)).toMatch(/^data:image\/svg\+xml,/)
   })
 })

@@ -33,7 +33,7 @@ export interface SchoolLogo {
   /**
    * The address of the favicon generated from this version of the logo.
    */
-  icon?: string
+  faviconSrc?: string
 }
 
 /** The school whose brand the frame shows. */

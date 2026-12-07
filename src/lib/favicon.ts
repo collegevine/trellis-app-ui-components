@@ -1,6 +1,6 @@
 import type { SchoolLogo } from "../components/app-frame.js"
 
-const MAX_ICON_RATIO = 1.25
+const MAX_FAVICON_RATIO = 1.25
 const MARK_BOUNDS = { x: 70, y: 60, width: 148, height: 169 }
 const MARK_SVG =
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK_BOUNDS.x} ${MARK_BOUNDS.y} ${MARK_BOUNDS.width} ${MARK_BOUNDS.height}">` +
@@ -19,11 +19,11 @@ function squareness(logo: SchoolLogo) {
  */
 export function faviconFor(logos: SchoolLogo[]): string {
   const candidates = logos.filter(
-    (logo) => (logo.background ?? "light") === "light" && logo.icon && squareness(logo) <= Math.log(MAX_ICON_RATIO)
+    (logo) => (logo.background ?? "light") === "light" && logo.faviconSrc && squareness(logo) <= Math.log(MAX_FAVICON_RATIO)
   )
   const squarest = candidates.reduce<SchoolLogo | null>(
     (best, logo) => (best && squareness(best) <= squareness(logo) ? best : logo),
     null
   )
-  return squarest?.icon ?? COLLEGEVINE_MARK
+  return squarest?.faviconSrc ?? COLLEGEVINE_MARK
 }
