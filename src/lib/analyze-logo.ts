@@ -154,6 +154,10 @@ export function checkSize(width: number, height: number) {
  *   version of the logo with that background removed, and the frame displays
  *   that version instead of the original. If it does not, the frame displays
  *   the original.
+ * - Whether the logo stands out on a dark browser tab, which determines
+ *   whether this version of the logo may be used as the favicon on dark
+ *   browser tabs. If no version stands out, the favicon on dark tabs uses the
+ *   same version as on light tabs.
  *
  * The analysis also calculates the logo's aspect ratio, which is used to
  * choose the version of the logo that fits best in the place where it is
