@@ -11,7 +11,7 @@ import {
   type FrameColors,
 } from "../lib/branding.js"
 import { calculateLogoDisplaySize, type LogoSpace } from "../lib/logo.js"
-import { tabIconFor } from "../lib/tab-icon.js"
+import { tabIconsFor } from "../lib/tab-icon.js"
 import { cn } from "../lib/utils.js"
 
 /** One version of a school logo, such as its logo for light backgrounds or its logo for dark backgrounds. */
@@ -175,7 +175,9 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  *
  * The frame also sets the browser tab icon, in the page that the server
  * sends: the square icon of the school's logo for light backgrounds, when that
- * logo is square enough, and the CollegeVine mark otherwise.
+ * logo is square enough, and the CollegeVine mark otherwise. When the school
+ * also has a square enough logo for dark backgrounds, dark browser tabs show
+ * that logo's icon.
  *
  * The selected nav item takes its fill from the frame, so it shows on every
  * frame. Put the values from `schoolTheme` on the `<html>` element too, for
@@ -233,7 +235,15 @@ export function AppFrame({
     const logo = school ? logoFor(school, background) : undefined
     return school && logo ? <Logo school={school} logo={logo} space={space} /> : schoolName
   }
-  const tabIcon = <link rel="icon" href={tabIconFor(school?.logos ?? [])} />
+  const icons = tabIconsFor(school?.logos ?? [])
+  const tabIcon = icons.dark ? (
+    <>
+      <link rel="icon" href={icons.light} media="(prefers-color-scheme: light)" />
+      <link rel="icon" href={icons.dark} media="(prefers-color-scheme: dark)" />
+    </>
+  ) : (
+    <link rel="icon" href={icons.light} />
+  )
 
   if (layout === "plain" || (!school && !nav)) {
     return (

@@ -31,9 +31,16 @@ function monza(logos: SchoolLogo[]): FrameSchool {
   return { name: "Monza University", primaryColor: "#7a1f2b", logos }
 }
 
-function tabIconIn(element: React.ReactElement) {
+function iconLinks(element: React.ReactElement) {
   const html = renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
-  return html.match(/<link rel="icon" href="([^"]*)"/)?.[1] ?? null
+  return [...html.matchAll(/<link rel="icon"[^>]*>/g)].map(([tag]) => ({
+    href: tag.match(/href="([^"]*)"/)?.[1] ?? null,
+    media: tag.match(/media="([^"]*)"/)?.[1] ?? null,
+  }))
+}
+
+function tabIconIn(element: React.ReactElement) {
+  return iconLinks(element)[0]?.href ?? null
 }
 
 describe("AppFrame tab icon", () => {
@@ -63,5 +70,12 @@ describe("AppFrame tab icon", () => {
   it("shows the tab icon on a form page with no frame, and in an app with no school brand", () => {
     expect(tabIconIn(<AppFrame school={monza([SEAL])} step="medium" layout="plain" />)).toBe("/brand/seal-icon.png")
     expect(tabIconIn(<AppFrame appName="Admissions dashboard" />)).toMatch(/^data:image\/svg\+xml,/)
+  })
+
+  it("adds the square icon of the school's logo for dark backgrounds, for dark browser tabs", () => {
+    expect(iconLinks(<AppFrame school={monza([SEAL, DARK_SEAL])} step="low" />)).toEqual([
+      { href: "/brand/seal-icon.png", media: "(prefers-color-scheme: light)" },
+      { href: "/brand/seal-dark-icon.png", media: "(prefers-color-scheme: dark)" },
+    ])
   })
 })

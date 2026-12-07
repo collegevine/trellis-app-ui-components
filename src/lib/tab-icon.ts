@@ -12,18 +12,24 @@ function squareness(logo: SchoolLogo) {
   return logo.width && logo.height ? Math.abs(Math.log(logo.width / logo.height)) : Infinity
 }
 
-/**
- * The browser tab icon for a school: the square icon of its squarest logo for
- * light backgrounds, or the CollegeVine mark when no such logo is square
- * enough or has an icon.
- */
-export function tabIconFor(logos: SchoolLogo[]): string {
+function squarestIcon(logos: SchoolLogo[], background: "light" | "dark") {
   const candidates = logos.filter(
-    (logo) => (logo.background ?? "light") === "light" && logo.icon && squareness(logo) <= Math.log(MAX_ICON_RATIO)
+    (logo) => (logo.background ?? "light") === background && logo.icon && squareness(logo) <= Math.log(MAX_ICON_RATIO)
   )
   const squarest = candidates.reduce<SchoolLogo | null>(
     (best, logo) => (best && squareness(best) <= squareness(logo) ? best : logo),
     null
   )
-  return squarest?.icon ?? COLLEGEVINE_MARK
+  return squarest?.icon ?? null
+}
+
+/**
+ * The browser tab icons for a school. For light tabs: the square icon of its
+ * squarest logo for light backgrounds, or the CollegeVine mark when no such
+ * logo is square enough or has an icon. For dark tabs: the same choice among
+ * its logos for dark backgrounds, or nothing, so that dark tabs use the light
+ * icon.
+ */
+export function tabIconsFor(logos: SchoolLogo[]): { light: string; dark: string | null } {
+  return { light: squarestIcon(logos, "light") ?? COLLEGEVINE_MARK, dark: squarestIcon(logos, "dark") }
 }
