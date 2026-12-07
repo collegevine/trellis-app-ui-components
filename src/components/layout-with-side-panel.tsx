@@ -72,6 +72,8 @@ export type LayoutWithSidePanelProps = Omit<ComponentProps<"div">, "children"> &
  * content, or focus the handle and press the arrow keys (16px a press), Home
  * (narrowest) or End (widest). A double click on the handle puts the panel back
  * at its opening width. The main content takes the rest of the row.
+ * On a touch screen, a finger drags the handle the same way, and the handle
+ * takes touches up to 24px either side of its line.
  *
  * On a narrower screen, a button above the main content opens the panel in a
  * drawer, the same way the app frame opens its nav. The drawer slides in from
@@ -225,7 +227,7 @@ export function LayoutWithSidePanel({
             onKeyDown={onKeyDown}
             onDoubleClick={() => setWidth(DEFAULT_WIDTH)}
             data-slot="side-panel-handle"
-            className="group/handle order-2 flex w-4 shrink-0 cursor-col-resize touch-none justify-center self-stretch outline-none"
+            className="group/handle relative order-2 flex w-4 shrink-0 cursor-col-resize touch-none justify-center self-stretch outline-none any-pointer-coarse:before:absolute any-pointer-coarse:before:inset-y-0 any-pointer-coarse:before:-inset-x-4 any-pointer-coarse:before:z-10"
           >
             <span
               aria-hidden

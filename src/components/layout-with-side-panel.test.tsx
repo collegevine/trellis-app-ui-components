@@ -368,6 +368,13 @@ describe("LayoutWithSidePanel resizing", () => {
     expect(layout.hasAttribute("data-resizing")).toBe(false)
   })
 
+  it("gives a finger a target wider than the visible line, on a touch screen", () => {
+    render()
+    expect(handle().className.split(" ")).toEqual(
+      expect.arrayContaining(["relative", "any-pointer-coarse:before:absolute", "any-pointer-coarse:before:-inset-x-4"])
+    )
+  })
+
   it("goes back to the default width on a double click on the handle", () => {
     render()
     press("End")
