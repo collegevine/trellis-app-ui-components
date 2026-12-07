@@ -33,13 +33,6 @@ export interface SchoolLogo {
    * image.
    */
   background?: "light" | "dark"
-  /**
-   * The image's width and height in pixels. The platform's small copy of an
-   * uploaded logo comes with both. With them, the frame checks the version
-   * and sizes it so that logos of different shapes appear with the same
-   * visual weight. A version without them is not checked, and shows at a
-   * fixed height when the frame has no checked version to show.
-   */
   width?: number
   height?: number
 }
