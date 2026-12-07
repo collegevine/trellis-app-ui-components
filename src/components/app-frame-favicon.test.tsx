@@ -41,7 +41,7 @@ describe("AppFrame favicon", () => {
     expect(faviconIn(<AppFrame school={monza([ONE_LINE, SEAL])} step="low" />)).toBe("/brand/seal-favicon.png")
   })
 
-  it("picks the squarest logo when several are square enough", () => {
+  it("picks the logo closest in shape to a square when several are square enough", () => {
     expect(faviconIn(<AppFrame school={monza([NEARLY_SQUARE, SEAL])} step="low" />)).toBe("/brand/seal-favicon.png")
   })
 

@@ -22,9 +22,9 @@ export function faviconFor(logos: SchoolLogo[]): string {
   const candidates = logos.filter(
     (logo) => (logo.background ?? "light") === "light" && logo.faviconSrc && squareness(logo) <= Math.log(MAX_FAVICON_RATIO)
   )
-  const squarest = candidates.reduce<SchoolLogo | null>(
+  const closestToSquare = candidates.reduce<SchoolLogo | null>(
     (best, logo) => (best && squareness(best) <= squareness(logo) ? best : logo),
     null
   )
-  return squarest?.faviconSrc ?? COLLEGEVINE_MARK
+  return closestToSquare?.faviconSrc ?? COLLEGEVINE_MARK
 }
