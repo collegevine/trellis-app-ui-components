@@ -107,10 +107,10 @@ const BLACK_LOGO = "brightness(0)"
  * judgment, except the maximum width in the left nav, which is based on the
  * width of the nav minus its padding.
  */
-const TOP_EDGE: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 280 }
-const LEFT_NAV: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 192 }
-const PHONE_BAR: LogoSpace = { area: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 220 }
-const ABOVE_PAGE: LogoSpace = { area: 5120, preferredMinHeight: 18, maxHeight: 44, maxWidth: 320 }
+const TOP_EDGE: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 280 }
+const LEFT_NAV: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 192 }
+const PHONE_BAR: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 220 }
+const ABOVE_PAGE: LogoSpace = { targetArea: 5120, preferredMinHeight: 18, maxHeight: 44, maxWidth: 320 }
 
 type LogoAnalyses = Map<string, LogoAnalysis | null>
 

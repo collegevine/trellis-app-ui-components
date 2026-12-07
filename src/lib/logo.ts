@@ -12,7 +12,7 @@ export interface LogoSpace {
    * schools and apps. For example, a wide logo gets less height and a narrow
    * logo gets more height to compensate for their width.
    */
-  area: number
+  targetArea: number
   /**
    * This is the height below which a logo gets hard to read, based on design
    * judgment. The logo sizing logic keeps a logo at this height or taller in
@@ -64,7 +64,7 @@ export interface LogoChoice {
  * height, maximum height and maximum width of that space.
  */
 export function calculateLogoDisplaySize(aspectRatio: number, space: LogoSpace): LogoSize {
-  const ideal = Math.sqrt(space.area / aspectRatio)
+  const ideal = Math.sqrt(space.targetArea / aspectRatio)
   let height = Math.min(space.maxHeight, Math.max(space.preferredMinHeight, ideal))
   if (height * aspectRatio > space.maxWidth) height = space.maxWidth / aspectRatio
   const width = height * aspectRatio
