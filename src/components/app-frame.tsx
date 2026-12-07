@@ -172,9 +172,7 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  * - `high`: the school's primary color around a white page, with the
  *   school's logo for dark backgrounds when the color is dark.
  *
- * The frame also sets the favicon, in the page that the server sends: the
- * favicon of the school's logo for light backgrounds, when that logo is square
- * enough, and the CollegeVine mark otherwise.
+ * The frame also sets the favicon, in the page that the server sends.
  *
  * The selected nav item takes its fill from the frame, so it shows on every
  * frame. Put the values from `schoolTheme` on the `<html>` element too, for
