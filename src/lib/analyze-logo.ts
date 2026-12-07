@@ -145,17 +145,19 @@ export function checkSize(width: number, height: number) {
 }
 
 /**
- * Runs the whole check on one version of the logo and returns two results:
+ * The check reads the logo's pixels to determine two things:
  *
- * - The tone: white, black or in color. The picker uses it so that a white
- *   logo never appears on a light background.
- * - A clean version: only for a logo with a solid background, a new image
- *   with that background made clear. The frame shows it instead of the
- *   original.
+ * - The tone of the logo: white, black or in color. The logo version picker
+ *   uses the tone to ensure that a white logo never appears on a light
+ *   background.
+ * - Whether the logo has a solid background. If it does, the check creates a
+ *   version of the logo with that background removed, and the frame displays
+ *   that version instead of the original. If it does not, the frame displays
+ *   the original.
  *
- * The analysis also carries the logo's shape, its width divided by its
- * height, for the sizing and the version picker. It checks each address once
- * and reuses the result.
+ * The analysis also calculates the logo's aspect ratio, which is used to
+ * choose the version of the logo that fits best in the place where it is
+ * displayed.
  */
 export function analyzeLogo(logo: SchoolLogo): Promise<LogoAnalysis | null> {
   let pending = cache.get(logo.src)
