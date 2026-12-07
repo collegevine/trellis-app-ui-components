@@ -4,7 +4,7 @@ import { contrastRatio, fromOklch, normalizeHex, toOklch } from "./color.js"
 /**
  * A level on the branding scale, from least to most school color.
  *
- * - `low`: a very light gray frame around a white page. The school color
+ * - `low`: a light gray frame around a white page. The school color
  *   appears in the logo. Selected controls and charts keep the neutral look.
  * - `medium`: a light frame in the hue of the school's primary color, around
  *   a white page. Every school gets the same lightness and the same small
@@ -14,9 +14,9 @@ import { contrastRatio, fromOklch, normalizeHex, toOklch } from "./color.js"
  *   page (see {@link selectedFill}). Charts open with the school colors (see
  *   `chartColors`).
  * - `high`: the school's primary color as the frame, around a white
- *   page. The logo shows in white. Selected controls take the school's primary
- *   color when it stands out from the page, and charts open with the school
- *   colors.
+ *   page. The frame shows the school's logo for dark backgrounds when the
+ *   color is dark. Selected controls take the school's primary color when it
+ *   stands out from the page, and charts open with the school colors.
  */
 export type BrandingStep = "low" | "medium" | "high"
 
@@ -169,7 +169,7 @@ export interface FrameColors {
   navSelected: string
   navSelectedText: string
   navHover: string
-  logo: "original" | "white" | "black"
+  logoBackground: "light" | "dark"
 }
 
 
@@ -225,7 +225,7 @@ export function frameColors(color: string, step: BrandingStep): FrameColors {
       navSelected: tint(mainColor, 8),
       navSelectedText: DARK_TEXT,
       navHover: `color-mix(in srgb, ${frameText} 14%, transparent)`,
-      logo: frameText === LIGHT_TEXT ? "white" : "black",
+      logoBackground: frameText === LIGHT_TEXT ? "dark" : "light",
     }
   }
   if (step === "medium" && !isNeutral(mainColor)) {
@@ -234,7 +234,7 @@ export function frameColors(color: string, step: BrandingStep): FrameColors {
       frameText: DARK_TEXT,
       page: PAGE,
       navSelectedText: DARK_TEXT,
-      logo: "original",
+      logoBackground: "light",
     }
   }
   return {
@@ -244,7 +244,7 @@ export function frameColors(color: string, step: BrandingStep): FrameColors {
     navSelected: darken(LIGHT_GRAY_FRAME, 8),
     navSelectedText: DARK_TEXT,
     navHover: darken(LIGHT_GRAY_FRAME, 4),
-    logo: "original",
+    logoBackground: "light",
   }
 }
 
@@ -270,6 +270,6 @@ export function unbrandedFrameColors(): FrameColors {
     navSelected: `color-mix(in oklab, ${frame}, var(--foreground) 8%)`,
     navSelectedText: "var(--foreground)",
     navHover: `color-mix(in oklab, ${frame}, var(--foreground) 4%)`,
-    logo: "original",
+    logoBackground: "light",
   }
 }
