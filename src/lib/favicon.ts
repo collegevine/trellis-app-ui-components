@@ -13,9 +13,9 @@ function squareness(logo: SchoolLogo) {
 }
 
 /**
- * The school's favicon generated from the logo that is closest in shape to a
- * square and intended for display against light backgrounds, or the
- * CollegeVine mark when no such logo is square enough or has a favicon.
+ * The favicon of the school's logo that is closest in shape to a square and
+ * intended for display against light backgrounds, or the CollegeVine mark when
+ * no such logo is square enough or has a favicon.
  */
 export function faviconFor(logos: SchoolLogo[]): string {
   const candidates = logos.filter(
