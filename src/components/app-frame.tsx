@@ -160,7 +160,7 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  * color the frame shows. Call `defaultBrandingStep` with who the app is for to
  * get the level of a school's first app.
  *
- * - `low`: a very light gray frame around a white page.
+ * - `low`: a light gray frame around a white page.
  * - `medium`: a light frame in the hue of the school's primary color, around
  *   a white page. A primary color close to gray, black or white gets the light
  *   gray frame of the `low` level.
