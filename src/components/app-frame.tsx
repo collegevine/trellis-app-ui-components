@@ -31,7 +31,7 @@ export interface SchoolLogo {
    */
   background?: "light" | "dark"
   /**
-   * The address of the favicon that goes along with this version of the logo.
+   * The address of the favicon generated from this version of the logo.
    */
   icon?: string
 }
@@ -173,7 +173,7 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  *   school's logo for dark backgrounds when the color is dark.
  *
  * The frame also sets the favicon, in the page that the server sends: the
- * favicon that goes along with the version of the school's logo for light
+ * favicon generated from the version of the school's logo for light
  * backgrounds, when that logo is square enough, and the CollegeVine mark
  * otherwise.
  *
