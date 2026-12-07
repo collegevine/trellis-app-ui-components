@@ -30,6 +30,9 @@ function faviconClosestToSquare(logos: SchoolLogo[], background: "light" | "dark
  * enough or has a favicon, it chooses the CollegeVine mark. For dark browser
  * tabs, it makes the same choice among the logos for dark backgrounds, or
  * chooses nothing, so that dark tabs show the light favicon.
+ *
+ * Light tabs use only the logo for light backgrounds, because a logo for dark
+ * backgrounds is often white, so it can disappear in a light tab.
  */
 export function faviconsFor(logos: SchoolLogo[]): { light: string; dark: string | null } {
   return { light: faviconClosestToSquare(logos, "light") ?? COLLEGEVINE_MARK, dark: faviconClosestToSquare(logos, "dark") }
