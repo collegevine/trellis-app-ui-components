@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest"
 import type { LogoAnalysis, LogoTone } from "./analyze-logo.js"
 import { faviconPlan } from "./favicon.js"
 
-function analysis(src: string, ratio: number, tone: LogoTone = "color"): LogoAnalysis {
-  return { logo: { src }, ratio, tone, cleanSrc: null }
+function analysis(src: string, aspectRatio: number, tone: LogoTone = "color"): LogoAnalysis {
+  return { logo: { src }, aspectRatio, tone, cleanSrc: null }
 }
 
 const mark = { kind: "mark" }

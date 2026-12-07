@@ -19,15 +19,15 @@ function canvas() {
   return context ? { element, context } : null
 }
 
-function fitted(ratio: number, size: number): Box {
-  const width = ratio >= 1 ? size : size * ratio
-  const height = ratio >= 1 ? size / ratio : size
+function fitted(aspectRatio: number, size: number): Box {
+  const width = aspectRatio >= 1 ? size : size * aspectRatio
+  const height = aspectRatio >= 1 ? size / aspectRatio : size
   return { x: (ICON_SIZE - width) / 2, y: (ICON_SIZE - height) / 2, width, height }
 }
 
 async function drawLogo(context: CanvasRenderingContext2D, logo: LogoAnalysis) {
   const image = await loadImage(logo.cleanSrc ?? logo.logo.src)
-  const box = fitted(logo.ratio, ICON_SIZE)
+  const box = fitted(logo.aspectRatio, ICON_SIZE)
   context.drawImage(image, box.x, box.y, box.width, box.height)
 }
 
