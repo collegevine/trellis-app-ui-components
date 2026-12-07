@@ -43,15 +43,15 @@ export interface LogoSize {
 
 /**
  * Calculates the size at which a logo is displayed in a given space, based on
- * the logo's width-to-height ratio and on the target area, preferred minimum
+ * the logo's aspect ratio and on the target area, preferred minimum
  * height, maximum height and maximum width of that space.
  */
-export function calculateLogoDisplaySize(ratio: number, space: LogoSpace): LogoSize {
-  const ideal = Math.sqrt(space.area / ratio)
+export function calculateLogoDisplaySize(aspectRatio: number, space: LogoSpace): LogoSize {
+  const ideal = Math.sqrt(space.area / aspectRatio)
   let height = Math.min(space.maxHeight, Math.max(space.preferredMinHeight, ideal))
-  if (height * ratio > space.maxWidth) height = space.maxWidth / ratio
+  if (height * aspectRatio > space.maxWidth) height = space.maxWidth / aspectRatio
   return {
-    width: Math.round(height * ratio),
+    width: Math.round(height * aspectRatio),
     height: Math.round(height),
   }
 }
