@@ -13,7 +13,7 @@ import {
 import { calculateLogoDisplaySize, type LogoSpace } from "../lib/logo.js"
 import { cn } from "../lib/utils.js"
 
-/** One version of a school logo, such as the one-line logo, the stacked logo or the white logo. */
+/** One version of a school logo, such as its logo for light backgrounds or its logo for dark backgrounds. */
 export interface SchoolLogo {
   /** The address of the image. */
   src: string
@@ -24,6 +24,11 @@ export interface SchoolLogo {
   showsName?: boolean
   width?: number
   height?: number
+  /**
+   * The background that the school uploaded this version for: `light` or
+   * `dark`. A version without one counts as a logo for light backgrounds.
+   */
+  background?: "light" | "dark"
 }
 
 /** The school whose brand the frame shows. */
@@ -34,8 +39,9 @@ export interface FrameSchool {
   primaryColor: string
   /**
    * Every version of the school logo that the app has. The frame shows the
-   * first one, sized by its width and height when it has them. The full-color
-   * frame turns it white, or black when the school color is light.
+   * school's logo for the frame's background, as the school uploaded it, sized
+   * by its width and height when it has them. When the school has no logo for
+   * that background, the frame shows the school's name instead.
    */
   logos: SchoolLogo[]
 }
@@ -94,8 +100,9 @@ export type AppFrameProps = AppFrameBrand & {
   className?: string
 }
 
-const WHITE_LOGO = "brightness(0) invert(1)"
-const BLACK_LOGO = "brightness(0)"
+function logoFor(school: FrameSchool, background: FrameColors["logoBackground"]) {
+  return school.logos.find((logo) => (logo.background ?? "light") === background)
+}
 
 /**
  * The space for the logo in each place where the app frame displays it:
@@ -115,10 +122,7 @@ const LEFT_NAV: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeigh
 const TOP_EDGE_MOBILE: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 220 }
 const ABOVE_PAGE: LogoSpace = { targetArea: 5120, preferredMinHeight: 18, maxHeight: 44, maxWidth: 320 }
 
-function Logo({ school, look, space }: { school: FrameSchool; look: FrameColors["logo"]; space: LogoSpace }) {
-  const logo = school.logos[0]
-  if (!logo) return null
-  const filter = look === "white" ? WHITE_LOGO : look === "black" ? BLACK_LOGO : undefined
+function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; space: LogoSpace }) {
   const name = logo.showsName ? null : <span className="truncate text-sm font-semibold">{school.name}</span>
   const size = logo.width && logo.height ? calculateLogoDisplaySize(logo.width / logo.height, space) : null
   return (
@@ -128,7 +132,7 @@ function Logo({ school, look, space }: { school: FrameSchool; look: FrameColors[
         src={logo.src}
         alt={`${school.name} logo`}
         className={size ? "shrink-0" : "h-7 w-auto shrink-0"}
-        style={size ? { width: size.width, height: size.height, filter } : { filter }}
+        style={size ? { width: size.width, height: size.height } : undefined}
       />
       {name}
     </span>
@@ -160,8 +164,8 @@ function Logo({ school, look, space }: { school: FrameSchool; look: FrameColors[
  * - `medium`: a light frame in the hue of the school's primary color, around
  *   a white page. A primary color close to gray, black or white gets the light
  *   gray frame of the `low` level.
- * - `high`: the school's primary color around a white page, with
- *   the logo in white.
+ * - `high`: the school's primary color around a white page, with the
+ *   school's logo for dark backgrounds when the color is dark.
  *
  * The selected nav item takes its fill from the frame, so it shows on every
  * frame. Put the values from `schoolTheme` on the `<html>` element too, for
@@ -214,11 +218,11 @@ export function AppFrame({
   }, [layout])
 
   const colors = school ? frameColors(school.primaryColor, step) : unbrandedFrameColors()
-  const hasLogo = Boolean(school && school.logos.length > 0)
-  const logoIn = (space: LogoSpace, look: FrameColors["logo"] = colors.logo) =>
-    school ? <Logo school={school} look={look} space={space} /> : null
   const schoolName = school ? <span className="min-w-0 truncate text-sm font-semibold">{school.name}</span> : null
-  const identityIn = (logo: ReactNode) => (hasLogo ? logo : schoolName)
+  const identityOn = (space: LogoSpace, background: FrameColors["logoBackground"] = colors.logoBackground) => {
+    const logo = school ? logoFor(school, background) : undefined
+    return school && logo ? <Logo school={school} logo={logo} space={space} /> : schoolName
+  }
 
   if (layout === "plain" || (!school && !nav)) {
     return (
@@ -230,7 +234,7 @@ export function AppFrame({
       >
         {school ? (
           <header className="flex h-14 items-center px-6">
-            {identityIn(logoIn(ABOVE_PAGE, "original"))}
+            {identityOn(ABOVE_PAGE, "light")}
           </header>
         ) : null}
         <main className={className}>{children}</main>
@@ -252,7 +256,7 @@ export function AppFrame({
   )
   const sideNav = (
     <>
-      <div className="flex h-14 shrink-0 items-center px-6">{school ? identityIn(logoIn(LEFT_NAV)) : title}</div>
+      <div className="flex h-14 shrink-0 items-center px-6">{school ? identityOn(LEFT_NAV) : title}</div>
       {school && appName ? <div className="px-6 pt-2 pb-2 text-sm font-semibold">{appName}</div> : null}
       {nav ? (
         <nav data-slot="app-frame-nav" className="flex flex-col gap-0.5 px-3 pb-3">
@@ -286,7 +290,7 @@ export function AppFrame({
           </Drawer.Portal>
         </Drawer.Root>
       ) : null}
-      <span className={cn("flex min-w-0 items-center", nav ? "" : "px-2")}>{school ? identityIn(logoIn(TOP_EDGE_MOBILE)) : title}</span>
+      <span className={cn("flex min-w-0 items-center", nav ? "" : "px-2")}>{school ? identityOn(TOP_EDGE_MOBILE) : title}</span>
     </div>
   )
   const page = (
@@ -345,7 +349,7 @@ export function AppFrame({
       {canvas}
       {mobileBar}
       <header className="hidden h-14 shrink-0 items-center gap-4 px-4 md:flex">
-        {school ? identityIn(logoIn(TOP_EDGE_DESKTOP)) : title}
+        {school ? identityOn(TOP_EDGE_DESKTOP) : title}
         {school && title ? (
           <>
             <span aria-hidden="true" className="h-5 w-px shrink-0 bg-current opacity-30" />
