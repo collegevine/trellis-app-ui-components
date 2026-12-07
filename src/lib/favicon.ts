@@ -13,11 +13,11 @@ function squareness(logo: SchoolLogo) {
 }
 
 /**
- * The browser tab icon for a school: the square icon of its squarest logo for
+ * The favicon for a school: the platform's favicon of its squarest logo for
  * light backgrounds, or the CollegeVine mark when no such logo is square
- * enough or has an icon.
+ * enough or has a favicon.
  */
-export function tabIconFor(logos: SchoolLogo[]): string {
+export function faviconFor(logos: SchoolLogo[]): string {
   const candidates = logos.filter(
     (logo) => (logo.background ?? "light") === "light" && logo.icon && squareness(logo) <= Math.log(MAX_ICON_RATIO)
   )

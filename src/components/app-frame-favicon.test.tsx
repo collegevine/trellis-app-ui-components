@@ -31,37 +31,37 @@ function monza(logos: SchoolLogo[]): FrameSchool {
   return { name: "Monza University", primaryColor: "#7a1f2b", logos }
 }
 
-function tabIconIn(element: React.ReactElement) {
+function faviconIn(element: React.ReactElement) {
   const html = renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
   return html.match(/<link rel="icon" href="([^"]*)"/)?.[1] ?? null
 }
 
-describe("AppFrame tab icon", () => {
-  it("puts the square icon of the school's logo in the page that the server sends", () => {
-    expect(tabIconIn(<AppFrame school={monza([ONE_LINE, SEAL])} step="low" />)).toBe("/brand/seal-icon.png")
+describe("AppFrame favicon", () => {
+  it("puts the favicon of the school's logo in the page that the server sends", () => {
+    expect(faviconIn(<AppFrame school={monza([ONE_LINE, SEAL])} step="low" />)).toBe("/brand/seal-icon.png")
   })
 
   it("picks the squarest logo when several are square enough", () => {
-    expect(tabIconIn(<AppFrame school={monza([NEARLY_SQUARE, SEAL])} step="low" />)).toBe("/brand/seal-icon.png")
+    expect(faviconIn(<AppFrame school={monza([NEARLY_SQUARE, SEAL])} step="low" />)).toBe("/brand/seal-icon.png")
   })
 
-  it("shows the CollegeVine mark when every logo is too wide for a tab", () => {
-    expect(tabIconIn(<AppFrame school={monza([ONE_LINE])} step="high" />)).toMatch(/^data:image\/svg\+xml,/)
+  it("shows the CollegeVine mark when every logo is too wide for a favicon", () => {
+    expect(faviconIn(<AppFrame school={monza([ONE_LINE])} step="high" />)).toMatch(/^data:image\/svg\+xml,/)
   })
 
-  it("shows the CollegeVine mark when the logo has no icon copy or no size", () => {
+  it("shows the CollegeVine mark when the logo has no favicon or no size", () => {
     const { icon: _icon, ...noIcon } = SEAL
     const { width: _width, height: _height, ...noSize } = SEAL
-    expect(tabIconIn(<AppFrame school={monza([noIcon])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
-    expect(tabIconIn(<AppFrame school={monza([noSize])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
+    expect(faviconIn(<AppFrame school={monza([noIcon])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
+    expect(faviconIn(<AppFrame school={monza([noSize])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
   })
 
   it("uses a logo for light backgrounds, not one for dark backgrounds", () => {
-    expect(tabIconIn(<AppFrame school={monza([DARK_SEAL])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
+    expect(faviconIn(<AppFrame school={monza([DARK_SEAL])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
   })
 
-  it("shows the tab icon on a form page with no frame, and in an app with no school brand", () => {
-    expect(tabIconIn(<AppFrame school={monza([SEAL])} step="medium" layout="plain" />)).toBe("/brand/seal-icon.png")
-    expect(tabIconIn(<AppFrame appName="Admissions dashboard" />)).toMatch(/^data:image\/svg\+xml,/)
+  it("shows the favicon on a form page with no frame, and in an app with no school brand", () => {
+    expect(faviconIn(<AppFrame school={monza([SEAL])} step="medium" layout="plain" />)).toBe("/brand/seal-icon.png")
+    expect(faviconIn(<AppFrame appName="Admissions dashboard" />)).toMatch(/^data:image\/svg\+xml,/)
   })
 })
