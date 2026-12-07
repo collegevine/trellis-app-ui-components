@@ -25,17 +25,17 @@ describe("calculateLogoDisplaySize", () => {
     const size = calculateLogoDisplaySize(22, topEdge)
     expect(size.width).toBeLessThanOrEqual(topEdge.maxWidth)
     expect(size.height).toBeLessThan(topEdge.preferredMinHeight)
-    expect(size.fits).toBe(false)
+    expect(size.fitsSpace).toBe(false)
   })
 
   it("fits a logo that reaches its area within the height and width of the space", () => {
-    expect(calculateLogoDisplaySize(8, topEdge).fits).toBe(true)
+    expect(calculateLogoDisplaySize(8, topEdge).fitsSpace).toBe(true)
   })
 
   it("fits a wide logo that shrinks to the width of the space and stays at least the preferred minimum height", () => {
     const size = calculateLogoDisplaySize(14.71, topEdge)
     expect(size.height).toBeGreaterThanOrEqual(topEdge.preferredMinHeight)
-    expect(size.fits).toBe(true)
+    expect(size.fitsSpace).toBe(true)
   })
 })
 

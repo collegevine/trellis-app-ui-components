@@ -48,7 +48,7 @@ export interface LogoSize {
    * Whether the logo fits into the space allotted for the logo in this place:
    * whether its height is at least the preferred minimum height.
    */
-  fits: boolean
+  fitsSpace: boolean
 }
 
 export interface LogoChoice {
@@ -71,7 +71,7 @@ export function calculateLogoDisplaySize(aspectRatio: number, space: LogoSpace):
   return {
     width: Math.round(width),
     height: Math.round(height),
-    fits: height >= space.preferredMinHeight,
+    fitsSpace: height >= space.preferredMinHeight,
   }
 }
 
@@ -98,7 +98,7 @@ export function pickBestLogoVersionForFrame(versions: LogoAnalysis[], space: Log
   const candidates = matching ?? (look === "white" || nonWhite.length === 0 ? versions : nonWhite)
   const recolor = !matching
   const sized = candidates.map((analysis) => ({ analysis, size: calculateLogoDisplaySize(analysis.aspectRatio, space) }))
-  const fitting = sized.filter((s) => s.size.fits)
+  const fitting = sized.filter((s) => s.size.fitsSpace)
   const pool = fitting.length > 0 ? fitting : sized
   const best = pool.reduce((a, b) =>
     fitting.length > 0 ? (b.analysis.aspectRatio > a.analysis.aspectRatio ? b : a) : b.size.height > a.size.height ? b : a
