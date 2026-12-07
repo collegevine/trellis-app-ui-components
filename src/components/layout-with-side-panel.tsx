@@ -55,6 +55,9 @@ export type LayoutWithSidePanelProps = Omit<ComponentProps<"div">, "children"> &
  * the panel's side and covers most of the screen, above a dimmed page. It
  * closes from its close button, a tap on the dimmed page, a swipe, or Escape.
  *
+ * The main content stays in place when the screen crosses 1024px, so a video
+ * keeps playing and a half-filled form keeps what a person typed.
+ *
  * @example
  * ```tsx
  * <ContentColumn width="full">
@@ -90,63 +93,64 @@ export function LayoutWithSidePanel({
     if (wide && open) setOpen(false)
   }, [wide])
 
-  if (wide) {
-    return (
-      <div data-slot="layout-with-side-panel" className={cn("flex flex-row items-start", className)} {...props}>
-        <div data-slot="main-content" className={cn("min-w-0 flex-1", side === "start" ? "order-3" : "order-1")}>
-          {mainContent}
-        </div>
+  const fromStart = side === "start"
+  return (
+    <div
+      data-slot="layout-with-side-panel"
+      className={cn(wide ? "flex flex-row items-start" : "flex flex-col", className)}
+      {...props}
+    >
+      {!wide && (
+        <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection={fromStart ? "left" : "right"}>
+          <Drawer.Trigger
+            data-slot="side-panel-trigger"
+            className={buttonVariants({ variant: "outline", className: "self-start" })}
+          >
+            <SidebarSimple aria-hidden="true" className={cn(!fromStart && "-scale-x-100")} />
+            {panelLabel}
+          </Drawer.Trigger>
+          <Drawer.Portal>
+            <Drawer.Backdrop className="fixed inset-0 bg-foreground/30 transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 motion-reduce:transition-none" />
+            <Drawer.Viewport className="fixed inset-0">
+              <Drawer.Popup
+                data-slot="side-panel"
+                className={cn(
+                  "fixed inset-y-0 flex w-11/12 max-w-sm flex-col bg-background text-foreground shadow-lg outline-none transition-transform duration-200 ease-out motion-reduce:transition-none",
+                  fromStart
+                    ? "left-0 translate-x-(--drawer-swipe-movement-x,0px) data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full"
+                    : "right-0 translate-x-(--drawer-swipe-movement-x,0px) data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full"
+                )}
+              >
+                <div className="flex h-14 shrink-0 items-center justify-between gap-2 pr-2 pl-4">
+                  <Drawer.Title className="text-base font-medium">{panelLabel}</Drawer.Title>
+                  <Drawer.Close
+                    aria-label={`Close ${panelLabel}`}
+                    className={buttonVariants({ variant: "ghost", size: "icon-lg" })}
+                  >
+                    <X aria-hidden="true" />
+                  </Drawer.Close>
+                </div>
+                <div className="min-h-0 flex-1 overflow-y-auto">{panel}</div>
+              </Drawer.Popup>
+            </Drawer.Viewport>
+          </Drawer.Portal>
+        </Drawer.Root>
+      )}
+      <div
+        data-slot="main-content"
+        className={cn("min-w-0", wide && "flex-1", wide && (fromStart ? "order-3" : "order-1"))}
+      >
+        {mainContent}
+      </div>
+      {wide && (
         <aside
           aria-label={panelLabel}
           data-slot="side-panel"
-          className={cn("w-sm min-w-0 shrink-0", side === "start" ? "order-1" : "order-3")}
+          className={cn("w-sm min-w-0 shrink-0", fromStart ? "order-1" : "order-3")}
         >
           {panel}
         </aside>
-      </div>
-    )
-  }
-
-  const fromStart = side === "start"
-  return (
-    <div data-slot="layout-with-side-panel" className={cn("flex flex-col", className)} {...props}>
-      <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection={fromStart ? "left" : "right"}>
-        <Drawer.Trigger
-          data-slot="side-panel-trigger"
-          className={buttonVariants({ variant: "outline", className: "self-start" })}
-        >
-          <SidebarSimple aria-hidden="true" className={cn(!fromStart && "-scale-x-100")} />
-          {panelLabel}
-        </Drawer.Trigger>
-        <Drawer.Portal>
-          <Drawer.Backdrop className="fixed inset-0 bg-foreground/30 transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 motion-reduce:transition-none" />
-          <Drawer.Viewport className="fixed inset-0">
-            <Drawer.Popup
-              data-slot="side-panel"
-              className={cn(
-                "fixed inset-y-0 flex w-11/12 max-w-sm flex-col bg-background text-foreground shadow-lg outline-none transition-transform duration-200 ease-out motion-reduce:transition-none",
-                fromStart
-                  ? "left-0 translate-x-(--drawer-swipe-movement-x,0px) data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full"
-                  : "right-0 translate-x-(--drawer-swipe-movement-x,0px) data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full"
-              )}
-            >
-              <div className="flex h-14 shrink-0 items-center justify-between gap-2 pr-2 pl-4">
-                <Drawer.Title className="text-base font-medium">{panelLabel}</Drawer.Title>
-                <Drawer.Close
-                  aria-label={`Close ${panelLabel}`}
-                  className={buttonVariants({ variant: "ghost", size: "icon-lg" })}
-                >
-                  <X aria-hidden="true" />
-                </Drawer.Close>
-              </div>
-              <div className="min-h-0 flex-1 overflow-y-auto">{panel}</div>
-            </Drawer.Popup>
-          </Drawer.Viewport>
-        </Drawer.Portal>
-      </Drawer.Root>
-      <div data-slot="main-content" className="min-w-0">
-        {mainContent}
-      </div>
+      )}
     </div>
   )
 }
