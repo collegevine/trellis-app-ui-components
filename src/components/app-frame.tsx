@@ -108,7 +108,7 @@ const BLACK_LOGO = "brightness(0)"
  * The space for the logo in each place where the app frame displays it:
  *
  * - The top edge of the frame on desktop, in the layout with the nav at the top.
- * - The left nav on desktop.
+ * - The left nav on desktop, and the menu that opens from the top edge on mobile.
  * - The top edge of the frame on mobile.
  * - The area above the page for a page that includes only a form and does not
  *   have a frame.
@@ -117,9 +117,9 @@ const BLACK_LOGO = "brightness(0)"
  * judgment, except the maximum width in the left nav, which is based on the
  * width of the nav minus its padding.
  */
-const TOP_EDGE: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 280 }
+const TOP_EDGE_DESKTOP: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 280 }
 const LEFT_NAV: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 192 }
-const PHONE_BAR: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 220 }
+const TOP_EDGE_MOBILE: LogoSpace = { targetArea: 3920, preferredMinHeight: 16, maxHeight: 32, maxWidth: 220 }
 const ABOVE_PAGE: LogoSpace = { targetArea: 5120, preferredMinHeight: 18, maxHeight: 44, maxWidth: 320 }
 
 type LogoAnalyses = Map<string, LogoAnalysis | null>
@@ -414,7 +414,7 @@ export function AppFrame({
           </Drawer.Portal>
         </Drawer.Root>
       ) : null}
-      <span className={cn("flex min-w-0 items-center", nav ? "" : "px-2")}>{school ? identityIn(logoIn(PHONE_BAR)) : title}</span>
+      <span className={cn("flex min-w-0 items-center", nav ? "" : "px-2")}>{school ? identityIn(logoIn(TOP_EDGE_MOBILE)) : title}</span>
     </div>
   )
   const page = (
@@ -475,7 +475,7 @@ export function AppFrame({
       {favicon}
       {mobileBar}
       <header className="hidden h-14 shrink-0 items-center gap-4 px-4 md:flex">
-        {school ? identityIn(logoIn(TOP_EDGE)) : title}
+        {school ? identityIn(logoIn(TOP_EDGE_DESKTOP)) : title}
         {school && title ? (
           <>
             <span aria-hidden="true" className="h-5 w-px shrink-0 bg-current opacity-30" />
