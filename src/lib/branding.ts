@@ -3,7 +3,7 @@ import { contrastRatio, fromOklch, normalizeHex, toOklch } from "./color.js"
 /**
  * A level on the branding scale, from least to most school color.
  *
- * - `low`: a very light gray frame around a white page. The school color
+ * - `low`: a light gray frame around a white page. The school color
  *   appears in the logo. Selected controls keep the neutral look.
  * - `medium`: a light frame in the hue of the school's primary color, around
  *   a white page. Every school gets the same lightness and the same small
