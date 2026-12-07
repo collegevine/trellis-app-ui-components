@@ -33,7 +33,7 @@ export interface SchoolLogo {
   /**
    * The address of the favicon generated from this version of the logo.
    */
-  icon?: string
+  faviconSrc?: string
 }
 
 /** The school whose brand the frame shows. */
@@ -234,14 +234,14 @@ export function AppFrame({
     const logo = school ? logoFor(school, background) : undefined
     return school && logo ? <Logo school={school} logo={logo} space={space} /> : schoolName
   }
-  const icons = faviconsFor(school?.logos ?? [])
-  const favicon = icons.dark ? (
+  const favicons = faviconsFor(school?.logos ?? [])
+  const favicon = favicons.dark ? (
     <>
-      <link rel="icon" href={icons.light} media="(prefers-color-scheme: light)" />
-      <link rel="icon" href={icons.dark} media="(prefers-color-scheme: dark)" />
+      <link rel="icon" href={favicons.light} media="(prefers-color-scheme: light)" />
+      <link rel="icon" href={favicons.dark} media="(prefers-color-scheme: dark)" />
     </>
   ) : (
-    <link rel="icon" href={icons.light} />
+    <link rel="icon" href={favicons.light} />
   )
 
   if (layout === "plain" || (!school && !nav)) {

@@ -1,6 +1,6 @@
 import type { SchoolLogo } from "../components/app-frame.js"
 
-const MAX_ICON_RATIO = 1.25
+const MAX_FAVICON_RATIO = 1.25
 const MARK_BOUNDS = { x: 70, y: 60, width: 148, height: 169 }
 const MARK_SVG =
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK_BOUNDS.x} ${MARK_BOUNDS.y} ${MARK_BOUNDS.width} ${MARK_BOUNDS.height}">` +
@@ -12,15 +12,15 @@ function squareness(logo: SchoolLogo) {
   return logo.width && logo.height ? Math.abs(Math.log(logo.width / logo.height)) : Infinity
 }
 
-function squarestIcon(logos: SchoolLogo[], background: "light" | "dark") {
+function squarestFavicon(logos: SchoolLogo[], background: "light" | "dark") {
   const candidates = logos.filter(
-    (logo) => (logo.background ?? "light") === background && logo.icon && squareness(logo) <= Math.log(MAX_ICON_RATIO)
+    (logo) => (logo.background ?? "light") === background && logo.faviconSrc && squareness(logo) <= Math.log(MAX_FAVICON_RATIO)
   )
   const squarest = candidates.reduce<SchoolLogo | null>(
     (best, logo) => (best && squareness(best) <= squareness(logo) ? best : logo),
     null
   )
-  return squarest?.icon ?? null
+  return squarest?.faviconSrc ?? null
 }
 
 /**
@@ -32,5 +32,5 @@ function squarestIcon(logos: SchoolLogo[], background: "light" | "dark") {
  * dark tabs use the light favicon.
  */
 export function faviconsFor(logos: SchoolLogo[]): { light: string; dark: string | null } {
-  return { light: squarestIcon(logos, "light") ?? COLLEGEVINE_MARK, dark: squarestIcon(logos, "dark") }
+  return { light: squarestFavicon(logos, "light") ?? COLLEGEVINE_MARK, dark: squarestFavicon(logos, "dark") }
 }
