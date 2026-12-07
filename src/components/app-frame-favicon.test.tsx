@@ -124,7 +124,7 @@ describe("AppFrame favicon", () => {
     expect(favicon()).toBe("icon:/seal-white.png")
   })
 
-  it("shows the CollegeVine mark when the seal has no width and height to check", async () => {
+  it("shows the CollegeVine mark when the seal has no width and height to analyze", async () => {
     await render(
       <AppFrame school={{ ...monza, logos: [{ src: "/seal.png" }] }} step="low" appName="Class progress">
         <p>Page</p>
