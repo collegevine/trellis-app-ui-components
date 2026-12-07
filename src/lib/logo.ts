@@ -76,13 +76,14 @@ export function calculateLogoDisplaySize(aspectRatio: number, space: LogoSpace):
 }
 
 /**
- * Picks the version of the school logo to show in one place of the app frame.
- * It first keeps the versions whose tone suits the frame's look: a white
- * version on the full-color frame, and a color or black version elsewhere.
- * When no version suits, it takes another version and marks it to be recolored.
- * Among the versions it keeps, it shows the widest one that still fits the
- * space, so a one-line logo gives way to a stacked logo where space is short.
- * When none fits, it shows the one that comes out tallest.
+ * Picks which version of the logo to display in one place of the app frame.
+ * The function first looks for the versions whose tone suits the frame: on
+ * the full-color frame, a white version if the school color is dark and a
+ * black version if it is light; on the other frames, a colored or black
+ * version. If no version has a tone that suits the frame, the function selects
+ * another version and marks it to be recolored before it is displayed. Among
+ * the versions that are good candidates, the function selects the version that
+ * best fits the allotted space.
  */
 export function pickBestLogoVersionForFrame(versions: LogoAnalysis[], space: LogoSpace, look: LogoLook): LogoChoice | null {
   if (versions.length === 0) return null
