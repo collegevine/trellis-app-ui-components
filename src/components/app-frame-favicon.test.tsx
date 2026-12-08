@@ -52,11 +52,11 @@ describe("AppFrame favicon", () => {
     expect(faviconIn(<AppFrame school={monza([NEARLY_SQUARE, SEAL])} step="low" />)).toBe("/brand/seal-favicon.png")
   })
 
-  it("shows the CollegeVine mark when every logo is too wide for a favicon", () => {
+  it("shows the CollegeVine logo when every logo is too wide for a favicon", () => {
     expect(faviconIn(<AppFrame school={monza([ONE_LINE])} step="high" />)).toMatch(/^data:image\/svg\+xml,/)
   })
 
-  it("shows the CollegeVine mark when the logo has no favicon or no size", () => {
+  it("shows the CollegeVine logo when the logo has no favicon or no size", () => {
     const { faviconSrc: _faviconSrc, ...noFavicon } = SEAL
     const { width: _width, height: _height, ...noSize } = SEAL
     expect(faviconIn(<AppFrame school={monza([noFavicon])} step="low" />)).toMatch(/^data:image\/svg\+xml,/)
