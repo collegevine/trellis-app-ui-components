@@ -120,7 +120,6 @@ export {
   TableRow,
   TableHead,
   TableCell,
-  TableCaption,
 } from "./components/table.js"
 export {
   Pagination,

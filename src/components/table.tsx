@@ -5,9 +5,13 @@ import { cn } from "../lib/utils.js"
  * A table of rows and columns. Holds a {@link TableHeader} and a
  * {@link TableBody}.
  *
+ * To name the table for screen readers, set `aria-labelledby` to the `id` of
+ * the heading above it.
+ *
  * @example
  * ```tsx
- * <Table>
+ * <h2 id="applicants-heading">Applicants</h2>
+ * <Table aria-labelledby="applicants-heading">
  *   <TableHeader>
  *     <TableRow>
  *       <TableHead>Name</TableHead>
@@ -31,7 +35,7 @@ export function Table({ className, ...props }: React.ComponentProps<"table">) {
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
+        className={cn("w-full text-sm", className)}
         {...props}
       />
     </div>
@@ -111,20 +115,6 @@ export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
         "p-2 align-middle [&:has([role=checkbox])]:pr-0",
         className
       )}
-      {...props}
-    />
-  )
-}
-
-/** A line under the table that says what it shows. */
-export function TableCaption({
-  className,
-  ...props
-}: React.ComponentProps<"caption">) {
-  return (
-    <caption
-      data-slot="table-caption"
-      className={cn("mt-4 text-sm text-muted-foreground", className)}
       {...props}
     />
   )
