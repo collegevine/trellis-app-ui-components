@@ -67,6 +67,7 @@ export {
   Empty,
   EmptyHeader,
   EmptyMedia,
+  type EmptyMediaProps,
   EmptyTitle,
   EmptyDescription,
   EmptyContent,
