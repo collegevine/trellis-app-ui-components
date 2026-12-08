@@ -1,10 +1,9 @@
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 import { SpinnerIcon } from "@phosphor-icons/react"
 
-function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+/** A turning icon that shows that something loads. Screen readers announce it as loading. */
+export function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
     <SpinnerIcon data-slot="spinner" role="status" aria-label="Loading" className={cn("size-4 animate-spin", className)} {...props} />
   )
 }
-
-export { Spinner }
