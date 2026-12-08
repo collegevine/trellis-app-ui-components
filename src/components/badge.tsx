@@ -13,7 +13,6 @@ export const badgeVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
         success: "bg-success-50 text-success-900 [a]:hover:bg-success-50/80",
-        warning: "bg-warning/15 text-warning-800 [a]:hover:bg-warning/25",
         destructive:
           "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 [a]:hover:bg-destructive/20",
         outline:
@@ -31,13 +30,10 @@ export const badgeVariants = cva(
 
 /**
  * A short label, such as a status or a count. `variant` is `default`,
- * `secondary`, `success`, `warning`, `destructive`, `outline`, `ghost` or
- * `link`. `success` marks a status that is done or good, `warning` one that
- * needs attention, and `destructive` one that failed or stopped. The
- * `success` look takes `--success-50` for the fill and `--success-900` for
- * the text. The `warning` look takes `--warning` at low strength for the fill
- * and `--warning-800` for the text. Use `render` to
- * make it a link.
+ * `secondary`, `success`, `destructive`, `outline`, `ghost` or `link`.
+ * `success` marks a status that is done or good, and `destructive` one that
+ * failed or stopped. The `success` look takes `--success-50` for the fill and
+ * `--success-900` for the text. Use `render` to make it a link.
  *
  * @example
  * ```tsx
