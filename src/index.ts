@@ -114,6 +114,7 @@ export {
 } from "./components/tooltip.js"
 export {
   Table,
+  type TableProps,
   TableHeader,
   TableBody,
   TableFooter,

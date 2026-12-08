@@ -1,12 +1,15 @@
 import * as React from "react"
 import { cn } from "../lib/utils.js"
 
+/** Props for {@link Table}. */
+export type TableProps = Omit<React.ComponentProps<"table">, "aria-labelledby"> & {
+  /** The `id` of the heading above the table, which names the table for screen readers. Every table has one. */
+  "aria-labelledby": string
+}
+
 /**
  * A table of rows and columns. Holds a {@link TableHeader} and a
  * {@link TableBody}.
- *
- * To name the table for screen readers, set `aria-labelledby` to the `id` of
- * the heading above it.
  *
  * @example
  * ```tsx
@@ -27,7 +30,7 @@ import { cn } from "../lib/utils.js"
  * </Table>
  * ```
  */
-export function Table({ className, ...props }: React.ComponentProps<"table">) {
+export function Table({ className, ...props }: TableProps) {
   return (
     <div
       data-slot="table-container"
