@@ -37,6 +37,7 @@ export {
 } from "./components/tabs.js"
 export {
   Card,
+  type CardProps,
   CardHeader,
   CardTitle,
   CardDescription,
@@ -46,6 +47,7 @@ export {
 } from "./components/card.js"
 export {
   Separator,
+  type SeparatorProps,
 } from "./components/separator.js"
 export {
   Collapsible,
@@ -65,6 +67,7 @@ export {
   Empty,
   EmptyHeader,
   EmptyMedia,
+  type EmptyMediaProps,
   EmptyTitle,
   EmptyDescription,
   EmptyContent,
