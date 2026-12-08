@@ -2,8 +2,8 @@ import * as React from "react"
 import { cn } from "../lib/utils.js"
 
 /**
- * A table of rows and columns. The table scrolls sideways when it is wider
- * than its container. Holds a {@link TableHeader} and a {@link TableBody}.
+ * A table of rows and columns. Holds a {@link TableHeader} and a
+ * {@link TableBody}.
  *
  * @example
  * ```tsx
