@@ -105,7 +105,7 @@ export function EmptyDescription({ className, ...props }: React.ComponentProps<"
   )
 }
 
-/** What the person can do next, such as a button. */
+/** What the user can do next, such as a button. */
 export function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
