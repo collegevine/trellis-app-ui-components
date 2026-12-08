@@ -1,7 +1,11 @@
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 
-function Separator({
+/**
+ * A thin line between two parts of a page or a group of controls.
+ * `orientation` is `horizontal` or `vertical`.
+ */
+export function Separator({
   className,
   orientation = "horizontal",
   ...props
@@ -18,5 +22,3 @@ function Separator({
     />
   )
 }
-
-export { Separator }
