@@ -5,7 +5,7 @@ import { CaretDownIcon } from "@phosphor-icons/react"
 import { cn } from "../lib/utils.js"
 
 /**
- * A section that a person opens and closes. Holds a {@link CollapsibleTrigger}
+ * A section that a user opens and closes. Holds a {@link CollapsibleTrigger}
  * and a {@link CollapsibleContent}.
  */
 export function Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {
