@@ -2,9 +2,9 @@ import * as React from "react"
 import { cn } from "../lib/utils.js"
 
 /**
- * A white box with a border that holds one semantic group of content. Holds an
- * optional {@link CardHeader}, a {@link CardContent} and an optional {@link
- * CardFooter}. `size="sm"` makes the padding smaller.
+ * Holds one semantic group of content, in an optional {@link CardHeader}, a
+ * {@link CardContent} and an optional {@link CardFooter}. `size="sm"` makes the
+ * padding smaller.
  *
  * @example
  * ```tsx
@@ -102,7 +102,7 @@ export function CardContent({ className, ...props }: React.ComponentProps<"div">
   )
 }
 
-/** The bottom of a card, on a muted background with a line above it. */
+/** The bottom of a card. */
 export function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
