@@ -109,9 +109,15 @@ describe("Pagination", () => {
 
   it("shows the current page, a gap and the last page on small screens", () => {
     const pages = (page: number) => mobileLabels(render(<Pagination page={page} pageCount={1284} href={href} />))
-    expect(pages(1281)).toEqual(["Previous", "1281", "…", "1284", "Next"])
-    expect(pages(2)).toEqual(["Previous", "2", "…", "1284", "Next"])
-    expect(pages(1283)).toEqual(["Previous", "1283", "1284", "Next"])
-    expect(pages(1284)).toEqual(["Previous", "1284", "Next"])
+    expect(pages(1281)).toEqual(["Previous", "1,281", "…", "1,284", "Next"])
+    expect(pages(2)).toEqual(["Previous", "2", "…", "1,284", "Next"])
+    expect(pages(1283)).toEqual(["Previous", "1,283", "1,284", "Next"])
+    expect(pages(1284)).toEqual(["Previous", "1,284", "Next"])
+  })
+
+  it("shows page numbers with a thousands separator", () => {
+    const html = render(<Pagination page={1281} pageCount={1284} href={href} />)
+    expect(pageLabels(html)).toEqual(["1", "…", "1,280", "1,281", "1,282", "1,283", "1,284"])
+    expect(html).toContain('href="/?page=1284"')
   })
 })

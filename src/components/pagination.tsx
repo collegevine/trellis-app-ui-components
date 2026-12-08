@@ -61,7 +61,7 @@ export function Pagination({
                 <PaginationEllipsis />
               ) : (
                 <PaginationLink isActive={place === current} {...target(place)}>
-                  {place}
+                  {place.toLocaleString()}
                 </PaginationLink>
               )}
             </PaginationItem>
