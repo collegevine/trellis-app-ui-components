@@ -61,7 +61,7 @@ const emptyMediaVariants = cva(
   }
 )
 
-/** An icon or a picture above the title. `variant="icon"` puts the icon in a muted square. */
+/** An icon or a picture above the title. Use `variant="icon"` for an icon. */
 export function EmptyMedia({
   className,
   variant = "default",
