@@ -28,11 +28,24 @@ export const badgeVariants = cva(
   }
 )
 
+/** Props for {@link Badge}. */
+export type BadgeProps = useRender.ComponentProps<"span"> & {
+  /**
+   * The badge's look. `success` marks a status that is done or good, and
+   * `destructive` one that failed or stopped. Defaults to `default`.
+   */
+  variant?:
+    | "default"
+    | "secondary"
+    | "success"
+    | "destructive"
+    | "outline"
+    | "ghost"
+    | "link"
+}
+
 /**
- * A short label, such as a status or a count. `variant` is `default`,
- * `secondary`, `success`, `destructive`, `outline`, `ghost` or `link`.
- * `success` marks a status that is done or good, and `destructive` one that
- * failed or stopped. Use `render` to make it a link.
+ * A short label, such as a status or a count. Use `render` to make it a link.
  *
  * @example
  * ```tsx
@@ -44,7 +57,7 @@ export function Badge({
   variant = "default",
   render,
   ...props
-}: useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
+}: BadgeProps) {
   return useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(
