@@ -81,4 +81,14 @@ describe("Pagination", () => {
       expect(pkg).not.toHaveProperty(part)
     }
   })
+
+  it("goes to the first page when the page is not a number", () => {
+    const html = render(<Pagination page={Number("abc")} pageCount={20} href={href} />)
+    expect(pageLabels(html)).toEqual(["1", "2", "3", "4", "5", "…", "20"])
+  })
+
+  it("rounds a page count that is not a whole number up", () => {
+    const html = render(<Pagination page={3} pageCount={214 / 25} href={href} />)
+    expect(pageLabels(html)).toEqual(["1", "2", "3", "4", "5", "…", "9"])
+  })
 })

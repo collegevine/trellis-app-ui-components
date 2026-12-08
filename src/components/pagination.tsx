@@ -34,8 +34,9 @@ export function Pagination({
   onPageChange,
   ...props
 }: PaginationProps) {
-  if (pageCount <= 1) return null
-  const current = Math.min(Math.max(page, 1), pageCount)
+  const count = Number.isFinite(pageCount) ? Math.ceil(pageCount) : 0
+  if (count <= 1) return null
+  const current = Number.isFinite(page) ? Math.min(Math.max(Math.round(page), 1), count) : 1
   const target = (to: number): PageTarget =>
     href ? { href: href(to) } : { onClick: () => onPageChange?.(to) }
 
@@ -51,7 +52,7 @@ export function Pagination({
         <PaginationItem>
           <PaginationPrevious {...(current > 1 ? target(current - 1) : { disabled: true })} />
         </PaginationItem>
-        {pageNumbers(current, pageCount).map((place, index) => (
+        {pageNumbers(current, count).map((place, index) => (
           <PaginationItem key={place === "gap" ? `gap-${index}` : place}>
             {place === "gap" ? (
               <PaginationEllipsis />
@@ -63,7 +64,7 @@ export function Pagination({
           </PaginationItem>
         ))}
         <PaginationItem>
-          <PaginationNext {...(current < pageCount ? target(current + 1) : { disabled: true })} />
+          <PaginationNext {...(current < count ? target(current + 1) : { disabled: true })} />
         </PaginationItem>
       </PaginationContent>
     </nav>
@@ -133,6 +134,7 @@ function PaginationLink({
     "data-active": isActive,
     "aria-current": isActive ? ("page" as const) : undefined,
     className: cn(
+      size === "icon" && "w-auto min-w-8 px-1.5",
       isActive &&
         "border-[var(--school-selected,var(--border))] bg-[var(--school-selected,var(--background))] text-[color:var(--school-selected-foreground,var(--foreground))] hover:bg-[var(--school-selected,var(--muted))] hover:text-[color:var(--school-selected-foreground,var(--foreground))]",
       className
