@@ -1,15 +1,20 @@
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 import { cn } from "../lib/utils.js"
 
+/** Props for {@link Separator}. */
+export type SeparatorProps = SeparatorPrimitive.Props & {
+  /** Whether the separator runs across or down. Defaults to `horizontal`. */
+  orientation?: "horizontal" | "vertical"
+}
+
 /**
  * Visually distinguishes parts of a page that are more different than similar.
- * `orientation` is `horizontal` or `vertical`.
  */
 export function Separator({
   className,
   orientation = "horizontal",
   ...props
-}: SeparatorPrimitive.Props) {
+}: SeparatorProps) {
   return (
     <SeparatorPrimitive
       data-slot="separator"
