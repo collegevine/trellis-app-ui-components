@@ -4,9 +4,8 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "../lib/utils.js"
 
 /**
- * Shares the open delay between tooltips. Put one around the app. A tooltip
- * opens 0.1 seconds after the pointer rests on its control, the same as the
- * tooltips in the CollegeVine platform.
+ * Wrap the whole app in one `TooltipProvider`, so that every tooltip opens
+ * with the same delay.
  */
 export function TooltipProvider({
   delay = 100,
