@@ -9,10 +9,25 @@ function render(element: React.ReactElement) {
   return renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
 }
 
+function listItems(html: string) {
+  return [...html.matchAll(/<li([^>]*)>([\s\S]*?)<\/li>/g)].map((m) => {
+    const text = m[2]!.replace(/<[^>]+>/g, "")
+    const classes = /class="([^"]*)"/.exec(m[1]!)?.[1]?.split(" ") ?? []
+    return { classes, label: text === "More pages" ? "…" : text }
+  })
+}
+
 function pageLabels(html: string) {
-  return [...html.matchAll(/data-slot="(pagination-link|pagination-ellipsis)"[^>]*>(\d+)?/g)].map(
-    (m) => (m[1] === "pagination-ellipsis" ? "…" : m[2])
-  )
+  return listItems(html)
+    .filter((item) => !item.classes.includes("sm:hidden"))
+    .map((item) => item.label)
+    .filter((label) => label !== "Previous" && label !== "Next")
+}
+
+function mobileLabels(html: string) {
+  return listItems(html)
+    .filter((item) => !item.classes.includes("max-sm:hidden"))
+    .map((item) => item.label)
 }
 
 const href = (page: number) => `?page=${page}`
@@ -90,5 +105,13 @@ describe("Pagination", () => {
   it("rounds a page count that is not a whole number up", () => {
     const html = render(<Pagination page={3} pageCount={214 / 25} href={href} />)
     expect(pageLabels(html)).toEqual(["1", "2", "3", "4", "5", "…", "9"])
+  })
+
+  it("shows the current page, a gap and the last page on small screens", () => {
+    const pages = (page: number) => mobileLabels(render(<Pagination page={page} pageCount={1284} href={href} />))
+    expect(pages(1281)).toEqual(["Previous", "1281", "…", "1284", "Next"])
+    expect(pages(2)).toEqual(["Previous", "2", "…", "1284", "Next"])
+    expect(pages(1283)).toEqual(["Previous", "1283", "1284", "Next"])
+    expect(pages(1284)).toEqual(["Previous", "1284", "Next"])
   })
 })

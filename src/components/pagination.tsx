@@ -53,15 +53,24 @@ export function Pagination({
           <PaginationPrevious {...(current > 1 ? target(current - 1) : { disabled: true })} />
         </PaginationItem>
         {pageNumbers(current, count).map((place, index) => (
-          <PaginationItem key={place === "gap" ? `gap-${index}` : place}>
-            {place === "gap" ? (
-              <PaginationEllipsis />
-            ) : (
-              <PaginationLink isActive={place === current} {...target(place)}>
-                {place}
-              </PaginationLink>
-            )}
-          </PaginationItem>
+          <React.Fragment key={place === "gap" ? `gap-${index}` : place}>
+            <PaginationItem
+              className={cn(place !== current && place !== count && "max-sm:hidden")}
+            >
+              {place === "gap" ? (
+                <PaginationEllipsis />
+              ) : (
+                <PaginationLink isActive={place === current} {...target(place)}>
+                  {place}
+                </PaginationLink>
+              )}
+            </PaginationItem>
+            {place === current && count - current > 1 ? (
+              <PaginationItem className="sm:hidden">
+                <PaginationEllipsis />
+              </PaginationItem>
+            ) : null}
+          </React.Fragment>
         ))}
         <PaginationItem>
           <PaginationNext {...(current < count ? target(current + 1) : { disabled: true })} />
@@ -99,10 +108,7 @@ function PaginationItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="pagination-item"
-      className={cn(
-        "max-sm:[&:has(>[data-slot=pagination-link]:not([data-active=true])):has(~li>[data-slot=pagination-link])]:hidden max-sm:[&:has(>[data-slot=pagination-ellipsis]):has(~li>[data-active=true])]:hidden",
-        className
-      )}
+      className={className}
       {...props}
     />
   )
