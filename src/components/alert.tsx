@@ -20,10 +20,10 @@ const alertVariants = cva(
 
 /**
  * A message that is important for the user to see, and that stands apart
- * visually from other content on the page, such as a warning or the result of
- * an action. `variant="destructive"` shows an error. Holds an optional icon,
- * an {@link AlertTitle}, an {@link AlertDescription} and an optional {@link
- * AlertAction}.
+ * visually from other content on the page. For example, a warning or the
+ * result of an action. `variant="destructive"` shows an error. Holds an
+ * optional icon, an {@link AlertTitle}, an {@link AlertDescription} and an
+ * optional {@link AlertAction}.
  *
  * @example
  * ```tsx
