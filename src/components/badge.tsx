@@ -32,8 +32,7 @@ export const badgeVariants = cva(
  * A short label, such as a status or a count. `variant` is `default`,
  * `secondary`, `success`, `destructive`, `outline`, `ghost` or `link`.
  * `success` marks a status that is done or good, and `destructive` one that
- * failed or stopped. The `success` look takes `--success-50` for the fill and
- * `--success-900` for the text. Use `render` to make it a link.
+ * failed or stopped. Use `render` to make it a link.
  *
  * @example
  * ```tsx
