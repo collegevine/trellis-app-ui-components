@@ -1,9 +1,22 @@
 "use client"
 
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 
-function Progress({
+/**
+ * A bar that shows how much of a task is done. `value` is from 0 to 100.
+ * Children go above the bar, such as a {@link ProgressLabel} and a {@link
+ * ProgressValue}.
+ *
+ * @example
+ * ```tsx
+ * <Progress value={64}>
+ *   <ProgressLabel>Files checked</ProgressLabel>
+ *   <ProgressValue />
+ * </Progress>
+ * ```
+ */
+export function Progress({
   className,
   children,
   value,
@@ -24,7 +37,8 @@ function Progress({
   )
 }
 
-function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
+/** The bar's background. {@link Progress} uses it already. */
+export function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
@@ -37,7 +51,8 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   )
 }
 
-function ProgressIndicator({
+/** The filled part of the bar. {@link Progress} uses it already. */
+export function ProgressIndicator({
   className,
   ...props
 }: ProgressPrimitive.Indicator.Props) {
@@ -50,7 +65,8 @@ function ProgressIndicator({
   )
 }
 
-function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
+/** The progress bar's name. */
+export function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
       className={cn("text-sm font-medium", className)}
@@ -60,7 +76,8 @@ function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   )
 }
 
-function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
+/** The progress as a percent. */
+export function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value
       className={cn(
@@ -71,12 +88,4 @@ function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
       {...props}
     />
   )
-}
-
-export {
-  Progress,
-  ProgressTrack,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressValue,
 }

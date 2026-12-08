@@ -1,7 +1,25 @@
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 
-function Empty({ className, ...props }: React.ComponentProps<"div">) {
+/**
+ * What a page or a list shows when it has nothing to show. Holds an {@link
+ * EmptyHeader} and an optional {@link EmptyContent}.
+ *
+ * @example
+ * ```tsx
+ * <Empty>
+ *   <EmptyHeader>
+ *     <EmptyMedia variant="icon"><TrayIcon /></EmptyMedia>
+ *     <EmptyTitle>No applications yet</EmptyTitle>
+ *     <EmptyDescription>New applications show here.</EmptyDescription>
+ *   </EmptyHeader>
+ *   <EmptyContent>
+ *     <Button>Import applications</Button>
+ *   </EmptyContent>
+ * </Empty>
+ * ```
+ */
+export function Empty({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty"
@@ -14,7 +32,11 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
+/**
+ * The top of the empty state. Holds the {@link EmptyMedia}, the {@link
+ * EmptyTitle} and the {@link EmptyDescription}.
+ */
+export function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-header"
@@ -39,7 +61,8 @@ const emptyMediaVariants = cva(
   }
 )
 
-function EmptyMedia({
+/** An icon or a picture above the title. Use `variant="icon"` for an icon. */
+export function EmptyMedia({
   className,
   variant = "default",
   ...props
@@ -54,7 +77,8 @@ function EmptyMedia({
   )
 }
 
-function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
+/** The empty state's title. */
+export function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-title"
@@ -67,7 +91,8 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
+/** Text under the empty state's title. */
+export function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <div
       data-slot="empty-description"
@@ -80,7 +105,8 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
-function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
+/** What the person can do next, such as a button. */
+export function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-content"
@@ -91,13 +117,4 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
       {...props}
     />
   )
-}
-
-export {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  EmptyDescription,
-  EmptyContent,
-  EmptyMedia,
 }
