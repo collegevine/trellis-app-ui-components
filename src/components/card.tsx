@@ -102,7 +102,7 @@ export function CardContent({ className, ...props }: React.ComponentProps<"div">
   )
 }
 
-/** The bottom of a card, on a muted background with a line above it. */
+/** The bottom of a card. */
 export function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
