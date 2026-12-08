@@ -2,7 +2,7 @@ import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 import { cn } from "../lib/utils.js"
 
 /**
- * A thin line between two parts of a page or a group of controls.
+ * Visually distinguishes parts of a page that are more different than similar.
  * `orientation` is `horizontal` or `vertical`.
  */
 export function Separator({
