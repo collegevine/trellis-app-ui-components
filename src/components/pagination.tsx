@@ -4,29 +4,41 @@ import { cn } from "../lib/utils.js"
 import { Button } from "./button.js"
 import { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react"
 
+/** Props for {@link Pagination}. */
+export type PaginationProps = Omit<React.ComponentProps<"nav">, "children"> & {
+  /** The current page, counted from 1. */
+  page: number
+  /** The number of pages. With one page or none, the pagination shows nothing. */
+  pageCount: number
+  /** The address of each page. With `href`, each page is a link. */
+  href?: (page: number) => string
+  /** Changes the page in place. With `onPageChange` and no `href`, each page is a button. */
+  onPageChange?: (page: number) => void
+} & ({ href: (page: number) => string } | { onPageChange: (page: number) => void })
+
 /**
  * Links to pages of results, which users can use to navigate a list or table
- * when there is more data than can fit on one page. Holds a
- * {@link PaginationContent}.
- *
- * On a screen narrower than the small breakpoint, the row shows only the
- * current page, the last page and the gap between them, so put the last
- * page's link after the other page links. A row that is still too wide
- * wraps.
+ * when there is more data than can fit on one page. Builds the links from the
+ * current page and the number of pages.
  *
  * @example
  * ```tsx
- * <Pagination>
- *   <PaginationContent>
- *     <PaginationItem><PaginationPrevious href="?page=1" /></PaginationItem>
- *     <PaginationItem><PaginationLink href="?page=1">1</PaginationLink></PaginationItem>
- *     <PaginationItem><PaginationLink href="?page=2" isActive>2</PaginationLink></PaginationItem>
- *     <PaginationItem><PaginationNext href="?page=3" /></PaginationItem>
- *   </PaginationContent>
- * </Pagination>
+ * <Pagination page={page} pageCount={12} href={(page) => `?page=${page}`} />
  * ```
  */
-export function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+export function Pagination({
+  className,
+  page,
+  pageCount,
+  href,
+  onPageChange,
+  ...props
+}: PaginationProps) {
+  if (pageCount <= 1) return null
+  const current = Math.min(Math.max(page, 1), pageCount)
+  const target = (to: number): PageTarget =>
+    href ? { href: href(to) } : { onClick: () => onPageChange?.(to) }
+
   return (
     <nav
       role="navigation"
@@ -34,15 +46,45 @@ export function Pagination({ className, ...props }: React.ComponentProps<"nav">)
       data-slot="pagination"
       className={cn("mx-auto flex w-full justify-center", className)}
       {...props}
-    />
+    >
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious {...(current > 1 ? target(current - 1) : { disabled: true })} />
+        </PaginationItem>
+        {pageNumbers(current, pageCount).map((place, index) => (
+          <PaginationItem key={place === "gap" ? `gap-${index}` : place}>
+            {place === "gap" ? (
+              <PaginationEllipsis />
+            ) : (
+              <PaginationLink isActive={place === current} {...target(place)}>
+                {place}
+              </PaginationLink>
+            )}
+          </PaginationItem>
+        ))}
+        <PaginationItem>
+          <PaginationNext {...(current < pageCount ? target(current + 1) : { disabled: true })} />
+        </PaginationItem>
+      </PaginationContent>
+    </nav>
   )
 }
 
-/** The row of page links. */
-export function PaginationContent({
-  className,
-  ...props
-}: React.ComponentProps<"ul">) {
+function pageNumbers(page: number, pageCount: number): (number | "gap")[] {
+  if (pageCount <= 7) return Array.from({ length: pageCount }, (_, i) => i + 1)
+  if (page <= 4) return [1, 2, 3, 4, 5, "gap", pageCount]
+  if (page >= pageCount - 3) {
+    return [1, "gap", ...Array.from({ length: 5 }, (_, i) => pageCount - 4 + i)]
+  }
+  return [1, "gap", page - 1, page, page + 1, "gap", pageCount]
+}
+
+type PageTarget =
+  | { href: string; onClick?: undefined; disabled?: undefined }
+  | { onClick: () => void; href?: undefined; disabled?: undefined }
+  | { disabled: true; href?: undefined; onClick?: undefined }
+
+function PaginationContent({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="pagination-content"
@@ -52,8 +94,7 @@ export function PaginationContent({
   )
 }
 
-/** One place in the row. */
-export function PaginationItem({ className, ...props }: React.ComponentProps<"li">) {
+function PaginationItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="pagination-item"
@@ -66,62 +107,46 @@ export function PaginationItem({ className, ...props }: React.ComponentProps<"li
   )
 }
 
-/**
- * Props for {@link PaginationLink}: every prop of an `<a>`, plus `isActive`,
- * `disabled` and the button sizes.
- */
-export type PaginationLinkProps = {
+type PaginationLinkProps = PageTarget & {
   isActive?: boolean
-  disabled?: boolean
-} & Pick<React.ComponentProps<typeof Button>, "size"> &
-  React.ComponentProps<"a">
+  size?: "icon" | "default"
+  className?: string
+  children?: React.ReactNode
+  "aria-label"?: string
+  "data-slot"?: string
+}
 
-/**
- * A link to one page. `isActive` marks the current page. `disabled` dims the
- * link and turns it off, for the link to the page before on the first page
- * and the link to the page after on the last page.
- *
- * In a school-branded app, the current page takes the color of selected
- * controls from `--school-selected` (see `schoolTheme`). Where selected
- * controls keep the neutral look, it has an outline.
- */
-export function PaginationLink({
+function PaginationLink({
   className,
   isActive,
-  disabled,
   size = "icon",
+  href,
+  onClick,
+  disabled,
+  "data-slot": slot = "pagination-link",
   ...props
 }: PaginationLinkProps) {
-  return (
-    <Button
-      variant={isActive ? "outline" : "ghost"}
-      size={size}
-      className={cn(
-        isActive &&
-          "border-[var(--school-selected,var(--border))] bg-[var(--school-selected,var(--background))] text-[color:var(--school-selected-foreground,var(--foreground))] hover:bg-[var(--school-selected,var(--muted))] hover:text-[color:var(--school-selected-foreground,var(--foreground))]",
-        "aria-disabled:pointer-events-none aria-disabled:opacity-50",
-        className
-      )}
-      disabled={disabled}
-      nativeButton={false}
-      render={
-        <a
-          aria-current={isActive ? "page" : undefined}
-          data-slot="pagination-link"
-          data-active={isActive}
-          {...props}
-        />
-      }
-    />
+  const shared = {
+    variant: isActive ? "outline" : "ghost",
+    size,
+    "data-slot": slot,
+    "data-active": isActive,
+    "aria-current": isActive ? ("page" as const) : undefined,
+    className: cn(
+      isActive &&
+        "border-[var(--school-selected,var(--border))] bg-[var(--school-selected,var(--background))] text-[color:var(--school-selected-foreground,var(--foreground))] hover:bg-[var(--school-selected,var(--muted))] hover:text-[color:var(--school-selected-foreground,var(--foreground))]",
+      className
+    ),
+    ...props,
+  } as const
+  return href !== undefined ? (
+    <Button href={href} {...shared} />
+  ) : (
+    <Button onClick={onClick} disabled={disabled} {...shared} />
   )
 }
 
-/** The link to the page before. The text shows on screens wider than a phone. */
-export function PaginationPrevious({
-  className,
-  text = "Previous",
-  ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+function PaginationPrevious({ className, ...props }: PaginationLinkProps) {
   return (
     <PaginationLink
       aria-label="Go to previous page"
@@ -131,17 +156,12 @@ export function PaginationPrevious({
       {...props}
     >
       <CaretLeftIcon data-icon="inline-start" />
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden sm:block">Previous</span>
     </PaginationLink>
   )
 }
 
-/** The link to the page after. The text shows on screens wider than a phone. */
-export function PaginationNext({
-  className,
-  text = "Next",
-  ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+function PaginationNext({ className, ...props }: PaginationLinkProps) {
   return (
     <PaginationLink
       aria-label="Go to next page"
@@ -150,17 +170,13 @@ export function PaginationNext({
       className={cn("pr-1.5!", className)}
       {...props}
     >
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden sm:block">Next</span>
       <CaretRightIcon data-icon="inline-end" />
     </PaginationLink>
   )
 }
 
-/** Three dots that stand for pages that the row does not show. */
-export function PaginationEllipsis({
-  className,
-  ...props
-}: React.ComponentProps<"span">) {
+function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       aria-hidden
@@ -171,8 +187,7 @@ export function PaginationEllipsis({
       )}
       {...props}
     >
-      <DotsThreeIcon
-      />
+      <DotsThreeIcon />
       <span className="sr-only">More pages</span>
     </span>
   )

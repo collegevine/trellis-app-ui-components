@@ -123,11 +123,5 @@ export {
 } from "./components/table.js"
 export {
   Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationPrevious,
-  PaginationNext,
-  PaginationEllipsis,
-  type PaginationLinkProps,
+  type PaginationProps,
 } from "./components/pagination.js"
