@@ -5,8 +5,8 @@ import { cn } from "../lib/utils.js"
 import { CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react"
 
 /**
- * The path of pages from the top of the app to the current page. Holds a
- * {@link BreadcrumbList}.
+ * The path of pages from a top-level page in the app to the current page.
+ * Holds a {@link BreadcrumbList}.
  *
  * @example
  * ```tsx
@@ -94,7 +94,7 @@ export function BreadcrumbPage({ className, ...props }: React.ComponentProps<"sp
   )
 }
 
-/** The mark between two pages. Shows a caret unless it has children. */
+/** The symbol between two pages. Shows a caret unless it has children. */
 export function BreadcrumbSeparator({
   children,
   className,
