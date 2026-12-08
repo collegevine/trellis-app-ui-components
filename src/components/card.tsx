@@ -66,7 +66,7 @@ export function CardTitle({ className, ...props }: React.ComponentProps<"div">) 
   )
 }
 
-/** A line under the card's title, in the muted color. */
+/** A line under the card's title. */
 export function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
