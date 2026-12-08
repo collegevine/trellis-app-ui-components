@@ -5,8 +5,9 @@ import { Button } from "./button.js"
 import { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react"
 
 /**
- * The page links under a long list or table. Holds a {@link
- * PaginationContent}.
+ * Links to pages of results, which users can use to navigate a list or table
+ * when there is more data than can fit on one page. Holds a
+ * {@link PaginationContent}.
  *
  * On a screen narrower than the small breakpoint, the row shows only the
  * current page, the last page and the gap between them, so put the last
