@@ -86,3 +86,13 @@ export {
   EmptyDescription,
   EmptyContent,
 } from "./components/empty.js"
+export {
+  Checkbox,
+} from "./components/checkbox.js"
+export {
+  RadioGroup,
+  RadioGroupItem,
+} from "./components/radio-group.js"
+export {
+  Switch,
+} from "./components/switch.js"
