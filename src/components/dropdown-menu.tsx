@@ -92,7 +92,7 @@ export function DropdownMenuLabel({
   )
 }
 
-/** One action in the menu. `variant="destructive"` shows it in the destructive color. */
+/** One action in the menu. Use `variant="destructive"` for an action that deletes or removes something. */
 export function DropdownMenuItem({
   className,
   inset,
