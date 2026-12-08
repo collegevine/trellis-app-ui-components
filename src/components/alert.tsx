@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 
 const alertVariants = cva(
   "group/alert relative grid w-full gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
@@ -18,7 +18,22 @@ const alertVariants = cva(
   }
 )
 
-function Alert({
+/**
+ * A box with a message in the page, such as a warning or the result of an
+ * action. `variant="destructive"` shows an error. Holds an optional icon, an
+ * {@link AlertTitle}, an {@link AlertDescription} and an optional {@link
+ * AlertAction}.
+ *
+ * @example
+ * ```tsx
+ * <Alert>
+ *   <InfoIcon />
+ *   <AlertTitle>Import finished</AlertTitle>
+ *   <AlertDescription>1,204 students were added.</AlertDescription>
+ * </Alert>
+ * ```
+ */
+export function Alert({
   className,
   variant,
   ...props
@@ -33,7 +48,8 @@ function Alert({
   )
 }
 
-function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+/** The alert's title. */
+export function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-title"
@@ -46,7 +62,8 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function AlertDescription({
+/** The alert's message, under the title. */
+export function AlertDescription({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -62,7 +79,8 @@ function AlertDescription({
   )
 }
 
-function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
+/** A control at the top right of the alert, such as a button. */
+export function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
@@ -71,5 +89,3 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
     />
   )
 }
-
-export { Alert, AlertTitle, AlertDescription, AlertAction }

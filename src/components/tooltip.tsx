@@ -1,10 +1,15 @@
 "use client"
 
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 
-function TooltipProvider({
-  delay = 0,
+/**
+ * Shares the open delay between tooltips. Put one around the app. A tooltip
+ * opens 0.1 seconds after the pointer rests on its control, the same as the
+ * tooltips in the CollegeVine platform.
+ */
+export function TooltipProvider({
+  delay = 100,
   ...props
 }: TooltipPrimitive.Provider.Props) {
   return (
@@ -16,15 +21,32 @@ function TooltipProvider({
   )
 }
 
-function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
+/**
+ * A short label that shows when the pointer rests on a control or the control
+ * has focus. Use it to name an icon button. Holds a {@link TooltipTrigger} and
+ * a {@link TooltipContent}.
+ *
+ * @example
+ * ```tsx
+ * <Tooltip>
+ *   <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Export" />}>
+ *     <ExportIcon />
+ *   </TooltipTrigger>
+ *   <TooltipContent>Export</TooltipContent>
+ * </Tooltip>
+ * ```
+ */
+export function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
-function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
+/** The control that shows the tooltip. */
+export function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
-function TooltipContent({
+/** The tooltip's label. */
+export function TooltipContent({
   className,
   side = "top",
   sideOffset = 4,
@@ -55,11 +77,9 @@ function TooltipContent({
           {...props}
         >
           {children}
-          <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
+          <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-var(--spacing)*0.5)] rotate-45 rounded-xs bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>
   )
 }
-
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }

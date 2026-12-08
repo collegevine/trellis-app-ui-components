@@ -82,3 +82,27 @@ export {
 export {
   Spinner,
 } from "./components/spinner.js"
+export {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarBadge,
+  AvatarGroup,
+  AvatarGroupCount,
+} from "./components/avatar.js"
+export {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  AlertAction,
+} from "./components/alert.js"
+export {
+  badgeVariants,
+  Badge,
+} from "./components/badge.js"
+export {
+  TooltipProvider,
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "./components/tooltip.js"

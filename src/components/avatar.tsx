@@ -2,9 +2,22 @@
 
 import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 
-function Avatar({
+/**
+ * A round picture of a person, with initials when there is no picture. Holds
+ * an {@link AvatarImage} and an {@link AvatarFallback}. `size` is `sm`,
+ * `default` or `lg`.
+ *
+ * @example
+ * ```tsx
+ * <Avatar>
+ *   <AvatarImage src={person.photoUrl} alt="" />
+ *   <AvatarFallback>MR</AvatarFallback>
+ * </Avatar>
+ * ```
+ */
+export function Avatar({
   className,
   size = "default",
   ...props
@@ -16,7 +29,7 @@ function Avatar({
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten",
+        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6",
         className
       )}
       {...props}
@@ -24,7 +37,8 @@ function Avatar({
   )
 }
 
-function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
+/** The picture in an {@link Avatar}. */
+export function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
@@ -37,7 +51,11 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   )
 }
 
-function AvatarFallback({
+/**
+ * What the {@link Avatar} shows while the picture loads or when there is none,
+ * usually initials.
+ */
+export function AvatarFallback({
   className,
   ...props
 }: AvatarPrimitive.Fallback.Props) {
@@ -53,7 +71,8 @@ function AvatarFallback({
   )
 }
 
-function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
+/** A small dot or icon at the bottom right of an {@link Avatar}, such as a status. */
+export function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="avatar-badge"
@@ -69,12 +88,13 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
-function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
+/** A row of overlapping avatars. */
+export function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="avatar-group"
       className={cn(
-        "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
+        "group/avatar-group flex -space-x-2 has-data-[size=sm]:-space-x-0.5 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
         className
       )}
       {...props}
@@ -82,7 +102,11 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function AvatarGroupCount({
+/**
+ * The circle at the end of an {@link AvatarGroup} that shows how many more
+ * people there are.
+ */
+export function AvatarGroupCount({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -90,19 +114,10 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+        "relative flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-1.5 text-sm text-muted-foreground tabular-nums ring-2 ring-background group-has-data-[size=lg]/avatar-group:h-10 group-has-data-[size=lg]/avatar-group:min-w-10 group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:px-1 group-has-data-[size=sm]/avatar-group:text-xs [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
         className
       )}
       {...props}
     />
   )
-}
-
-export {
-  Avatar,
-  AvatarImage,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarBadge,
 }
