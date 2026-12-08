@@ -5,9 +5,10 @@ import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cn } from "../lib/utils.js"
 
 /**
- * A round picture of a person, with initials when there is no picture. Holds
- * an {@link AvatarImage} and an {@link AvatarFallback}. `size` is `sm`,
- * `default` or `lg`.
+ * A round picture of a person. Holds an {@link AvatarImage} and an
+ * {@link AvatarFallback}. `size` is `sm`, `default` or `lg`.
+ *
+ * As a fallback, when there is no picture, it shows the person's initials.
  *
  * @example
  * ```tsx
