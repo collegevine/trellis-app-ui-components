@@ -13,9 +13,8 @@ export function Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {
 }
 
 /**
- * The control that opens and closes the {@link Collapsible}: its label, then a
- * chevron that points down when the section is closed and turns to point up
- * when it is open. The control has no fill in either state.
+ * The control that opens and closes the {@link Collapsible}. It shows its own
+ * chevron after the label, so do not add one.
  */
 export function CollapsibleTrigger({
   className,

@@ -74,7 +74,7 @@ export function TableFooter({ className, ...props }: React.ComponentProps<"tfoot
   )
 }
 
-/** One row. It shows the muted color on hover and when it has `data-state="selected"`. */
+/** One row. Set `data-state="selected"` on a selected row. */
 export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
