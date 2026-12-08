@@ -1,26 +1,54 @@
 import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "./button.js"
 
-function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
+/**
+ * A dialog that asks the person to confirm an action before it happens, such
+ * as a delete. It does not close when the person clicks outside it. Holds an
+ * {@link AlertDialogTrigger} and an {@link AlertDialogContent}.
+ *
+ * @example
+ * ```tsx
+ * <AlertDialog>
+ *   <AlertDialogTrigger render={<Button variant="destructive">Delete list</Button>} />
+ *   <AlertDialogContent>
+ *     <AlertDialogHeader>
+ *       <AlertDialogTitle>Delete this list?</AlertDialogTitle>
+ *       <AlertDialogDescription>The 214 students stay in the app.</AlertDialogDescription>
+ *     </AlertDialogHeader>
+ *     <AlertDialogFooter>
+ *       <AlertDialogCancel>Cancel</AlertDialogCancel>
+ *       <AlertDialogAction variant="destructive">Delete list</AlertDialogAction>
+ *     </AlertDialogFooter>
+ *   </AlertDialogContent>
+ * </AlertDialog>
+ * ```
+ */
+export function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
 }
 
-function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
+/** The control that opens the {@link AlertDialog}. */
+export function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
   return (
     <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
   )
 }
 
-function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
+/**
+ * Renders the alert dialog at the end of the page. {@link AlertDialogContent}
+ * uses it already.
+ */
+export function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
   return (
     <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />
   )
 }
 
-function AlertDialogOverlay({
+/** The dimmed layer behind the alert dialog. {@link AlertDialogContent} uses it already. */
+export function AlertDialogOverlay({
   className,
   ...props
 }: AlertDialogPrimitive.Backdrop.Props) {
@@ -36,7 +64,8 @@ function AlertDialogOverlay({
   )
 }
 
-function AlertDialogContent({
+/** The alert dialog box. `size="sm"` makes it narrower and centers its header and buttons. */
+export function AlertDialogContent({
   className,
   size = "default",
   ...props
@@ -50,7 +79,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 grid-cols-1 gap-4 rounded-xl bg-popover p-4 wrap-break-word text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
         )}
         {...props}
@@ -59,7 +88,11 @@ function AlertDialogContent({
   )
 }
 
-function AlertDialogHeader({
+/**
+ * The top of the alert dialog. Holds the {@link AlertDialogTitle}, the {@link
+ * AlertDialogDescription} and an optional {@link AlertDialogMedia}.
+ */
+export function AlertDialogHeader({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -75,7 +108,8 @@ function AlertDialogHeader({
   )
 }
 
-function AlertDialogFooter({
+/** The row of buttons at the bottom of the alert dialog. */
+export function AlertDialogFooter({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -91,7 +125,8 @@ function AlertDialogFooter({
   )
 }
 
-function AlertDialogMedia({
+/** An icon in the alert dialog's header, above or beside the title. */
+export function AlertDialogMedia({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -107,7 +142,8 @@ function AlertDialogMedia({
   )
 }
 
-function AlertDialogTitle({
+/** The alert dialog's title, as a question that the buttons answer. */
+export function AlertDialogTitle({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
@@ -115,7 +151,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "text-base font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+        "text-base font-medium wrap-anywhere sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
         className
       )}
       {...props}
@@ -123,7 +159,8 @@ function AlertDialogTitle({
   )
 }
 
-function AlertDialogDescription({
+/** Text under the title that says what the action changes. */
+export function AlertDialogDescription({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
@@ -131,7 +168,7 @@ function AlertDialogDescription({
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
       className={cn(
-        "text-sm text-balance text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "text-sm text-balance wrap-anywhere text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         className
       )}
       {...props}
@@ -139,7 +176,8 @@ function AlertDialogDescription({
   )
 }
 
-function AlertDialogAction({
+/** The button that confirms the action. Takes the {@link Button} style props. */
+export function AlertDialogAction({
   className,
   ...props
 }: React.ComponentProps<typeof Button>) {
@@ -152,7 +190,11 @@ function AlertDialogAction({
   )
 }
 
-function AlertDialogCancel({
+/**
+ * The button that closes the alert dialog with no change. Looks like an
+ * outline {@link Button}.
+ */
+export function AlertDialogCancel({
   className,
   variant = "outline",
   size = "default",
@@ -167,19 +209,4 @@ function AlertDialogCancel({
       {...props}
     />
   )
-}
-
-export {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogMedia,
-  AlertDialogOverlay,
-  AlertDialogPortal,
-  AlertDialogTitle,
-  AlertDialogTrigger,
 }
