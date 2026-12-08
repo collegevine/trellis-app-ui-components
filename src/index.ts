@@ -37,6 +37,7 @@ export {
 } from "./components/tabs.js"
 export {
   Card,
+  type CardProps,
   CardHeader,
   CardTitle,
   CardDescription,
@@ -46,6 +47,7 @@ export {
 } from "./components/card.js"
 export {
   Separator,
+  type SeparatorProps,
 } from "./components/separator.js"
 export {
   Collapsible,
@@ -65,6 +67,7 @@ export {
   Empty,
   EmptyHeader,
   EmptyMedia,
+  type EmptyMediaProps,
   EmptyTitle,
   EmptyDescription,
   EmptyContent,
@@ -84,6 +87,7 @@ export {
 } from "./components/spinner.js"
 export {
   Avatar,
+  type AvatarProps,
   AvatarImage,
   AvatarFallback,
   AvatarBadge,
@@ -92,6 +96,7 @@ export {
 } from "./components/avatar.js"
 export {
   Alert,
+  type AlertProps,
   AlertTitle,
   AlertDescription,
   AlertAction,
@@ -99,6 +104,7 @@ export {
 export {
   badgeVariants,
   Badge,
+  type BadgeProps,
 } from "./components/badge.js"
 export {
   TooltipProvider,

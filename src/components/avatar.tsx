@@ -4,9 +4,15 @@ import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cn } from "../lib/utils.js"
 
+/** Props for {@link Avatar}. */
+export type AvatarProps = AvatarPrimitive.Root.Props & {
+  /** The avatar's size. Defaults to `default`. */
+  size?: "default" | "sm" | "lg"
+}
+
 /**
  * A round picture of a person. Holds an {@link AvatarImage} and an
- * {@link AvatarFallback}. `size` is `sm`, `default` or `lg`.
+ * {@link AvatarFallback}.
  *
  * As a fallback, when there is no picture, it shows the person's initials.
  *
@@ -22,9 +28,7 @@ export function Avatar({
   className,
   size = "default",
   ...props
-}: AvatarPrimitive.Root.Props & {
-  size?: "default" | "sm" | "lg"
-}) {
+}: AvatarProps) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"

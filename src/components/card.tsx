@@ -1,10 +1,15 @@
 import * as React from "react"
 import { cn } from "../lib/utils.js"
 
+/** Props for {@link Card}. */
+export type CardProps = React.ComponentProps<"div"> & {
+  /** The card's size. `sm` is more compact. Defaults to `default`. */
+  size?: "default" | "sm"
+}
+
 /**
  * Holds one semantic group of content, in an optional {@link CardHeader}, a
- * {@link CardContent} and an optional {@link CardFooter}. `size="sm"` makes the
- * padding smaller.
+ * {@link CardContent} and an optional {@link CardFooter}.
  *
  * @example
  * ```tsx
@@ -21,7 +26,7 @@ export function Card({
   className,
   size = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: CardProps) {
   return (
     <div
       data-slot="card"

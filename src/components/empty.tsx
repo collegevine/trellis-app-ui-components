@@ -61,12 +61,18 @@ const emptyMediaVariants = cva(
   }
 )
 
-/** An icon or a picture above the title. Use `variant="icon"` for an icon. */
+/** Props for {@link EmptyMedia}. */
+export type EmptyMediaProps = React.ComponentProps<"div"> & {
+  /** `icon` for an icon, `default` for a picture. Defaults to `default`. */
+  variant?: "default" | "icon"
+}
+
+/** An icon or a picture above the title. */
 export function EmptyMedia({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof emptyMediaVariants>) {
+}: EmptyMediaProps) {
   return (
     <div
       data-slot="empty-icon"
