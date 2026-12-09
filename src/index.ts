@@ -56,12 +56,7 @@ export {
 } from "./components/collapsible.js"
 export {
   Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-  BreadcrumbEllipsis,
+  type BreadcrumbProps,
 } from "./components/breadcrumb.js"
 export {
   Empty,
@@ -74,10 +69,7 @@ export {
 } from "./components/empty.js"
 export {
   Progress,
-  ProgressTrack,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressValue,
+  type ProgressProps,
 } from "./components/progress.js"
 export {
   Skeleton,
