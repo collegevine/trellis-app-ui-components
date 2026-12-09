@@ -47,7 +47,7 @@ export function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
-/** The tooltip's label. */
+/** The text in the tooltip. */
 export function TooltipContent({
   className,
   side = "top",
