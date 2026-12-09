@@ -92,16 +92,24 @@ export function DropdownMenuLabel({
   )
 }
 
-/** One action in the menu. Use `variant="destructive"` for an action that deletes or removes something. */
+/** Props for {@link DropdownMenuItem}. */
+export type DropdownMenuItemProps = MenuPrimitive.Item.Props & {
+  /** Lines the item up with items that have an icon or a check. */
+  inset?: boolean
+  /**
+   * `destructive` marks an action that deletes or removes something. Defaults
+   * to `default`.
+   */
+  variant?: "default" | "destructive"
+}
+
+/** One action in the menu. */
 export function DropdownMenuItem({
   className,
   inset,
   variant = "default",
   ...props
-}: MenuPrimitive.Item.Props & {
-  inset?: boolean
-  variant?: "default" | "destructive"
-}) {
+}: DropdownMenuItemProps) {
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"

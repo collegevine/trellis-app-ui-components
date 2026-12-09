@@ -180,6 +180,7 @@ export {
   DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuItem,
+  type DropdownMenuItemProps,
   DropdownMenuSub,
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
