@@ -2,26 +2,25 @@
 
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
+import type { DialogOpening } from "../lib/dialog-opening.js"
 import { scrollShadow } from "../lib/scroll-shadow.js"
 import { cn } from "../lib/utils.js"
 
 import { Button } from "./button.js"
 import { XIcon } from "@phosphor-icons/react"
 
-/**
- * A panel that slides in from an edge of the screen, over the page. Holds a
- * {@link SheetTrigger} and a {@link SheetContent}.
- */
-export function Sheet({ ...props }: SheetPrimitive.Root.Props) {
+function SheetRoot({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
-/** The control that opens the sheet. */
-export function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
+function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
 }
 
-/** A control that closes the sheet. */
+/**
+ * A control that closes the {@link Sheet}, such as a Cancel button in its
+ * footer. Pass the button in `render`.
+ */
 export function SheetClose({ ...props }: SheetPrimitive.Close.Props) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
 }
@@ -43,22 +42,12 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
   )
 }
 
-/** Props for {@link SheetContent}. */
-export type SheetContentProps = SheetPrimitive.Popup.Props & {
-  /** The edge of the screen that the sheet opens from. Defaults to `right`. */
-  side?: "top" | "right" | "bottom" | "left"
-  /** Whether the sheet shows a close button. Defaults to `true`. */
-  showCloseButton?: boolean
-}
-
-/** The sheet's panel. */
-export function SheetContent({
+function SheetContent({
   className,
   children,
   side = "right",
-  showCloseButton = true,
   ...props
-}: SheetContentProps) {
+}: SheetPrimitive.Popup.Props & Pick<SheetProps, "side">) {
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -73,32 +62,26 @@ export function SheetContent({
         {...props}
       >
         {children}
-        {showCloseButton && (
-          <SheetPrimitive.Close
-            data-slot="sheet-close"
-            render={
-              <Button
-                variant="ghost"
-                className="absolute top-3 right-3"
-                size="icon-sm"
-              />
-            }
-          >
-            <XIcon
+        <SheetPrimitive.Close
+          data-slot="sheet-close"
+          render={
+            <Button
+              variant="ghost"
+              className="absolute top-3 right-3"
+              size="icon-sm"
             />
-            <span className="sr-only">Close</span>
-          </SheetPrimitive.Close>
-        )}
+          }
+        >
+          <XIcon
+          />
+          <span className="sr-only">Close</span>
+        </SheetPrimitive.Close>
       </SheetPrimitive.Popup>
     </SheetPortal>
   )
 }
 
-/**
- * The top of the sheet. Holds the {@link SheetTitle} and an optional {@link
- * SheetDescription}.
- */
-export function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
+function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
@@ -108,8 +91,7 @@ export function SheetHeader({ className, ...props }: React.ComponentProps<"div">
   )
 }
 
-/** The bottom of the sheet, for its buttons. */
-export function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
+function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
@@ -119,8 +101,7 @@ export function SheetFooter({ className, ...props }: React.ComponentProps<"div">
   )
 }
 
-/** The sheet's title. */
-export function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
+function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
@@ -133,8 +114,7 @@ export function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) 
   )
 }
 
-/** Text under the sheet's title. */
-export function SheetDescription({
+function SheetDescription({
   className,
   ...props
 }: SheetPrimitive.Description.Props) {
@@ -144,5 +124,67 @@ export function SheetDescription({
       className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
+  )
+}
+
+/** Props for {@link Sheet}. */
+export type SheetProps = DialogOpening & {
+  /** The name of the sheet, such as "Filter students". Screen readers announce it. */
+  title: string
+  /** Text under the title that explains the sheet. */
+  description?: React.ReactNode
+  /**
+   * The content of the sheet. It scrolls between the title and the footer
+   * when it is too long for the screen.
+   */
+  children: React.ReactNode
+  /**
+   * The buttons at the bottom of the sheet. Use a {@link SheetClose} for a
+   * button that closes it.
+   */
+  footer?: React.ReactNode
+  /** The edge of the screen that the sheet opens from. Defaults to `right`. */
+  side?: "top" | "right" | "bottom" | "left"
+}
+
+/**
+ * A panel that slides in from an edge of the screen, over the page. It
+ * always has a close button at the top right.
+ *
+ * @example
+ * ```tsx
+ * <Sheet
+ *   trigger={<Button variant="outline">Filters</Button>}
+ *   title="Filter students"
+ *   footer={<SheetClose render={<Button>Show results</Button>} />}
+ * >
+ *   <FieldGroup>…</FieldGroup>
+ * </Sheet>
+ * ```
+ */
+export function Sheet({
+  trigger,
+  open,
+  onOpenChange,
+  title,
+  description,
+  children,
+  footer,
+  side,
+}: SheetProps) {
+  return (
+    <SheetRoot open={open} onOpenChange={onOpenChange}>
+      {trigger && <SheetTrigger render={trigger} />}
+      <SheetContent side={side}>
+        <SheetHeader>
+          <SheetTitle>{title}</SheetTitle>
+          {description && <SheetDescription>{description}</SheetDescription>}
+        </SheetHeader>
+        <div data-slot="sheet-body" className="px-4">
+          {children}
+        </div>
+        {footer && <SheetFooter>{footer}</SheetFooter>}
+      </SheetContent>
+    </SheetRoot>
   )
 }

@@ -128,13 +128,8 @@ export {
 } from "./components/pagination.js"
 export {
   Dialog,
-  DialogTrigger,
+  type DialogProps,
   DialogClose,
-  DialogContent,
-  DialogHeader,
-  DialogFooter,
-  DialogTitle,
-  DialogDescription,
 } from "./components/dialog.js"
 export {
   AlertDialog,
@@ -142,12 +137,6 @@ export {
 } from "./components/alert-dialog.js"
 export {
   Sheet,
-  SheetTrigger,
+  type SheetProps,
   SheetClose,
-  SheetContent,
-  type SheetContentProps,
-  SheetHeader,
-  SheetFooter,
-  SheetTitle,
-  SheetDescription,
 } from "./components/sheet.js"
