@@ -8,25 +8,49 @@ import {
   plainPageColor,
   unbrandedFrameColors,
   type BrandingStep,
+  type FrameColors,
 } from "../lib/branding.js"
 import { cn } from "../lib/utils.js"
 
+/** One version of a school logo, such as its logo for light backgrounds or its logo for dark backgrounds. */
+export interface SchoolLogo {
+  /** The address of the image. */
+  src: string
+  /**
+   * True when the image already shows the school's name, as a wordmark does.
+   * The frame then leaves out the name next to the logo.
+   */
+  showsName?: boolean
+  /**
+   * The background that the school uploaded this version for: `light` or
+   * `dark`. A version without one counts as a logo for light backgrounds.
+   */
+  background?: "light" | "dark"
+}
+
 /** The school whose brand the frame shows. */
 export interface FrameSchool {
-  /** The school's name, shown in the top edge of the frame. */
+  /** The school's name, used next to the logo, in the logo's text alternative, and in place of the logo when the school has none. */
   name: string
   /** The school's primary color, as a hex value. */
   primaryColor: string
+  /**
+   * Every version of the school logo that the app has. The frame shows the
+   * school's logo for the frame's background, as the school uploaded it. When
+   * the school has no logo for that background, the frame shows the school's
+   * name instead.
+   */
+  logos: SchoolLogo[]
 }
 
 /**
  * Where the frame puts the nav.
  *
  * - `top`: the app name and the nav sit in the top edge of the frame, next to
- *   the school name. Without a school, the app name starts the top edge.
- * - `left`: the nav runs down the left side of the frame, under the school
- *   name and the app name.
- * - `plain`: no frame. The school name sits above the page. With a school brand, the
+ *   the logo. Without a school, the app name starts the top edge.
+ * - `left`: the nav runs down the left side of the frame, under the logo and
+ *   the app name.
+ * - `plain`: no frame. The logo sits above the page. With a school brand, the
  *   page is white at the `low` level, a light gray at the
  *   `medium` level, and a very light tint in the hue of the school's primary
  *   color at the `high` level. A primary color close to gray, black or white
@@ -53,7 +77,7 @@ export type AppFrameBrand =
   | {
       /**
        * No school brand. The frame takes the CollegeVine look, and the app
-       * name sits where the school name goes. With no nav, there is no frame.
+       * name sits where the logo goes. With no nav, there is no frame.
        */
       school?: undefined
       step?: undefined
@@ -73,16 +97,31 @@ export type AppFrameProps = AppFrameBrand & {
   className?: string
 }
 
-function SchoolName({ school }: { school: FrameSchool }) {
-  return <span className="min-w-0 truncate text-sm font-semibold">{school.name}</span>
+function logoFor(school: FrameSchool, background: FrameColors["logoBackground"]) {
+  return school.logos.find((logo) => (logo.background ?? "light") === background)
+}
+
+function Logo({ school, logo }: { school: FrameSchool; logo: SchoolLogo }) {
+  const name = logo.showsName ? null : <span className="truncate text-sm font-semibold">{school.name}</span>
+  return (
+    <span className="flex min-w-0 items-center gap-2.5">
+      <img
+        data-slot="app-frame-logo"
+        src={logo.src}
+        alt={`${school.name} logo`}
+        className="h-7 w-auto shrink-0"
+      />
+      {name}
+    </span>
+  )
 }
 
 /**
  * The frame around an app. It wraps the page on all four sides, holds the
- * app's nav, and shows the school name in its top edge.
+ * app's nav, and shows the school logo in its top edge.
  *
  * Without a `school`, the frame takes the CollegeVine look, and the app name
- * sits where the school name goes. An app with no school and no nav gets no frame.
+ * sits where the logo goes. An app with no school and no nav gets no frame.
  *
  * Only the page scrolls, and the frame stays in place. The bottom edge of the
  * frame comes into view when the user scrolls to the end of the page. Where the
@@ -98,11 +137,12 @@ function SchoolName({ school }: { school: FrameSchool }) {
  * color the frame shows. Call `defaultBrandingStep` with who the app is for to
  * get the level of a school's first app.
  *
- * - `low`: a very light gray frame around a white page.
+ * - `low`: a light gray frame around a white page.
  * - `medium`: a light frame in the hue of the school's primary color, around
  *   a white page. A primary color close to gray, black or white gets the light
  *   gray frame of the `low` level.
- * - `high`: the school's primary color around a white page.
+ * - `high`: the school's primary color around a white page, with the
+ *   school's logo for dark backgrounds when the color is dark.
  *
  * The selected nav item takes its fill from the frame, so it shows on every
  * frame. Put the values from `schoolTheme` on the `<html>` element too, for
@@ -111,7 +151,7 @@ function SchoolName({ school }: { school: FrameSchool }) {
  * @example
  * ```tsx
  * <AppFrame
- *   school={{ name: "Northfield University", primaryColor: brand.primaryColor }}
+ *   school={{ name: "Northfield University", primaryColor: brand.primaryColor, logos: brand.logos }}
  *   step={defaultBrandingStep("staff")}
  *   appName="Admissions dashboard"
  *   nav={
@@ -155,6 +195,11 @@ export function AppFrame({
   }, [layout])
 
   const colors = school ? frameColors(school.primaryColor, step) : unbrandedFrameColors()
+  const schoolName = school ? <span className="min-w-0 truncate text-sm font-semibold">{school.name}</span> : null
+  const identityOn = (background: FrameColors["logoBackground"] = colors.logoBackground) => {
+    const logo = school ? logoFor(school, background) : undefined
+    return school && logo ? <Logo school={school} logo={logo} /> : schoolName
+  }
 
   if (layout === "plain" || (!school && !nav)) {
     return (
@@ -166,7 +211,7 @@ export function AppFrame({
       >
         {school ? (
           <header className="flex h-14 items-center px-6">
-            <SchoolName school={school} />
+            {identityOn("light")}
           </header>
         ) : null}
         <main className={className}>{children}</main>
@@ -183,13 +228,12 @@ export function AppFrame({
     "--frame-nav-hover": colors.navHover,
   } as CSSProperties
   const title = appName ? <span className="shrink-0 text-sm font-semibold">{appName}</span> : null
-  const identity = school ? <SchoolName school={school} /> : title
   const canvas = (
     <style>{`html{background-color:${colors.frame};scrollbar-gutter:auto}body{background-color:transparent}`}</style>
   )
   const sideNav = (
     <>
-      <div className="flex h-14 shrink-0 items-center px-6">{identity}</div>
+      <div className="flex h-14 shrink-0 items-center px-6">{school ? identityOn() : title}</div>
       {school && appName ? <div className="px-6 pt-2 pb-2 text-sm font-semibold">{appName}</div> : null}
       {nav ? (
         <nav data-slot="app-frame-nav" className="flex flex-col gap-0.5 px-3 pb-3">
@@ -223,7 +267,7 @@ export function AppFrame({
           </Drawer.Portal>
         </Drawer.Root>
       ) : null}
-      <span className={cn("flex min-w-0 items-center", nav ? "" : "px-2")}>{identity}</span>
+      <span className={cn("flex min-w-0 items-center", nav ? "" : "px-2")}>{school ? identityOn() : title}</span>
     </div>
   )
   const page = (
@@ -282,7 +326,7 @@ export function AppFrame({
       {canvas}
       {mobileBar}
       <header className="hidden h-14 shrink-0 items-center gap-4 px-4 md:flex">
-        {identity}
+        {school ? identityOn() : title}
         {school && title ? (
           <>
             <span aria-hidden="true" className="h-5 w-px shrink-0 bg-current opacity-30" />
