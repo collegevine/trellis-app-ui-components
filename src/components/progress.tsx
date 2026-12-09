@@ -3,33 +3,48 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cn } from "../lib/utils.js"
 
+/** Props for {@link Progress}. */
+export type ProgressProps = Omit<
+  ProgressPrimitive.Root.Props,
+  "className" | "children" | "aria-label" | "aria-labelledby"
+> & {
+  /** The progress bar's name, above the bar. Every progress bar has one. */
+  label: string
+  /** Hides the label, so that only screen readers read it, as on a bar in a table row. */
+  hideLabel?: boolean
+  /** Shows the progress as a percent, across from the label. */
+  showValue?: boolean
+  /** Classes for the outermost element. */
+  className?: string
+}
+
 /**
- * A bar that shows how much of a task is done. `value` is from 0 to 100.
- * Children go above the bar, such as a {@link ProgressLabel} and a {@link
- * ProgressValue}.
+ * A bar that shows how much of a task is done, with its label above it.
+ * `value` is from 0 to 100.
  *
  * @example
  * ```tsx
- * <Progress value={64}>
- *   <ProgressLabel>Files checked</ProgressLabel>
- *   <ProgressValue />
- * </Progress>
+ * <Progress label="Files checked" value={64} showValue />
  * ```
  */
 export function Progress({
+  label,
+  hideLabel,
+  showValue,
   className,
-  children,
   value,
   ...props
-}: ProgressPrimitive.Root.Props) {
+}: ProgressProps) {
   return (
     <ProgressPrimitive.Root
       value={value}
+      aria-label={hideLabel ? label : undefined}
       data-slot="progress"
       className={cn("flex flex-wrap gap-3", className)}
       {...props}
     >
-      {children}
+      {!hideLabel && <ProgressLabel>{label}</ProgressLabel>}
+      {showValue && <ProgressValue />}
       <ProgressTrack>
         <ProgressIndicator />
       </ProgressTrack>
@@ -37,8 +52,7 @@ export function Progress({
   )
 }
 
-/** The bar's background. {@link Progress} uses it already. */
-export function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
+function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
@@ -51,8 +65,7 @@ export function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.P
   )
 }
 
-/** The filled part of the bar. {@link Progress} uses it already. */
-export function ProgressIndicator({
+function ProgressIndicator({
   className,
   ...props
 }: ProgressPrimitive.Indicator.Props) {
@@ -65,8 +78,7 @@ export function ProgressIndicator({
   )
 }
 
-/** The progress bar's name. */
-export function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
+function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
       className={cn("text-sm font-medium", className)}
@@ -76,8 +88,7 @@ export function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.P
   )
 }
 
-/** The progress as a percent. */
-export function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
+function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value
       className={cn(
