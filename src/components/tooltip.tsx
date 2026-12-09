@@ -1,23 +1,23 @@
 "use client"
 
+import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "../lib/utils.js"
 
-/**
- * Wrap the whole app in one `TooltipProvider`, so that every tooltip opens
- * with the same delay.
- */
-export function TooltipProvider({
-  delay = 100,
-  ...props
-}: TooltipPrimitive.Provider.Props) {
-  return (
-    <TooltipPrimitive.Provider
-      data-slot="tooltip-provider"
-      delay={delay}
-      {...props}
-    />
-  )
+export interface TooltipProps {
+  /** The text in the tooltip. */
+  text: string
+  /**
+   * The content or UI element that the tooltip explains. The user must be able
+   * to move the keyboard focus to it, so that the tooltip also shows for
+   * keyboard users.
+   */
+  children: React.ReactElement
+  /**
+   * The side of the content or UI element where the tooltip shows. The
+   * default is the top.
+   */
+  side?: "top" | "right" | "bottom" | "left"
 }
 
 /**
@@ -26,33 +26,40 @@ export function TooltipProvider({
  * focus to it. A tooltip does not show on a touch screen, so never put
  * information that the user needs only in a tooltip.
  *
- * Holds a {@link TooltipTrigger} and a {@link TooltipContent}.
- *
  * @example
  * ```tsx
- * <Tooltip>
- *   <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Export" />}>
+ * <Tooltip text="Export">
+ *   <Button variant="ghost" size="icon" aria-label="Export">
  *     <ExportIcon />
- *   </TooltipTrigger>
- *   <TooltipContent>Export</TooltipContent>
+ *   </Button>
  * </Tooltip>
  * ```
  */
-export function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
-  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+export function Tooltip({ text, children, side = "top" }: TooltipProps) {
+  const descriptionId = React.useId()
+  const trigger = children as React.ReactElement<{ "aria-describedby"?: string }>
+  const describedBy = [trigger.props["aria-describedby"], descriptionId]
+    .filter(Boolean)
+    .join(" ")
+  return (
+    <TooltipPrimitive.Root data-slot="tooltip">
+      <TooltipTrigger
+        delay={100}
+        render={React.cloneElement(trigger, { "aria-describedby": describedBy })}
+      />
+      <span id={descriptionId} className="sr-only">
+        {text}
+      </span>
+      <TooltipContent side={side}>{text}</TooltipContent>
+    </TooltipPrimitive.Root>
+  )
 }
 
-/**
- * The content or UI element that the tooltip explains. The user must be able
- * to move the keyboard focus to it, so that the tooltip also shows for
- * keyboard users.
- */
-export function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
+function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
-/** The text in the tooltip. */
-export function TooltipContent({
+function TooltipContent({
   className,
   side = "top",
   sideOffset = 4,

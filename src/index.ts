@@ -107,8 +107,6 @@ export {
   type BadgeProps,
 } from "./components/badge.js"
 export {
-  TooltipProvider,
   Tooltip,
-  TooltipTrigger,
-  TooltipContent,
+  type TooltipProps,
 } from "./components/tooltip.js"
