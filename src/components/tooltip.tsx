@@ -21,9 +21,12 @@ export function TooltipProvider({
 }
 
 /**
- * A short label that shows when the pointer rests on a control or the control
- * has focus. Use it to name an icon button. Holds a {@link TooltipTrigger} and
- * a {@link TooltipContent}.
+ * A short label that explains content or a UI element to the user. It shows
+ * when the user hovers over that content or UI element, or moves the keyboard
+ * focus to it. A tooltip does not show on a touch screen, so never put
+ * information that the user needs only in a tooltip.
+ *
+ * Holds a {@link TooltipTrigger} and a {@link TooltipContent}.
  *
  * @example
  * ```tsx
