@@ -138,16 +138,7 @@ export {
 } from "./components/dialog.js"
 export {
   AlertDialog,
-  AlertDialogTrigger,
-  AlertDialogContent,
-  type AlertDialogContentProps,
-  AlertDialogHeader,
-  AlertDialogFooter,
-  AlertDialogMedia,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogAction,
-  AlertDialogCancel,
+  type AlertDialogProps,
 } from "./components/alert-dialog.js"
 export {
   Sheet,
