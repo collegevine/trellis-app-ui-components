@@ -25,10 +25,14 @@ export type AlertProps = React.ComponentProps<"div"> & {
 }
 
 /**
- * A message that is important for the user to see, and that stands apart
- * visually from other content on the page. For example, a warning or the
- * result of an action. Holds an optional icon, an {@link AlertTitle}, an
- * {@link AlertDescription} and an optional {@link AlertAction}.
+ * A message that the user must see, and that therefore stands apart visually
+ * from other content on the page. For example, an error that the user must fix
+ * before they continue, or a warning that a deadline has passed. Use alerts
+ * sparingly, because when a user gets too many alerts over time or at once,
+ * each alert gets less attention.
+ *
+ * Holds an optional icon, an {@link AlertTitle}, an {@link AlertDescription}
+ * and an optional {@link AlertAction}.
  *
  * @example
  * ```tsx
