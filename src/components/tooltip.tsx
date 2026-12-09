@@ -42,7 +42,11 @@ export function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
-/** The control that shows the tooltip. */
+/**
+ * The content or UI element that the tooltip explains. The user must be able
+ * to move the keyboard focus to it, so that the tooltip also shows for
+ * keyboard users.
+ */
 export function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
