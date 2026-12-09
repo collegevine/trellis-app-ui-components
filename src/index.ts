@@ -56,12 +56,7 @@ export {
 } from "./components/collapsible.js"
 export {
   Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-  BreadcrumbEllipsis,
+  type BreadcrumbProps,
 } from "./components/breadcrumb.js"
 export {
   Empty,
@@ -74,10 +69,7 @@ export {
 } from "./components/empty.js"
 export {
   Progress,
-  ProgressTrack,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressValue,
+  type ProgressProps,
 } from "./components/progress.js"
 export {
   Skeleton,
@@ -107,10 +99,8 @@ export {
   type BadgeProps,
 } from "./components/badge.js"
 export {
-  TooltipProvider,
   Tooltip,
-  TooltipTrigger,
-  TooltipContent,
+  type TooltipProps,
 } from "./components/tooltip.js"
 export {
   Table,
@@ -128,13 +118,8 @@ export {
 } from "./components/pagination.js"
 export {
   Dialog,
-  DialogTrigger,
+  type DialogProps,
   DialogClose,
-  DialogContent,
-  DialogHeader,
-  DialogFooter,
-  DialogTitle,
-  DialogDescription,
 } from "./components/dialog.js"
 export {
   AlertDialog,
@@ -142,15 +127,10 @@ export {
 } from "./components/alert-dialog.js"
 export {
   Sheet,
-  SheetTrigger,
+  type SheetProps,
   SheetClose,
-  SheetContent,
-  type SheetContentProps,
-  SheetHeader,
-  SheetFooter,
-  SheetTitle,
-  SheetDescription,
 } from "./components/sheet.js"
+export type { DialogOpening } from "./lib/dialog-opening.js"
 export {
   Popover,
   PopoverTrigger,

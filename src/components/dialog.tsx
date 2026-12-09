@@ -2,37 +2,17 @@
 
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
+import type { DialogOpening } from "../lib/dialog-opening.js"
 import { cn } from "../lib/utils.js"
 
 import { Button } from "./button.js"
 import { XIcon } from "@phosphor-icons/react"
 
-/**
- * A box over the page for a task that the user finishes or cancels, such as
- * a short form. Holds a {@link DialogTrigger} and a {@link DialogContent}.
- *
- * @example
- * ```tsx
- * <Dialog>
- *   <DialogTrigger render={<Button>Add note</Button>} />
- *   <DialogContent>
- *     <DialogHeader>
- *       <DialogTitle>Add a note</DialogTitle>
- *     </DialogHeader>
- *     …
- *     <DialogFooter>
- *       <Button>Save note</Button>
- *     </DialogFooter>
- *   </DialogContent>
- * </Dialog>
- * ```
- */
-export function Dialog({ ...props }: DialogPrimitive.Root.Props) {
+function DialogRoot({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
-/** The control that opens the {@link Dialog}. */
-export function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
+function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
@@ -40,7 +20,10 @@ function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
 }
 
-/** A control that closes the {@link Dialog}. */
+/**
+ * A control that closes the {@link Dialog}, such as a Cancel button in its
+ * footer. Pass the button in `render`.
+ */
 export function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
@@ -61,15 +44,11 @@ function DialogOverlay({
   )
 }
 
-/** The dialog box. It has a close button at the top right unless `showCloseButton` is false. */
-export function DialogContent({
+function DialogContent({
   className,
   children,
-  showCloseButton = true,
   ...props
-}: DialogPrimitive.Popup.Props & {
-  showCloseButton?: boolean
-}) {
+}: DialogPrimitive.Popup.Props) {
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -82,32 +61,26 @@ export function DialogContent({
         {...props}
       >
         {children}
-        {showCloseButton && (
-          <DialogPrimitive.Close
-            data-slot="dialog-close"
-            render={
-              <Button
-                variant="ghost"
-                className="absolute top-2 right-2"
-                size="icon-sm"
-              />
-            }
-          >
-            <XIcon
+        <DialogPrimitive.Close
+          data-slot="dialog-close"
+          render={
+            <Button
+              variant="ghost"
+              className="absolute top-2 right-2"
+              size="icon-sm"
             />
-            <span className="sr-only">Close</span>
-          </DialogPrimitive.Close>
-        )}
+          }
+        >
+          <XIcon
+          />
+          <span className="sr-only">Close</span>
+        </DialogPrimitive.Close>
       </DialogPrimitive.Popup>
     </DialogPortal>
   )
 }
 
-/**
- * The top of the dialog. Holds the {@link DialogTitle} and an optional {@link
- * DialogDescription}.
- */
-export function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
@@ -117,18 +90,7 @@ export function DialogHeader({ className, ...props }: React.ComponentProps<"div"
   )
 }
 
-/**
- * The row of buttons at the bottom of the dialog. `showCloseButton` adds a
- * button that closes the dialog.
- */
-export function DialogFooter({
-  className,
-  showCloseButton = false,
-  children,
-  ...props
-}: React.ComponentProps<"div"> & {
-  showCloseButton?: boolean
-}) {
+function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-footer"
@@ -137,19 +99,11 @@ export function DialogFooter({
         className
       )}
       {...props}
-    >
-      {children}
-      {showCloseButton && (
-        <DialogPrimitive.Close render={<Button variant="outline" />}>
-          Close
-        </DialogPrimitive.Close>
-      )}
-    </div>
+    />
   )
 }
 
-/** The dialog's title. */
-export function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
+function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
@@ -162,8 +116,7 @@ export function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props
   )
 }
 
-/** Text under the dialog's title. */
-export function DialogDescription({
+function DialogDescription({
   className,
   ...props
 }: DialogPrimitive.Description.Props) {
@@ -176,5 +129,64 @@ export function DialogDescription({
       )}
       {...props}
     />
+  )
+}
+
+/** Props for {@link Dialog}. */
+export type DialogProps = DialogOpening & {
+  /** The name of the task, such as "Add a note". Screen readers announce it. */
+  title: string
+  /** Text under the title that explains the task. */
+  description?: React.ReactNode
+  /** The content of the dialog, such as a short form. */
+  children: React.ReactNode
+  /**
+   * The buttons at the bottom of the dialog. Use a {@link DialogClose} for a
+   * button that closes it.
+   */
+  footer?: React.ReactNode
+}
+
+/**
+ * A box over the page for a task that the user finishes or cancels, such as
+ * a short form. It always has a close button at the top right.
+ *
+ * @example
+ * ```tsx
+ * <Dialog
+ *   trigger={<Button>Add note</Button>}
+ *   title="Add a note"
+ *   footer={
+ *     <>
+ *       <DialogClose render={<Button variant="outline">Cancel</Button>} />
+ *       <Button onClick={saveNote}>Save note</Button>
+ *     </>
+ *   }
+ * >
+ *   <TextArea label="Note" />
+ * </Dialog>
+ * ```
+ */
+export function Dialog({
+  trigger,
+  open,
+  onOpenChange,
+  title,
+  description,
+  children,
+  footer,
+}: DialogProps) {
+  return (
+    <DialogRoot open={open} onOpenChange={onOpenChange}>
+      {trigger && <DialogTrigger render={trigger} />}
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          {description && <DialogDescription>{description}</DialogDescription>}
+        </DialogHeader>
+        <div data-slot="dialog-body">{children}</div>
+        {footer && <DialogFooter>{footer}</DialogFooter>}
+      </DialogContent>
+    </DialogRoot>
   )
 }
