@@ -37,18 +37,13 @@ export function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Pr
   )
 }
 
-/**
- * Renders the alert dialog at the end of the page. {@link AlertDialogContent}
- * uses it already.
- */
-export function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
+function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
   return (
     <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />
   )
 }
 
-/** The dimmed layer behind the alert dialog. {@link AlertDialogContent} uses it already. */
-export function AlertDialogOverlay({
+function AlertDialogOverlay({
   className,
   ...props
 }: AlertDialogPrimitive.Backdrop.Props) {
