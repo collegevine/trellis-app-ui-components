@@ -69,6 +69,18 @@ describe("Tooltip", () => {
     expect(document.getElementById(ids[1]!)?.textContent).toBe("Export the student list")
   })
 
+  it("adds no description when the element's name already says the text", () => {
+    const root = render(
+      <Tooltip text="Export">
+        <button type="button" aria-label=" Export ">
+          <svg />
+        </button>
+      </Tooltip>
+    )
+    expect(root.querySelector("button")!.hasAttribute("aria-describedby")).toBe(false)
+    expect(root.querySelector(".sr-only")).toBeNull()
+  })
+
   it("opens after a short delay with no provider", () => {
     vi.useFakeTimers()
     const root = render(<ExportTooltip />)

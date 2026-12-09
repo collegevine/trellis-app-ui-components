@@ -37,7 +37,11 @@ export interface TooltipProps {
  */
 export function Tooltip({ text, children, side = "top" }: TooltipProps) {
   const descriptionId = React.useId()
-  const trigger = children as React.ReactElement<{ "aria-describedby"?: string }>
+  const trigger = children as React.ReactElement<{
+    "aria-describedby"?: string
+    "aria-label"?: string
+  }>
+  const describe = trigger.props["aria-label"]?.trim() !== text.trim()
   const describedBy = [trigger.props["aria-describedby"], descriptionId]
     .filter(Boolean)
     .join(" ")
@@ -45,11 +49,17 @@ export function Tooltip({ text, children, side = "top" }: TooltipProps) {
     <TooltipPrimitive.Root data-slot="tooltip">
       <TooltipTrigger
         delay={100}
-        render={React.cloneElement(trigger, { "aria-describedby": describedBy })}
+        render={
+          describe
+            ? React.cloneElement(trigger, { "aria-describedby": describedBy })
+            : trigger
+        }
       />
-      <span id={descriptionId} className="sr-only">
-        {text}
-      </span>
+      {describe && (
+        <span id={descriptionId} className="sr-only">
+          {text}
+        </span>
+      )}
       <TooltipContent side={side}>{text}</TooltipContent>
     </TooltipPrimitive.Root>
   )
