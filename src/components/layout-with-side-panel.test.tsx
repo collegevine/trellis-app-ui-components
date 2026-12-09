@@ -44,14 +44,14 @@ afterEach(() => {
   wide = true
 })
 
-function render(props: Partial<LayoutWithSidePanelProps> = {}) {
+function render({
+  children = <p>Transcript for Jordan Alvarez</p>,
+  ...props
+}: Partial<LayoutWithSidePanelProps> = {}) {
   mount(
-    <LayoutWithSidePanel
-      panel={<p>Applicants waiting for review</p>}
-      panelLabel="Review queue"
-      mainContent={<p>Transcript for Jordan Alvarez</p>}
-      {...props}
-    />
+    <LayoutWithSidePanel panel={<p>Applicants waiting for review</p>} panelLabel="Review queue" {...props}>
+      {children}
+    </LayoutWithSidePanel>
   )
 }
 
@@ -111,7 +111,7 @@ describe("LayoutWithSidePanel on a wide screen", () => {
 
   it("does not type check without a panel name", () => {
     // @ts-expect-error A panel must have a name.
-    const layout = <LayoutWithSidePanel panel={<p>Queue</p>} mainContent="Details" />
+    const layout = <LayoutWithSidePanel panel={<p>Queue</p>}>Details</LayoutWithSidePanel>
     expect(layout).toBeTruthy()
   })
 })
@@ -172,8 +172,9 @@ describe("LayoutWithSidePanel on a small screen", () => {
               Jordan Alvarez
             </button>
           }
-          mainContent={<p>Transcript</p>}
-        />
+        >
+          <p>Transcript</p>
+        </LayoutWithSidePanel>
       )
     }
     mount(<Page />)
@@ -396,7 +397,7 @@ describe("LayoutWithSidePanel when the screen crosses the drawer width", () => {
   }
 
   it("keeps the main content running as the screen narrows, so a video or a half-filled form keeps its state", () => {
-    render({ mainContent: <Recording /> })
+    render({ children: <Recording /> })
     const before = main()!.querySelector("button")!
     act(() => before.click())
     setScreen(false)
@@ -406,7 +407,7 @@ describe("LayoutWithSidePanel when the screen crosses the drawer width", () => {
 
   it("keeps the main content running as the screen widens", () => {
     wide = false
-    render({ mainContent: <Recording /> })
+    render({ children: <Recording /> })
     const before = main()!.querySelector("button")!
     act(() => before.click())
     setScreen(true)
