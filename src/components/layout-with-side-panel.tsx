@@ -39,8 +39,8 @@ export type LayoutWithSidePanelProps = Omit<ComponentProps<"div">, "children"> &
   panelOpen?: boolean
   /** Called when the panel's drawer opens or closes on a small screen. */
   onPanelOpenChange?: (open: boolean) => void
-  /** The main content. */
-  mainContent: ReactNode
+  /** The main content, written between the layout's tags. */
+  children: ReactNode
 }
 
 /**
@@ -65,9 +65,10 @@ export type LayoutWithSidePanelProps = Omit<ComponentProps<"div">, "children"> &
  *     side="start"
  *     panelLabel="Applicants"
  *     panel={<ApplicantList />}
- *     mainContent={<ApplicantDetails />}
  *     className="gap-6"
- *   />
+ *   >
+ *     <ApplicantDetails />
+ *   </LayoutWithSidePanel>
  * </ContentColumn>
  * ```
  */
@@ -78,7 +79,7 @@ export function LayoutWithSidePanel({
   panelOpen,
   onPanelOpenChange,
   className,
-  mainContent,
+  children,
   ...props
 }: LayoutWithSidePanelProps) {
   const wide = useWideScreen()
@@ -140,7 +141,7 @@ export function LayoutWithSidePanel({
         data-slot="main-content"
         className={cn("min-w-0", wide && "flex-1", wide && (fromStart ? "order-3" : "order-1"))}
       >
-        {mainContent}
+        {children}
       </div>
       {wide && (
         <aside
