@@ -9,7 +9,7 @@ import { buttonVariants } from "./button.js"
 
 const WIDE = "(min-width: 1024px)"
 
-function subscribe(onChange: () => void) {
+function subscribeToWindowWidthChanges(onChange: () => void) {
   const query = window.matchMedia(WIDE)
   query.addEventListener("change", onChange)
   return () => query.removeEventListener("change", onChange)
@@ -17,7 +17,7 @@ function subscribe(onChange: () => void) {
 
 function useWideScreen() {
   return useSyncExternalStore(
-    subscribe,
+    subscribeToWindowWidthChanges,
     () => window.matchMedia(WIDE).matches,
     () => true
   )
