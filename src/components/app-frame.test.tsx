@@ -120,6 +120,30 @@ describe("AppFrame", () => {
     expect(render(<AppFrame school={redmond} step="high" layout="plain" />)).not.toContain("<style>")
   })
 
+  it("sizes a logo from its width and height, so a wide logo and a compact logo look equally heavy", () => {
+    const sized = (width: number, height: number): FrameSchool => ({
+      ...northfield,
+      logos: [{ src: "/logos/northfield-web.png", width, height }],
+    })
+    const pixels = (tag: string, side: "width" | "height") => Number(tag.match(new RegExp(`${side}:(\\d+)px`))?.[1])
+
+    const wide = logoTag(render(<AppFrame school={sized(800, 100)} step="low" />))
+    const compact = logoTag(render(<AppFrame school={sized(400, 100)} step="low" />))
+
+    expect(pixels(wide, "height")).toBeLessThan(pixels(compact, "height"))
+    expect(pixels(wide, "width") * pixels(wide, "height")).toBeCloseTo(
+      pixels(compact, "width") * pixels(compact, "height"),
+      -2
+    )
+    expect(wide).not.toContain("visibility:hidden")
+  })
+
+  it("shows a logo without a size at once, at the fixed height", () => {
+    const tag = logoTag(render(<AppFrame school={northfield} step="low" />))
+    expect(tag).toContain("h-7")
+    expect(tag).not.toContain("visibility:hidden")
+  })
+
   it("shows the school's logo for dark backgrounds, unchanged, on a full-color frame in a dark color", () => {
     const html = render(<AppFrame school={northfield} step="high" />)
     expect(logoTag(html)).toContain("northfield-dark.svg")
