@@ -64,14 +64,18 @@ export function AlertDialogOverlay({
   )
 }
 
-/** The alert dialog box. `size="sm"` makes it narrower and centers its header and buttons. */
+/** Props for {@link AlertDialogContent}. */
+export type AlertDialogContentProps = AlertDialogPrimitive.Popup.Props & {
+  /** `sm` is for a short question. Defaults to `default`. */
+  size?: "default" | "sm"
+}
+
+/** The alert dialog box. */
 export function AlertDialogContent({
   className,
   size = "default",
   ...props
-}: AlertDialogPrimitive.Popup.Props & {
-  size?: "default" | "sm"
-}) {
+}: AlertDialogContentProps) {
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
