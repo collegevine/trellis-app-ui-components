@@ -170,7 +170,6 @@ export {
 } from "./components/popover.js"
 export {
   DropdownMenu,
-  DropdownMenuPortal,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuGroup,
