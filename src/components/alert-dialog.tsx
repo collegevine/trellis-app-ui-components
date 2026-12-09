@@ -1,37 +1,12 @@
+import type { Icon } from "@phosphor-icons/react"
 import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 import { cn } from "../lib/utils.js"
 
 import { Button } from "./button.js"
+import { Spinner } from "./spinner.js"
 
-/**
- * A dialog that asks the user to confirm an action before it happens, such
- * as a delete. It does not close when the user clicks outside it. Holds an
- * {@link AlertDialogTrigger} and an {@link AlertDialogContent}.
- *
- * @example
- * ```tsx
- * <AlertDialog>
- *   <AlertDialogTrigger render={<Button variant="destructive">Delete list</Button>} />
- *   <AlertDialogContent>
- *     <AlertDialogHeader>
- *       <AlertDialogTitle>Delete this list?</AlertDialogTitle>
- *       <AlertDialogDescription>The 214 students stay in the app.</AlertDialogDescription>
- *     </AlertDialogHeader>
- *     <AlertDialogFooter>
- *       <AlertDialogCancel>Cancel</AlertDialogCancel>
- *       <AlertDialogAction variant="destructive">Delete list</AlertDialogAction>
- *     </AlertDialogFooter>
- *   </AlertDialogContent>
- * </AlertDialog>
- * ```
- */
-export function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
-  return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
-}
-
-/** The control that opens the {@link AlertDialog}. */
-export function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
+function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
   return (
     <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
   )
@@ -59,14 +34,11 @@ function AlertDialogOverlay({
   )
 }
 
-/** Props for {@link AlertDialogContent}. */
-export type AlertDialogContentProps = AlertDialogPrimitive.Popup.Props & {
-  /** `sm` is for a short question. Defaults to `default`. */
+type AlertDialogContentProps = AlertDialogPrimitive.Popup.Props & {
   size?: "default" | "sm"
 }
 
-/** The alert dialog box. */
-export function AlertDialogContent({
+function AlertDialogContent({
   className,
   size = "default",
   ...props
@@ -87,11 +59,7 @@ export function AlertDialogContent({
   )
 }
 
-/**
- * The top of the alert dialog. Holds the {@link AlertDialogTitle}, the {@link
- * AlertDialogDescription} and an optional {@link AlertDialogMedia}.
- */
-export function AlertDialogHeader({
+function AlertDialogHeader({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -107,8 +75,7 @@ export function AlertDialogHeader({
   )
 }
 
-/** The row of buttons at the bottom of the alert dialog. */
-export function AlertDialogFooter({
+function AlertDialogFooter({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -124,8 +91,7 @@ export function AlertDialogFooter({
   )
 }
 
-/** An icon in the alert dialog's header, above or beside the title. */
-export function AlertDialogMedia({
+function AlertDialogMedia({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -141,8 +107,7 @@ export function AlertDialogMedia({
   )
 }
 
-/** The alert dialog's title, as a question that the buttons answer. */
-export function AlertDialogTitle({
+function AlertDialogTitle({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
@@ -158,8 +123,7 @@ export function AlertDialogTitle({
   )
 }
 
-/** Text under the title that says what the action changes. */
-export function AlertDialogDescription({
+function AlertDialogDescription({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
@@ -175,8 +139,7 @@ export function AlertDialogDescription({
   )
 }
 
-/** The button that confirms the action. Takes the {@link Button} style props. */
-export function AlertDialogAction({
+function AlertDialogAction({
   className,
   ...props
 }: React.ComponentProps<typeof Button>) {
@@ -189,11 +152,7 @@ export function AlertDialogAction({
   )
 }
 
-/**
- * The button that closes the alert dialog with no change. Looks like an
- * outline {@link Button}.
- */
-export function AlertDialogCancel({
+function AlertDialogCancel({
   className,
   variant = "outline",
   size = "default",
@@ -207,5 +166,134 @@ export function AlertDialogCancel({
       render={<Button variant={variant} size={size} />}
       {...props}
     />
+  )
+}
+
+type AlertDialogOpening =
+  | {
+      /**
+       * The control that opens the alert dialog, usually a {@link Button}.
+       * Leave it out to open the alert dialog from code with `open`.
+       */
+      trigger: React.ReactElement
+      open?: never
+      onOpenChange?: never
+    }
+  | {
+      trigger?: never
+      /** Whether the alert dialog is open, when no trigger opens it. */
+      open: boolean
+      /** Runs when the alert dialog opens or closes. */
+      onOpenChange: (open: boolean) => void
+    }
+
+/** Props for {@link AlertDialog}. */
+export type AlertDialogProps = AlertDialogOpening & {
+  /** The question that the buttons answer, such as "Delete this list?". */
+  title: string
+  /** What the action changes, in one or two short sentences. */
+  description: React.ReactNode
+  /** The label of the button that confirms, such as "Delete list". */
+  confirmLabel: string
+  /**
+   * Runs when the user confirms. The alert dialog closes when it finishes. If
+   * it returns a promise, the buttons wait until the promise settles, and the
+   * alert dialog stays open if the promise rejects.
+   */
+  onConfirm: () => void | Promise<void>
+  /**
+   * `destructive` marks an action that deletes data or cannot be undone.
+   * Defaults to `default`.
+   */
+  variant?: "default" | "destructive"
+  /** The label of the button that closes with no change. Defaults to "Cancel". */
+  cancelLabel?: string
+  /** An icon from Phosphor Icons, above or beside the title. */
+  icon?: Icon
+}
+
+/**
+ * A dialog that asks the user to confirm an action before it happens, such
+ * as a delete. It closes only when the user chooses one of its buttons or
+ * presses the Escape key.
+ *
+ * @example
+ * ```tsx
+ * <AlertDialog
+ *   trigger={<Button variant="destructive">Delete list</Button>}
+ *   title="Delete this list?"
+ *   description="The 214 students stay in the app."
+ *   confirmLabel="Delete list"
+ *   variant="destructive"
+ *   onConfirm={deleteList}
+ * />
+ * ```
+ */
+export function AlertDialog({
+  trigger,
+  open: openProp,
+  onOpenChange,
+  title,
+  description,
+  confirmLabel,
+  onConfirm,
+  variant = "default",
+  cancelLabel = "Cancel",
+  icon: MediaIcon,
+}: AlertDialogProps) {
+  const [openState, setOpenState] = React.useState(false)
+  const [pending, setPending] = React.useState(false)
+  const open = openProp ?? openState
+
+  function setOpen(next: boolean) {
+    if (pending) return
+    if (openProp === undefined) setOpenState(next)
+    onOpenChange?.(next)
+  }
+
+  async function confirm() {
+    const result = onConfirm()
+    if (result instanceof Promise) {
+      setPending(true)
+      try {
+        await result
+      } finally {
+        setPending(false)
+      }
+    }
+    if (openProp === undefined) setOpenState(false)
+    onOpenChange?.(false)
+  }
+
+  return (
+    <AlertDialogPrimitive.Root
+      data-slot="alert-dialog"
+      open={open}
+      onOpenChange={setOpen}
+    >
+      {trigger && <AlertDialogTrigger render={trigger} />}
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          {MediaIcon && (
+            <AlertDialogMedia>
+              <MediaIcon aria-hidden="true" />
+            </AlertDialogMedia>
+          )}
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel disabled={pending}>{cancelLabel}</AlertDialogCancel>
+          <AlertDialogAction
+            variant={variant}
+            disabled={pending}
+            onClick={() => void confirm()}
+          >
+            {pending && <Spinner />}
+            {confirmLabel}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialogPrimitive.Root>
   )
 }
