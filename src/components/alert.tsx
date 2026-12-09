@@ -1,4 +1,5 @@
 import * as React from "react"
+import type { Icon } from "@phosphor-icons/react"
 import { cva } from "class-variance-authority"
 import { cn } from "../lib/utils.js"
 
@@ -20,6 +21,11 @@ const alertVariants = cva(
 
 /** Props for {@link Alert}. */
 export type AlertProps = React.ComponentProps<"div"> & {
+  /**
+   * The icon at the start of the alert, from Phosphor Icons. Choose one that
+   * fits the message. Every alert has one.
+   */
+  icon: Icon
   /** `destructive` marks an error. Defaults to `default`. */
   variant?: "default" | "destructive"
 }
@@ -32,13 +38,12 @@ export type AlertProps = React.ComponentProps<"div"> & {
  * because when a user gets too many alerts over time or at once, each alert
  * gets less attention.
  *
- * Holds an optional icon, an {@link AlertTitle}, an {@link AlertDescription}
- * and an optional {@link AlertAction}.
+ * Holds an {@link AlertTitle}, an {@link AlertDescription} and an optional
+ * {@link AlertAction}.
  *
  * @example
  * ```tsx
- * <Alert>
- *   <WarningIcon />
+ * <Alert icon={WarningIcon}>
  *   <AlertTitle>12 student records need review</AlertTitle>
  *   <AlertDescription>
  *     The agent found birth dates that differ between the applications and the
@@ -53,6 +58,8 @@ export type AlertProps = React.ComponentProps<"div"> & {
 export function Alert({
   className,
   variant,
+  icon: AlertIcon,
+  children,
   ...props
 }: AlertProps) {
   return (
@@ -61,7 +68,10 @@ export function Alert({
       role="alert"
       className={cn(alertVariants({ variant }), className)}
       {...props}
-    />
+    >
+      <AlertIcon aria-hidden="true" />
+      {children}
+    </div>
   )
 }
 
