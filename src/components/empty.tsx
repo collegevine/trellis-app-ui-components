@@ -2,8 +2,10 @@ import { cva } from "class-variance-authority"
 import { cn } from "../lib/utils.js"
 
 /**
- * What a page or a list shows when it has nothing to show. Holds an {@link
- * EmptyHeader} and an optional {@link EmptyContent}.
+ * What a part of an app displays when it has no data to display. For example,
+ * a list with no items, a table with no rows, or a metric card with no data
+ * might display an empty state. Holds an {@link EmptyHeader} and an optional
+ * {@link EmptyContent}.
  *
  * @example
  * ```tsx
