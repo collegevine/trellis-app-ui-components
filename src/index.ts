@@ -74,10 +74,7 @@ export {
 } from "./components/empty.js"
 export {
   Progress,
-  ProgressTrack,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressValue,
+  type ProgressProps,
 } from "./components/progress.js"
 export {
   Skeleton,
