@@ -26,10 +26,11 @@ export type AlertProps = React.ComponentProps<"div"> & {
 
 /**
  * A message that the user must see, and that therefore stands apart visually
- * from other content on the page. For example, an error that the user must fix
- * before they continue, or a warning that a deadline has passed. Use alerts
- * sparingly, because when a user gets too many alerts over time or at once,
- * each alert gets less attention.
+ * from other content on the page. For example, a change in the data or outside
+ * the app that the user must know about while they use the app, such as
+ * records that disagree and that the user must review. Use alerts sparingly,
+ * because when a user gets too many alerts over time or at once, each alert
+ * gets less attention.
  *
  * Holds an optional icon, an {@link AlertTitle}, an {@link AlertDescription}
  * and an optional {@link AlertAction}.
@@ -37,9 +38,15 @@ export type AlertProps = React.ComponentProps<"div"> & {
  * @example
  * ```tsx
  * <Alert>
- *   <InfoIcon />
- *   <AlertTitle>Import finished</AlertTitle>
- *   <AlertDescription>1,204 students were added.</AlertDescription>
+ *   <WarningIcon />
+ *   <AlertTitle>12 student records need review</AlertTitle>
+ *   <AlertDescription>
+ *     The agent found birth dates that differ between the applications and the
+ *     student information system.
+ *   </AlertDescription>
+ *   <AlertAction>
+ *     <Button variant="outline" size="sm" href="/students/review">Review</Button>
+ *   </AlertAction>
  * </Alert>
  * ```
  */
