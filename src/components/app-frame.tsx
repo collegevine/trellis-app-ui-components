@@ -11,6 +11,7 @@ import {
   type FrameColors,
 } from "../lib/branding.js"
 import { calculateLogoDisplaySize, type LogoSpace } from "../lib/logo.js"
+import { faviconsFor } from "../lib/favicon.js"
 import { cn } from "../lib/utils.js"
 
 /** One version of a school logo, such as its logo for light backgrounds or its logo for dark backgrounds. */
@@ -29,6 +30,10 @@ export interface SchoolLogo {
    * `dark`. A version without one counts as a logo for light backgrounds.
    */
   background?: "light" | "dark"
+  /**
+   * The address of the favicon for this version of the logo.
+   */
+  faviconSrc?: string
 }
 
 /** The school whose brand the frame shows. */
@@ -167,6 +172,8 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  * - `high`: the school's primary color around a white page, with the
  *   school's logo for dark backgrounds when the color is dark.
  *
+ * The frame also sets the page's favicon.
+ *
  * The selected nav item takes its fill from the frame, so it shows on every
  * frame. Put the values from `schoolTheme` on the `<html>` element too, for
  * the neutrals and the selected controls in the page.
@@ -223,6 +230,15 @@ export function AppFrame({
     const logo = school ? logoFor(school, background) : undefined
     return school && logo ? <Logo school={school} logo={logo} space={space} /> : schoolName
   }
+  const favicons = faviconsFor(school?.logos ?? [])
+  const favicon = favicons.dark ? (
+    <>
+      <link rel="icon" href={favicons.light} media="(prefers-color-scheme: light)" />
+      <link rel="icon" href={favicons.dark} media="(prefers-color-scheme: dark)" />
+    </>
+  ) : (
+    <link rel="icon" href={favicons.light} />
+  )
 
   if (layout === "plain" || (!school && !nav)) {
     return (
@@ -232,6 +248,7 @@ export function AppFrame({
         className="min-h-screen bg-(--frame-page) text-foreground"
         style={{ "--frame-page": school ? plainPageColor(school.primaryColor, step) : colors.page } as CSSProperties}
       >
+        {favicon}
         {school ? (
           <header className="flex h-14 items-center px-6">
             {identityOn(ABOVE_PAGE, "light")}
@@ -331,6 +348,7 @@ export function AppFrame({
         className="flex h-dvh flex-col overflow-hidden bg-(--frame) text-(--frame-foreground) md:flex-row"
       >
         {canvas}
+        {favicon}
         {mobileBar}
         <aside className="hidden w-60 shrink-0 flex-col overflow-y-auto md:flex">{sideNav}</aside>
         {page}
@@ -347,6 +365,7 @@ export function AppFrame({
       className="flex h-dvh flex-col overflow-hidden bg-(--frame) text-(--frame-foreground)"
     >
       {canvas}
+      {favicon}
       {mobileBar}
       <header className="hidden h-14 shrink-0 items-center gap-4 px-4 md:flex">
         {school ? identityOn(TOP_EDGE_DESKTOP) : title}
