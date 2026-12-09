@@ -1,16 +1,23 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
-import { cn } from "cn"
+import { cn } from "../lib/utils.js"
 
-function Popover({ ...props }: PopoverPrimitive.Root.Props) {
+/**
+ * A small box that opens next to a control and holds more content or controls,
+ * such as filters. Holds a {@link PopoverTrigger} and a {@link
+ * PopoverContent}.
+ */
+export function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }
 
-function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
+/** The control that opens the popover. */
+export function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
 }
 
-function PopoverContent({
+/** The popover's box. */
+export function PopoverContent({
   className,
   align = "center",
   alignOffset = 0,
@@ -44,7 +51,11 @@ function PopoverContent({
   )
 }
 
-function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
+/**
+ * The top of the popover. Holds the {@link PopoverTitle} and an optional
+ * {@link PopoverDescription}.
+ */
+export function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="popover-header"
@@ -54,7 +65,8 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
+/** The popover's title. */
+export function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
   return (
     <PopoverPrimitive.Title
       data-slot="popover-title"
@@ -64,7 +76,8 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
   )
 }
 
-function PopoverDescription({
+/** Text under the popover's title. */
+export function PopoverDescription({
   className,
   ...props
 }: PopoverPrimitive.Description.Props) {
@@ -75,13 +88,4 @@ function PopoverDescription({
       {...props}
     />
   )
-}
-
-export {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
 }
