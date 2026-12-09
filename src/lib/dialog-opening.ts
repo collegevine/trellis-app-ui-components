@@ -1,5 +1,9 @@
 import type * as React from "react"
 
+/**
+ * How a dialog, an alert dialog or a sheet opens: from a trigger, or from
+ * code with `open` and `onOpenChange`. Give one of the two, never both.
+ */
 export type DialogOpening =
   | {
       /**

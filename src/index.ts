@@ -140,3 +140,4 @@ export {
   type SheetProps,
   SheetClose,
 } from "./components/sheet.js"
+export type { DialogOpening } from "./lib/dialog-opening.js"
