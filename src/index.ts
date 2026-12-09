@@ -56,12 +56,7 @@ export {
 } from "./components/collapsible.js"
 export {
   Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-  BreadcrumbEllipsis,
+  type BreadcrumbProps,
 } from "./components/breadcrumb.js"
 export {
   Empty,
