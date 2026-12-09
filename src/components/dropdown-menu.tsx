@@ -168,7 +168,7 @@ export function DropdownMenuSubContent({
   )
 }
 
-/** An item that a person checks or clears. A check marks it. */
+/** An item that a user checks or clears. A check marks it. */
 export function DropdownMenuCheckboxItem({
   className,
   children,
