@@ -39,7 +39,7 @@ export type LayoutWithSidePanelProps = Omit<ComponentProps<"div">, "children"> &
   panelOpen?: boolean
   /** Called when the panel's drawer opens or closes on a small screen. */
   onPanelOpenChange?: (open: boolean) => void
-  /** The main content, written between the layout's tags. */
+  /** The main content. */
   children: ReactNode
 }
 
