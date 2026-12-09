@@ -129,9 +129,7 @@ export {
 export {
   Dialog,
   DialogTrigger,
-  DialogPortal,
   DialogClose,
-  DialogOverlay,
   DialogContent,
   DialogHeader,
   DialogFooter,
@@ -141,8 +139,6 @@ export {
 export {
   AlertDialog,
   AlertDialogTrigger,
-  AlertDialogPortal,
-  AlertDialogOverlay,
   AlertDialogContent,
   type AlertDialogContentProps,
   AlertDialogHeader,
