@@ -5,8 +5,8 @@ import { cn } from "../lib/utils.js"
 import { Button } from "./button.js"
 
 /**
- * A dialog that asks the person to confirm an action before it happens, such
- * as a delete. It does not close when the person clicks outside it. Holds an
+ * A dialog that asks the user to confirm an action before it happens, such
+ * as a delete. It does not close when the user clicks outside it. Holds an
  * {@link AlertDialogTrigger} and an {@link AlertDialogContent}.
  *
  * @example
