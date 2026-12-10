@@ -8,14 +8,14 @@ import { ChoiceLabel } from "./choice-label.js"
 
 /** Props for {@link RadioGroup}. */
 export type RadioGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "aria-labelledby"> & {
-  /** The question that the options answer, above the options. Every radio group has one. */
+  /** The text that introduces the options, above them. Every radio group has one. */
   label: string
   /** Classes for the outermost element. */
   className?: string
 }
 
 /**
- * A set of options of which the user picks one, with its question above the
+ * A set of options of which the user picks one, with its label above the
  * options. Holds one {@link RadioGroupItem} for each option.
  *
  * @example
