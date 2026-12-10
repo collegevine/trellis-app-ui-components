@@ -172,6 +172,7 @@ export {
 } from "./components/switch.js"
 export {
   Select,
+  type SelectProps,
   SelectGroup,
   SelectValue,
   SelectTrigger,

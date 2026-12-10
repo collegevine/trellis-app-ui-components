@@ -2,17 +2,32 @@
 
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
+import { fieldLabelStyles } from "../lib/field-label.js"
 import { cn } from "../lib/utils.js"
 import { CaretDownIcon, CheckIcon, CaretUpIcon } from "@phosphor-icons/react"
 
+/** Props for {@link Select}. */
+export type SelectProps<Value, Multiple extends boolean | undefined = false> = SelectPrimitive.Root.Props<
+  Value,
+  Multiple
+> & {
+  /** The select's name, above the button. Every select has one. */
+  label: string
+  /** Hides the label, so that only screen readers read it. */
+  hideLabel?: boolean
+  /** Classes for the outermost element. */
+  className?: string
+}
+
 /**
- * A button that opens a list of options, of which the user picks one. Holds
+ * A button that opens a list of options, of which the user picks one, with its
+ * label above the button. Holds
  * a {@link SelectTrigger} and a {@link SelectContent}. For a long list that
  * the user searches, use {@link Combobox}.
  *
  * @example
  * ```tsx
- * <Select items={terms} defaultValue="fall-2027">
+ * <Select label="Term" items={terms} defaultValue="fall-2027">
  *   <SelectTrigger><SelectValue /></SelectTrigger>
  *   <SelectContent>
  *     {terms.map((term) => <SelectItem key={term.value} value={term.value}>{term.label}</SelectItem>)}
@@ -20,7 +35,24 @@ import { CaretDownIcon, CheckIcon, CaretUpIcon } from "@phosphor-icons/react"
  * </Select>
  * ```
  */
-export const Select = SelectPrimitive.Root
+export function Select<Value, Multiple extends boolean | undefined = false>({
+  label,
+  hideLabel,
+  className,
+  children,
+  ...props
+}: SelectProps<Value, Multiple>) {
+  return (
+    <SelectPrimitive.Root {...props}>
+      <div data-slot="select" className={cn("flex flex-col gap-1.5", className)}>
+        <SelectPrimitive.Label className={cn(fieldLabelStyles, hideLabel && "sr-only")}>
+          {label}
+        </SelectPrimitive.Label>
+        {children}
+      </div>
+    </SelectPrimitive.Root>
+  )
+}
 
 /** A group of options in the list. */
 export function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
