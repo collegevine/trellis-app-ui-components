@@ -1,6 +1,8 @@
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
+import { Field } from "@base-ui/react/field"
 import { scrollShadow } from "../lib/scroll-shadow.js"
+import { fieldLabelStyles } from "../lib/field-label.js"
 import { cn } from "../lib/utils.js"
 
 import { Button } from "./button.js"
@@ -12,15 +14,29 @@ import {
 } from "./input-group.js"
 import { CaretDownIcon, XIcon, CheckIcon } from "@phosphor-icons/react"
 
+/** Props for {@link Combobox}. */
+export type ComboboxProps<
+  Value,
+  Multiple extends boolean | undefined = false,
+> = ComboboxPrimitive.Root.Props<Value, Multiple> & {
+  /** The combobox's name, above the field. Every combobox has one. */
+  label: string
+  /** Hides the label, so that only screen readers read it. */
+  hideLabel?: boolean
+  /** Classes for the outermost element. */
+  className?: string
+}
+
 /**
- * A text field with a list of options that filters as the user types. Pass
+ * A text field with a list of options that filters as the user types, with
+ * its label above the field. Pass
  * the options as `items`. Holds a {@link ComboboxInput} and a {@link
  * ComboboxContent}. With `multiple`, use {@link ComboboxChips} in place of the
  * input.
  *
  * @example
  * ```tsx
- * <Combobox items={counselors}>
+ * <Combobox label="Counselor" items={counselors}>
  *   <ComboboxInput placeholder="Assign a counselor" />
  *   <ComboboxContent>
  *     <ComboboxEmpty>No counselor found.</ComboboxEmpty>
@@ -31,7 +47,20 @@ import { CaretDownIcon, XIcon, CheckIcon } from "@phosphor-icons/react"
  * </Combobox>
  * ```
  */
-export const Combobox = ComboboxPrimitive.Root
+export function Combobox<Value, Multiple extends boolean | undefined = false>({
+  label,
+  hideLabel,
+  className,
+  children,
+  ...props
+}: ComboboxProps<Value, Multiple>) {
+  return (
+    <Field.Root data-slot="combobox" className={cn("flex flex-col gap-1.5", className)}>
+      <Field.Label className={cn(fieldLabelStyles, hideLabel && "sr-only")}>{label}</Field.Label>
+      <ComboboxPrimitive.Root {...props}>{children}</ComboboxPrimitive.Root>
+    </Field.Root>
+  )
+}
 
 /** The selected value, for custom display. */
 export function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {

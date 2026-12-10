@@ -186,6 +186,7 @@ export {
 } from "./components/select.js"
 export {
   Combobox,
+  type ComboboxProps,
   ComboboxValue,
   ComboboxTrigger,
   ComboboxInput,
