@@ -175,6 +175,7 @@ export {
   SelectGroup,
   SelectValue,
   SelectTrigger,
+  type SelectTriggerProps,
   SelectContent,
   SelectLabel,
   SelectItem,

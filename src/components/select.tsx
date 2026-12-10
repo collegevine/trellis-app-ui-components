@@ -44,18 +44,19 @@ export function SelectValue({ className, ...props }: SelectPrimitive.Value.Props
   )
 }
 
-/**
- * The button that shows the selected option and opens the list. `size` is `sm`
- * or `default`.
- */
+/** Props for {@link SelectTrigger}. */
+export type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
+  /** The button's size. Defaults to `default`. */
+  size?: "sm" | "default"
+}
+
+/** The button that shows the selected option and opens the list. */
 export function SelectTrigger({
   className,
   size = "default",
   children,
   ...props
-}: SelectPrimitive.Trigger.Props & {
-  size?: "sm" | "default"
-}) {
+}: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
