@@ -1,0 +1,2 @@
+export const scrollShadow =
+  "[--scroll-shadow:linear-gradient(var(--popover)_40%,transparent)_top/100%_calc(var(--spacing)*8)_no-repeat_local,linear-gradient(transparent,var(--popover)_60%)_bottom/100%_calc(var(--spacing)*8)_no-repeat_local,linear-gradient(color-mix(in_oklab,var(--foreground)_5%,transparent),transparent)_top/100%_calc(var(--spacing)*3)_no-repeat_scroll,linear-gradient(transparent,color-mix(in_oklab,var(--foreground)_5%,transparent))_bottom/100%_calc(var(--spacing)*3)_no-repeat_scroll]"
