@@ -6,17 +6,14 @@ import type * as React from "react"
  */
 export type DialogOpening =
   | {
-      /**
-       * The control that opens the dialog, usually a button. Leave it out to
-       * open the dialog from code with `open`.
-       */
+      /** The control that opens the dialog, usually a button. */
       trigger: React.ReactElement
       open?: never
       onOpenChange?: never
     }
   | {
       trigger?: never
-      /** Whether the dialog is open, when no trigger opens it. */
+      /** Whether the dialog is open. */
       open: boolean
       /** Runs when the dialog opens or closes. */
       onOpenChange: (open: boolean) => void
