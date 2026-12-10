@@ -8,7 +8,7 @@ import { Button } from "./button.js"
 import { XIcon } from "@phosphor-icons/react"
 
 /**
- * A box over the page for a task that the person finishes or cancels, such as
+ * A box over the page for a task that the user finishes or cancels, such as
  * a short form. Holds a {@link DialogTrigger} and a {@link DialogContent}.
  *
  * @example
