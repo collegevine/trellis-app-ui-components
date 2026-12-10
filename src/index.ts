@@ -124,8 +124,6 @@ export {
 export {
   AlertDialog,
   AlertDialogTrigger,
-  AlertDialogPortal,
-  AlertDialogOverlay,
   AlertDialogContent,
   type AlertDialogContentProps,
   AlertDialogHeader,
