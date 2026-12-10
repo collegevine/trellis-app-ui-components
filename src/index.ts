@@ -165,4 +165,5 @@ export {
 } from "./components/radio-group.js"
 export {
   Switch,
+  type SwitchProps,
 } from "./components/switch.js"

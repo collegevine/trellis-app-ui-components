@@ -1,9 +1,14 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "../lib/utils.js"
 
+/** Props for {@link Switch}. */
+export type SwitchProps = SwitchPrimitive.Root.Props & {
+  /** The switch's size. Defaults to `default`. */
+  size?: "sm" | "default"
+}
+
 /**
- * A control that turns a setting on or off at once. `size` is `sm` or
- * `default`.
+ * A control that turns a setting on or off at once.
  *
  * In a school-branded app, a switch that is on takes the color of selected
  * controls from `--school-selected` (see `schoolTheme`). Where selected
@@ -21,9 +26,7 @@ export function Switch({
   className,
   size = "default",
   ...props
-}: SwitchPrimitive.Root.Props & {
-  size?: "sm" | "default"
-}) {
+}: SwitchProps) {
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
