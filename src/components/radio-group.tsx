@@ -9,15 +9,15 @@ import { ChoiceLabel } from "./choice-label.js"
 
 /** Props for {@link RadioGroup}. */
 export type RadioGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "aria-labelledby"> & {
-  /** The text that introduces the options, above them. Every radio group has one. */
+  /** The text that introduces the options. Every radio group has one. */
   label: string
   /** Classes for the outermost element. */
   className?: string
 }
 
 /**
- * A set of options of which the user picks one, with its label above the
- * options. Holds one {@link RadioGroupItem} for each option.
+ * A set of options of which the user picks one. Holds one
+ * {@link RadioGroupItem} for each option.
  *
  * @example
  * ```tsx
@@ -41,14 +41,14 @@ export function RadioGroup({ label, className, ...props }: RadioGroupProps) {
 
 /** Props for {@link RadioGroupItem}. */
 export type RadioGroupItemProps = Omit<RadioPrimitive.Root.Props, "className"> & {
-  /** The option's name, beside the button. Every option has one. */
+  /** The option's name. Every option has one. */
   label: string
   /** Classes for the outermost element. */
   className?: string
 }
 
 /**
- * One option in a {@link RadioGroup}, with its label beside it.
+ * One option in a {@link RadioGroup}.
  *
  * In a school-branded app, the selected option takes the color of selected
  * controls from `--school-selected` (see `schoolTheme`).
