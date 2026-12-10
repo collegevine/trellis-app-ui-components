@@ -18,7 +18,7 @@ export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className" | "ar
  *
  * In a school-branded app, a checked box takes the color of selected controls
  * from `--school-selected` (see `schoolTheme`). Where selected controls keep
- * the neutral look, it takes the primary color.
+ * the neutral look, it takes the color of the default button.
  *
  * @example
  * ```tsx
