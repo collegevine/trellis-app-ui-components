@@ -173,6 +173,8 @@ export {
 export {
   Select,
   type SelectProps,
+  type SelectOption,
+  type SelectOptionGroup,
   SelectGroup,
   SelectValue,
   SelectTrigger,
