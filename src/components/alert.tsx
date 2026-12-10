@@ -31,12 +31,12 @@ export type AlertProps = React.ComponentProps<"div"> & {
 }
 
 /**
- * A message that the user must see, and that therefore stands apart visually
- * from other content on the page. For example, a change in the data or outside
- * the app that the user must know about while they use the app, such as
- * records that disagree and that the user must review. Use alerts sparingly,
- * because when a user gets too many alerts over time or at once, each alert
- * gets less attention.
+ * A message that is essential for the user to see, and that therefore stands
+ * apart visually from other content on the page. For example, a change in the
+ * data or outside the app that is essential for the user to know about while
+ * they use the app, such as records that disagree and that the user must
+ * review. Use alerts sparingly, because when a user gets too many alerts over
+ * time or at once, each alert gets less attention.
  *
  * Holds an {@link AlertTitle}, an {@link AlertDescription} and an optional
  * {@link AlertAction}.
