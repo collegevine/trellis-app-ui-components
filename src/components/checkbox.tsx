@@ -30,10 +30,7 @@ export function Checkbox({ label, hideLabel, className, ...props }: CheckboxProp
     <CheckboxPrimitive.Root
       aria-label={hideLabel ? label : undefined}
       data-slot="checkbox"
-      className={cn(
-        "peer relative flex size-4 shrink-0 items-center justify-center rounded-sm border border-muted-foreground outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-muted-foreground after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-[var(--school-selected,var(--primary))] data-checked:border-[var(--school-selected,var(--primary))] data-checked:bg-[var(--school-selected,var(--primary))] data-checked:text-[color:var(--school-selected-foreground,var(--primary-foreground))] group-has-[:focus-visible]/field-label:data-checked:border-[var(--school-selected,var(--primary))]",
-        hideLabel && className
-      )}
+      className="peer relative flex size-4 shrink-0 items-center justify-center rounded-sm border border-muted-foreground outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-muted-foreground after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-[var(--school-selected,var(--primary))] data-checked:border-[var(--school-selected,var(--primary))] data-checked:bg-[var(--school-selected,var(--primary))] data-checked:text-[color:var(--school-selected-foreground,var(--primary-foreground))] group-has-[:focus-visible]/field-label:data-checked:border-[var(--school-selected,var(--primary))]"
       {...props}
     >
       <CheckboxPrimitive.Indicator
@@ -46,7 +43,7 @@ export function Checkbox({ label, hideLabel, className, ...props }: CheckboxProp
     </CheckboxPrimitive.Root>
   )
   return hideLabel ? (
-    box
+    <span className={cn("flex w-fit shrink-0", className)}>{box}</span>
   ) : (
     <ChoiceLabel label={label} className={className}>
       {box}
