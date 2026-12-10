@@ -26,6 +26,31 @@ export {
   type TextFieldProps,
 } from "./components/text-field.js"
 export {
+  AppFrame,
+  AppFrameNavLink,
+  type AppFrameBrand,
+  type AppFrameLayout,
+  type AppFrameNavLinkProps,
+  type AppFrameProps,
+  type FrameSchool,
+  type SchoolLogo,
+} from "./components/app-frame.js"
+export {
+  BRANDING_STEPS,
+  defaultBrandingStep,
+  frameColors,
+  readableText,
+  schoolTheme,
+  selectedFill,
+  unbrandedFrameColors,
+  type AppAudience,
+  type BrandingStep,
+  type Fill,
+  type FrameColors,
+  type SchoolColors,
+} from "./lib/branding.js"
+export { chartColors } from "./lib/chart-colors.js"
+export {
   Tabs,
   TabsContent,
   TabsList,
@@ -35,6 +60,12 @@ export {
   type TabsProps,
   type TabsTriggerProps,
 } from "./components/tabs.js"
+export {
+  ContentColumn,
+  type ContentColumnProps,
+  type ContentColumnWidth,
+} from "./components/content-column.js"
+export { LayoutWithSidePanel, type LayoutWithSidePanelProps } from "./components/layout-with-side-panel.js"
 export {
   Card,
   type CardProps,
