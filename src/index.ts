@@ -158,10 +158,13 @@ export {
 } from "./components/dropdown-menu.js"
 export {
   Checkbox,
+  type CheckboxProps,
 } from "./components/checkbox.js"
 export {
   RadioGroup,
   RadioGroupItem,
+  type RadioGroupProps,
+  type RadioGroupItemProps,
 } from "./components/radio-group.js"
 export {
   Switch,
