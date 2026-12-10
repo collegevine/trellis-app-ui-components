@@ -133,10 +133,7 @@ export type SheetProps = DialogOpening & {
   title: string
   /** Text under the title that explains the sheet. */
   description?: React.ReactNode
-  /**
-   * The content of the sheet. It scrolls between the title and the footer
-   * when it is too long for the screen.
-   */
+  /** The content of the sheet. */
   children: React.ReactNode
   /**
    * The buttons at the bottom of the sheet. Use a {@link SheetClose} for a
