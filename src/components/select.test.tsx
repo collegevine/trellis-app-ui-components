@@ -4,6 +4,7 @@ import { act, type ReactElement } from "react"
 import { createRoot } from "react-dom/client"
 import { afterEach, describe, expect, it } from "vitest"
 
+import * as pkg from "../index.js"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select.js"
 
 declare global {
@@ -83,5 +84,11 @@ describe("Select", () => {
         </Select>
       )
     ).not.toThrow()
+  })
+
+  it("keeps the scroll arrows inside the list, so that the agent cannot add a second pair", () => {
+    for (const part of ["SelectScrollUpButton", "SelectScrollDownButton"]) {
+      expect(pkg).not.toHaveProperty(part)
+    }
   })
 })
