@@ -55,6 +55,13 @@ describe("Switch", () => {
     expect(textNode(root, "Text reminders for Ethan Park")).toBeUndefined()
   })
 
+  it("keeps classes off the switch when the label is hidden, so that a switch that is on keeps its color", () => {
+    const root = render(<Switch label="Text reminders for Ethan Park" hideLabel className="bg-red-500" />)
+    const control = root.querySelector('[role="switch"]')!
+    expect(control.classList.contains("bg-red-500")).toBe(false)
+    expect(control.parentElement!.classList.contains("bg-red-500")).toBe(true)
+  })
+
   it("requires a label", () => {
     // @ts-expect-error every switch has a label
     expect(() => render(<Switch />)).not.toThrow()

@@ -47,6 +47,13 @@ describe("Checkbox", () => {
     expect(textNode(root, "Select Ethan Park")).toBeUndefined()
   })
 
+  it("keeps classes off the box when the label is hidden, so that a checked box keeps its color", () => {
+    const root = render(<Checkbox label="Select Ethan Park" hideLabel className="bg-red-500" />)
+    const box = root.querySelector('[role="checkbox"]')!
+    expect(box.classList.contains("bg-red-500")).toBe(false)
+    expect(box.parentElement!.classList.contains("bg-red-500")).toBe(true)
+  })
+
   it("requires a label", () => {
     // @ts-expect-error every checkbox has a label
     expect(() => render(<Checkbox />)).not.toThrow()
