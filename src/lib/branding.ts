@@ -3,20 +3,6 @@ import { contrastRatio, fromOklch, normalizeHex, toOklch } from "./color.js"
 
 /**
  * A level on the branding scale, from least to most school color.
- *
- * - `low`: a light gray frame around a white page. The school color
- *   appears in the logo. Selected controls and charts keep the neutral look.
- * - `medium`: a light frame in the hue of the school's primary color, around
- *   a white page. Every school gets the same lightness and the same small
- *   amount of color. A primary color close to gray, black or white has no hue
- *   to show, so it gets the light gray frame of the `low` level. Selected
- *   controls take the school's primary color when it stands out from the
- *   page (see {@link selectedFill}). Charts open with the school colors (see
- *   `chartColors`).
- * - `high`: the school's primary color as the frame, around a white
- *   page. The frame shows the school's logo for dark backgrounds when the
- *   color is dark. Selected controls take the school's primary color when it
- *   stands out from the page, and charts open with the school colors.
  */
 export type BrandingStep = "low" | "medium" | "high"
 
@@ -119,23 +105,8 @@ const HUELESS_NEUTRALS = {
 
 /**
  * The theme values for a school-branded app, as CSS custom properties.
- * `AppFrame` applies them to the whole page.
- *
- * - The neutrals lose their warm hue, because warm grays can clash with a
- *   cool school color such as navy.
- * - `--school-main` and `--school-main-foreground`: the school's primary color and
- *   the text that goes on it.
- * - `--school-selected` and `--school-selected-foreground`: the fill for
- *   selected controls and its text (see {@link selectedFill}). They are left
- *   out at the `low` level, and when the primary color is too light for
- *   the page, so selected controls keep the neutral look.
- * - `--chart-1` to `--chart-5`: the school's chart colors, the school colors
- *   first and generated colors after them (see `chartColors`). They are left
- *   out at the `low` level, and when no school color passes the chart
- *   checks, so charts keep the theme's colors.
- *
- * Buttons, the error red, the focus outline and the corner radius stay
- * CollegeVine, so the values do not touch them.
+ * `AppFrame` applies them to the whole page. The neutrals lose their warm
+ * hue, because warm grays can clash with a cool school color such as navy.
  *
  * @example
  * ```ts
