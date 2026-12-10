@@ -13,7 +13,7 @@ import {
 import { CaretDownIcon, XIcon, CheckIcon } from "@phosphor-icons/react"
 
 /**
- * A text field with a list of options that filters as the person types. Pass
+ * A text field with a list of options that filters as the user types. Pass
  * the options as `items`. Holds a {@link ComboboxInput} and a {@link
  * ComboboxContent}. With `multiple`, use {@link ComboboxChips} in place of the
  * input.
