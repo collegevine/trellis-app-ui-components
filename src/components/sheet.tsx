@@ -43,20 +43,22 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
   )
 }
 
-/**
- * The sheet's panel. `side` is `top`, `right`, `bottom` or `left`. It has a
- * close button unless `showCloseButton` is false.
- */
+/** Props for {@link SheetContent}. */
+export type SheetContentProps = SheetPrimitive.Popup.Props & {
+  /** The edge of the screen that the sheet opens from. Defaults to `right`. */
+  side?: "top" | "right" | "bottom" | "left"
+  /** Whether the sheet shows a close button. Defaults to `true`. */
+  showCloseButton?: boolean
+}
+
+/** The sheet's panel. */
 export function SheetContent({
   className,
   children,
   side = "right",
   showCloseButton = true,
   ...props
-}: SheetPrimitive.Popup.Props & {
-  side?: "top" | "right" | "bottom" | "left"
-  showCloseButton?: boolean
-}) {
+}: SheetContentProps) {
   return (
     <SheetPortal>
       <SheetOverlay />

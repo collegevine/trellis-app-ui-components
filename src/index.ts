@@ -130,6 +130,7 @@ export {
   SheetTrigger,
   SheetClose,
   SheetContent,
+  type SheetContentProps,
   SheetHeader,
   SheetFooter,
   SheetTitle,
