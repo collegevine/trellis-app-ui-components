@@ -11,10 +11,10 @@ export type AvatarProps = AvatarPrimitive.Root.Props & {
 }
 
 /**
- * A round picture of a person. Holds an {@link AvatarImage} and an
+ * A round picture of someone or something. Holds an {@link AvatarImage} and an
  * {@link AvatarFallback}.
  *
- * As a fallback, when there is no picture, it shows the person's initials.
+ * As a fallback, when there is no picture, it shows the initials of the name.
  *
  * @example
  * ```tsx
@@ -109,7 +109,7 @@ export function AvatarGroup({ className, ...props }: React.ComponentProps<"div">
 
 /**
  * The circle at the end of an {@link AvatarGroup} that shows how many more
- * people there are.
+ * avatars the group has.
  */
 export function AvatarGroupCount({
   className,
