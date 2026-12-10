@@ -16,7 +16,7 @@ export type SelectProps<Value, Multiple extends boolean | undefined = false> = O
    * the selected option, not its value.
    */
   items: NonNullable<SelectPrimitive.Root.Props<Value, Multiple>["items"]>
-  /** The select's name, above the button. Every select has one. */
+  /** The select's name. Every select has one. */
   label: string
   /** Hides the label, so that only screen readers read it. */
   hideLabel?: boolean
@@ -25,10 +25,9 @@ export type SelectProps<Value, Multiple extends boolean | undefined = false> = O
 }
 
 /**
- * A button that opens a list of options, of which the user picks one, with its
- * label above the button. Pass the options as `items`. Holds
- * a {@link SelectTrigger} and a {@link SelectContent}. For a long list that
- * the user searches, use {@link Combobox}.
+ * A button that opens a list of options, of which the user picks one. Pass the
+ * options as `items`. Holds a {@link SelectTrigger} and a {@link SelectContent}.
+ * For a long list that the user searches, use {@link Combobox}.
  *
  * @example
  * ```tsx
