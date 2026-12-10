@@ -43,7 +43,7 @@ export interface FrameSchool {
   name: string
   /** The school's primary color, as a hex value. */
   primaryColor: string
-  /** The school's secondary color, as a hex value, if the school has one. Only charts use it. */
+  /** The school's secondary color, as a hex value, if the school has one. */
   secondaryColor?: string
   /**
    * Every version of the school logo that the app has. The frame shows the
