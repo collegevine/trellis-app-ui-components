@@ -118,11 +118,6 @@ export {
 } from "./components/pagination.js"
 export {
   Dialog,
-  DialogTrigger,
+  type DialogProps,
   DialogClose,
-  DialogContent,
-  DialogHeader,
-  DialogFooter,
-  DialogTitle,
-  DialogDescription,
 } from "./components/dialog.js"
