@@ -66,4 +66,9 @@ describe("Select", () => {
     // @ts-expect-error every select has a label
     expect(() => render(<Select items={terms} />)).not.toThrow()
   })
+
+  it("requires items", () => {
+    // @ts-expect-error every select has items, so the button shows the label and not the value
+    expect(() => render(<Select label="Term" />)).not.toThrow()
+  })
 })

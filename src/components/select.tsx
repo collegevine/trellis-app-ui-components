@@ -7,10 +7,15 @@ import { cn } from "../lib/utils.js"
 import { CaretDownIcon, CheckIcon, CaretUpIcon } from "@phosphor-icons/react"
 
 /** Props for {@link Select}. */
-export type SelectProps<Value, Multiple extends boolean | undefined = false> = SelectPrimitive.Root.Props<
-  Value,
-  Multiple
+export type SelectProps<Value, Multiple extends boolean | undefined = false> = Omit<
+  SelectPrimitive.Root.Props<Value, Multiple>,
+  "items"
 > & {
+  /**
+   * The options, as `{ value, label }` pairs. The button shows the label of
+   * the selected option, not its value.
+   */
+  items: NonNullable<SelectPrimitive.Root.Props<Value, Multiple>["items"]>
   /** The select's name, above the button. Every select has one. */
   label: string
   /** Hides the label, so that only screen readers read it. */
@@ -21,7 +26,7 @@ export type SelectProps<Value, Multiple extends boolean | undefined = false> = S
 
 /**
  * A button that opens a list of options, of which the user picks one, with its
- * label above the button. Holds
+ * label above the button. Pass the options as `items`. Holds
  * a {@link SelectTrigger} and a {@link SelectContent}. For a long list that
  * the user searches, use {@link Combobox}.
  *
