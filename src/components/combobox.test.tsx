@@ -102,6 +102,11 @@ describe("Combobox", () => {
     expect(names).toEqual(["Remove Priya Natarajan", "Remove Marcus Ellery"])
   })
 
+  it("keeps the focus ring off the text field inside the chips, so that only the field around the chips shows it", () => {
+    const root = render(<Combobox label="Counselors" items={counselors} multiple />)
+    expect(root.querySelector('[data-slot="combobox-chip-input"]')!.className).toContain("shadow-none")
+  })
+
   it("gives the app the option's value when the user picks it", () => {
     const picked: unknown[] = []
     render(<Combobox label="Counselor" items={counselors} defaultOpen onValueChange={(value) => picked.push(value)} />)
