@@ -175,9 +175,6 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  * - `high`: the school's primary color around a white page, with the
  *   school's logo for dark backgrounds when the color is dark.
  *
- * The frame also sets the page's favicon. With a school, it applies the
- * values from `schoolTheme` to the whole page, including menus and dialogs.
- *
  * The selected nav item takes its fill from the frame, so it shows on every
  * frame.
  *
