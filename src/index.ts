@@ -170,3 +170,15 @@ export {
   Switch,
   type SwitchProps,
 } from "./components/switch.js"
+export {
+  Select,
+  SelectGroup,
+  SelectValue,
+  SelectTrigger,
+  SelectContent,
+  SelectLabel,
+  SelectItem,
+  SelectSeparator,
+  SelectScrollUpButton,
+  SelectScrollDownButton,
+} from "./components/select.js"
