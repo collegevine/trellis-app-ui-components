@@ -16,9 +16,6 @@ export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className" | "ar
 /**
  * A box that a user checks or clears.
  *
- * In a school-branded app, a checked box takes the color of selected controls
- * from `--school-selected` (see `schoolTheme`).
- *
  * @example
  * ```tsx
  * <Checkbox label="Send a reminder text" defaultChecked />
