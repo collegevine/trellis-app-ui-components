@@ -79,7 +79,7 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
         <SelectPrimitive.Label className={cn(fieldLabelStyles, hideLabel && "sr-only")}>
           {label}
         </SelectPrimitive.Label>
-        <SelectTrigger size={size}>
+        <SelectTrigger size={size} className="w-full">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>

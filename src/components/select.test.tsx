@@ -116,4 +116,9 @@ describe("Select", () => {
       expect(pkg).not.toHaveProperty(part)
     }
   })
+
+  it("stretches its button to the select's width, so that a width on the select sizes the button", () => {
+    const root = render(<TermSelect />)
+    expect(root.querySelector('[data-slot="select-trigger"]')!.className).toContain("w-full")
+  })
 })
