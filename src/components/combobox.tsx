@@ -21,7 +21,7 @@ export type ComboboxProps<
 > = Omit<ComboboxPrimitive.Root.Props<Value, Multiple>, "items"> & {
   /** The options. The list filters them as the user types. */
   items: NonNullable<ComboboxPrimitive.Root.Props<Value, Multiple>["items"]>
-  /** The combobox's name, above the field. Every combobox has one. */
+  /** The combobox's name. Every combobox has one. */
   label: string
   /** Hides the label, so that only screen readers read it. */
   hideLabel?: boolean
@@ -30,8 +30,7 @@ export type ComboboxProps<
 }
 
 /**
- * A text field with a list of options that filters as the user types, with
- * its label above the field. Pass
+ * A text field with a list of options that filters as the user types. Pass
  * the options as `items`. Holds a {@link ComboboxInput} and a {@link
  * ComboboxContent}. With `multiple`, use {@link ComboboxChips} in place of the
  * input. When no option matches the search, the list shows a message.
