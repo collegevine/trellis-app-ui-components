@@ -127,13 +127,7 @@ export {
 } from "./components/alert-dialog.js"
 export {
   Sheet,
-  SheetTrigger,
+  type SheetProps,
   SheetClose,
-  SheetContent,
-  type SheetContentProps,
-  SheetHeader,
-  SheetFooter,
-  SheetTitle,
-  SheetDescription,
 } from "./components/sheet.js"
 export type { DialogOpening } from "./lib/dialog-opening.js"
