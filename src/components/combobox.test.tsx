@@ -4,19 +4,8 @@ import { act, type ReactElement } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it } from "vitest"
 
-import * as combobox from "./combobox.js"
 import * as pkg from "../index.js"
-import {
-  Combobox,
-  ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxContent,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxValue,
-} from "./combobox.js"
+import { Combobox } from "./combobox.js"
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean
@@ -45,32 +34,28 @@ function labelFor(input: Element) {
   return byId ?? document.querySelector(`label[for="${input.id}"]`)
 }
 
-const counselors = ["Priya Natarajan", "Marcus Ellery"]
+const counselors = [
+  { value: "priya", label: "Priya Natarajan", description: "priya.natarajan@fernhollow.edu" },
+  { value: "marcus", label: "Marcus Ellery" },
+]
 
-function CounselorCombobox({
-  emptyText,
-  ...props
-}: {
+const counselorGroups = [
+  { label: "First-year", items: [counselors[0]!] },
+  { label: "Transfer", items: [counselors[1]!, { value: "jo", label: "Jo Kim" }] },
+]
+
+function CounselorCombobox(props: {
   hideLabel?: boolean
   defaultOpen?: boolean
   defaultInputValue?: string
-  defaultValue?: string
+  defaultValue?: string | null
   emptyText?: string
 }) {
-  return (
-    <Combobox label="Counselor" items={counselors} {...props}>
-      <ComboboxInput placeholder="Assign a counselor" showClear />
-      <ComboboxContent emptyText={emptyText}>
-        <ComboboxList>
-          {(name: string) => (
-            <ComboboxItem key={name} value={name}>
-              {name}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
-  )
+  return <Combobox label="Counselor" items={counselors} placeholder="Assign a counselor" showClear {...props} />
+}
+
+function optionTexts() {
+  return [...document.querySelectorAll('[role="option"]')].map((option) => option.textContent)
 }
 
 describe("Combobox", () => {
@@ -86,14 +71,45 @@ describe("Combobox", () => {
     expect(label?.className).toContain("sr-only")
   })
 
-  it("requires a label", () => {
-    // @ts-expect-error every combobox has a label
-    expect(() => render(<Combobox items={counselors} />)).not.toThrow()
+  it("builds an option in the list for each option, with its second line", () => {
+    render(<CounselorCombobox defaultOpen />)
+    expect(optionTexts()).toEqual(["Priya Natarajanpriya.natarajan@fernhollow.edu", "Marcus Ellery"])
   })
 
-  it("requires items", () => {
-    // @ts-expect-error every combobox has items, so the list knows when nothing matches
-    expect(() => render(<Combobox label="Counselor" />)).not.toThrow()
+  it("shows the selected option's label in the field, from the option's value", () => {
+    const root = render(<CounselorCombobox defaultValue="marcus" />)
+    expect(root.querySelector("input")!.value).toBe("Marcus Ellery")
+  })
+
+  it("filters the options by their labels", () => {
+    render(<CounselorCombobox defaultOpen defaultInputValue="Marc" />)
+    expect(optionTexts()).toEqual(["Marcus Ellery"])
+  })
+
+  it("shows each group under its heading, with a line between groups", () => {
+    render(<Combobox label="Counselor" items={counselorGroups} defaultOpen />)
+    const headings = [...document.querySelectorAll('[data-slot="combobox-label"]')].map((heading) => heading.textContent)
+    expect(headings).toEqual(["First-year", "Transfer"])
+    expect(document.querySelectorAll('[data-slot="combobox-separator"]')).toHaveLength(1)
+    expect(document.querySelectorAll('[role="option"]')).toHaveLength(3)
+  })
+
+  it("shows each selected option as a chip with multiple, and names each chip's remove button", () => {
+    const root = render(<Combobox label="Counselors" items={counselors} multiple defaultValue={["priya", "marcus"]} />)
+    const names = [...root.querySelectorAll('[data-slot="combobox-chip-remove"]')].map((button) =>
+      button.getAttribute("aria-label")
+    )
+    expect(names).toEqual(["Remove Priya Natarajan", "Remove Marcus Ellery"])
+  })
+
+  it("gives the app the option's value when the user picks it", () => {
+    const picked: unknown[] = []
+    render(<Combobox label="Counselor" items={counselors} defaultOpen onValueChange={(value) => picked.push(value)} />)
+    const marcus = [...document.querySelectorAll('[role="option"]')].find((option) => option.textContent === "Marcus Ellery")!
+    act(() => {
+      marcus.dispatchEvent(new MouseEvent("click", { bubbles: true }))
+    })
+    expect(picked).toEqual(["marcus"])
   })
 
   it("shows a default message when no option matches", () => {
@@ -112,32 +128,46 @@ describe("Combobox", () => {
   })
 
   it("names the clear button", () => {
-    const root = render(<CounselorCombobox defaultValue="Priya Natarajan" />)
+    const root = render(<CounselorCombobox defaultValue="priya" />)
     expect(root.querySelector('[data-slot="combobox-clear"]')?.getAttribute("aria-label")).toBe("Clear")
   })
 
-  it("names each chip's remove button after the chip", () => {
-    const root = render(
-      <Combobox label="Counselors" items={counselors} multiple defaultValue={counselors}>
-        <ComboboxChips>
-          <ComboboxValue>
-            {(names: string[]) =>
-              names.map((name) => <ComboboxChip key={name}>{name}</ComboboxChip>)
-            }
-          </ComboboxValue>
-          <ComboboxChipsInput />
-        </ComboboxChips>
-      </Combobox>
-    )
-    const names = [...root.querySelectorAll('[data-slot="combobox-chip-remove"]')].map((button) =>
-      button.getAttribute("aria-label")
-    )
-    expect(names).toEqual(["Remove Priya Natarajan", "Remove Marcus Ellery"])
+  it("requires a label", () => {
+    // @ts-expect-error every combobox has a label
+    const element = <Combobox items={counselors} />
+    expect(element).toBeTruthy()
   })
 
-  it("keeps the parts that it renders itself internal", () => {
-    for (const part of ["ComboboxTrigger", "ComboboxEmpty"]) {
-      expect(combobox).not.toHaveProperty(part)
+  it("requires items", () => {
+    // @ts-expect-error every combobox has items, so the list knows when nothing matches
+    const element = <Combobox label="Counselor" />
+    expect(element).toBeTruthy()
+  })
+
+  it("takes its options as value and label pairs, not as plain text", () => {
+    // @ts-expect-error each option has a value and a label
+    const element = <Combobox label="Counselor" items={["Priya Natarajan"]} />
+    expect(element).toBeTruthy()
+  })
+
+  it("keeps its parts inside the package, so that the agent cannot put a combobox together by hand", () => {
+    for (const part of [
+      "ComboboxValue",
+      "ComboboxInput",
+      "ComboboxContent",
+      "ComboboxList",
+      "ComboboxItem",
+      "ComboboxGroup",
+      "ComboboxLabel",
+      "ComboboxCollection",
+      "ComboboxSeparator",
+      "ComboboxChips",
+      "ComboboxChip",
+      "ComboboxChipsInput",
+      "useComboboxAnchor",
+      "ComboboxTrigger",
+      "ComboboxEmpty",
+    ]) {
       expect(pkg).not.toHaveProperty(part)
     }
   })

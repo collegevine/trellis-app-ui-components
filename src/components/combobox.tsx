@@ -14,56 +14,169 @@ import {
 } from "./input-group.js"
 import { CaretDownIcon, XIcon, CheckIcon } from "@phosphor-icons/react"
 
+/** One option in a {@link Combobox}. */
+export type ComboboxOption<Value> = {
+  /** The value that the combobox holds when the user picks the option. */
+  value: Value
+  /** The option's text. The list filters the options by it as the user types. */
+  label: string
+  /** A second line under the label, such as an email address. */
+  description?: string
+}
+
+/** A group of options in a {@link Combobox}. */
+export type ComboboxOptionGroup<Value> = {
+  /** The heading above the group's options. */
+  label?: string
+  /** The options in the group. */
+  items: readonly ComboboxOption<Value>[]
+}
+
+type ComboboxSelection<Value, Multiple extends boolean | undefined> = Multiple extends true
+  ? Value[]
+  : Value | null
+
 /** Props for {@link Combobox}. */
-export type ComboboxProps<
-  Value,
-  Multiple extends boolean | undefined = false,
-> = Omit<ComboboxPrimitive.Root.Props<Value, Multiple>, "items"> & {
-  /** The options. The list filters them as the user types. */
-  items: NonNullable<ComboboxPrimitive.Root.Props<Value, Multiple>["items"]>
+export type ComboboxProps<Value, Multiple extends boolean | undefined = false> = Omit<
+  ComboboxPrimitive.Root.Props<ComboboxOption<Value>, Multiple>,
+  "items" | "children" | "value" | "defaultValue" | "onValueChange"
+> & {
+  /** The options, or the groups of options. */
+  items: readonly ComboboxOption<Value>[] | readonly ComboboxOptionGroup<Value>[]
   /** The combobox's name. Every combobox has one. */
   label: string
   /** Hides the label, so that only screen readers read it. */
   hideLabel?: boolean
+  /** The text in the field when it is empty. */
+  placeholder?: string
+  /** The text that the list shows when no option matches. Defaults to "No results.". */
+  emptyText?: string
+  /** Adds a button that clears the value. */
+  showClear?: boolean
+  /** The selected value, or the selected values with `multiple`, when the app controls it. */
+  value?: ComboboxSelection<Value, Multiple>
+  /** The value, or the values with `multiple`, that the combobox starts with. */
+  defaultValue?: ComboboxSelection<Value, Multiple>
+  /** Runs when the user picks or clears an option. */
+  onValueChange?: (value: ComboboxSelection<Value, Multiple>) => void
   /** Classes for the outermost element. */
   className?: string
 }
 
+function isGroupList<Value>(
+  items: readonly ComboboxOption<Value>[] | readonly ComboboxOptionGroup<Value>[]
+): items is readonly ComboboxOptionGroup<Value>[] {
+  return items.length > 0 && "items" in items[0]!
+}
+
+function ComboboxOptionItem<Value>({ option }: { option: ComboboxOption<Value> }) {
+  return (
+    <ComboboxItem value={option}>
+      <span className="flex min-w-0 flex-col">
+        <span>{option.label}</span>
+        {option.description ? (
+          <span className="text-xs text-muted-foreground">{option.description}</span>
+        ) : null}
+      </span>
+    </ComboboxItem>
+  )
+}
+
 /**
- * A text field with a list of options that filters as the user types. Pass
- * the options as `items`. Holds a {@link ComboboxInput} and a {@link
- * ComboboxContent}. With `multiple`, use {@link ComboboxChips} in place of the
- * input. When no option matches the search, the list shows a message.
+ * A text field with a list of options that filters as the user types. With
+ * `multiple`, the user picks several options, and each one shows as a chip in
+ * the field. For a short list, use {@link Select}.
  *
  * @example
  * ```tsx
- * <Combobox label="Counselor" items={counselors}>
- *   <ComboboxInput placeholder="Assign a counselor" />
- *   <ComboboxContent emptyText="No counselor found.">
- *     <ComboboxList>
- *       {(name) => <ComboboxItem key={name} value={name}>{name}</ComboboxItem>}
- *     </ComboboxList>
- *   </ComboboxContent>
- * </Combobox>
+ * <Combobox label="Counselor" items={counselors} placeholder="Assign a counselor" />
  * ```
  */
 export function Combobox<Value, Multiple extends boolean | undefined = false>({
+  items,
   label,
   hideLabel,
+  placeholder,
+  emptyText,
+  showClear,
+  value,
+  defaultValue,
+  onValueChange,
+  multiple,
+  disabled,
   className,
-  children,
   ...props
 }: ComboboxProps<Value, Multiple>) {
+  const anchor = useComboboxAnchor()
+  const options = isGroupList(items) ? items.flatMap((group) => group.items) : items
+  const toOption = (selected: Value) => options.find((option) => Object.is(option.value, selected))
+  const toSelection = (selection: ComboboxSelection<Value, Multiple> | undefined) => {
+    if (selection === undefined) return undefined
+    if (Array.isArray(selection)) return selection.map(toOption).filter((option) => option !== undefined)
+    return selection === null ? null : (toOption(selection as Value) ?? null)
+  }
+  const fromSelection = (selection: unknown) => {
+    if (Array.isArray(selection)) return selection.map((option: ComboboxOption<Value>) => option.value)
+    return selection === null ? null : (selection as ComboboxOption<Value>).value
+  }
+  const root = {
+    ...props,
+    items,
+    multiple,
+    disabled,
+    value: toSelection(value),
+    defaultValue: toSelection(defaultValue),
+    onValueChange: onValueChange
+      ? (selection: unknown) => onValueChange(fromSelection(selection) as ComboboxSelection<Value, Multiple>)
+      : undefined,
+  } as unknown as ComboboxPrimitive.Root.Props<ComboboxOption<Value>, Multiple>
   return (
     <Field.Root data-slot="combobox" className={cn("flex flex-col gap-1.5", className)}>
       <Field.Label className={cn(fieldLabelStyles, hideLabel && "sr-only")}>{label}</Field.Label>
-      <ComboboxPrimitive.Root {...props}>{children}</ComboboxPrimitive.Root>
+      <ComboboxPrimitive.Root {...root}>
+        {multiple ? (
+          <ComboboxChips ref={anchor}>
+            <ComboboxValue>
+              {(selected: ComboboxOption<Value>[]) => (
+                <>
+                  {selected.map((option, index) => (
+                    <ComboboxChip key={index}>{option.label}</ComboboxChip>
+                  ))}
+                  <ComboboxChipsInput placeholder={selected.length === 0 ? placeholder : undefined} />
+                </>
+              )}
+            </ComboboxValue>
+          </ComboboxChips>
+        ) : (
+          <ComboboxInput placeholder={placeholder} showClear={showClear} disabled={disabled} />
+        )}
+        <ComboboxContent emptyText={emptyText} anchor={multiple ? anchor : undefined}>
+          <ComboboxList>
+            {isGroupList(items)
+              ? (group: ComboboxOptionGroup<Value>, index: number) => (
+                  <React.Fragment key={index}>
+                    {index > 0 ? <ComboboxSeparator /> : null}
+                    <ComboboxGroup items={group.items as ComboboxOption<Value>[]}>
+                      {group.label ? <ComboboxLabel>{group.label}</ComboboxLabel> : null}
+                      <ComboboxCollection>
+                        {(option: ComboboxOption<Value>, optionIndex: number) => (
+                          <ComboboxOptionItem key={optionIndex} option={option} />
+                        )}
+                      </ComboboxCollection>
+                    </ComboboxGroup>
+                  </React.Fragment>
+                )
+              : (option: ComboboxOption<Value>, index: number) => (
+                  <ComboboxOptionItem key={index} option={option} />
+                )}
+          </ComboboxList>
+        </ComboboxContent>
+      </ComboboxPrimitive.Root>
     </Field.Root>
   )
 }
 
-/** The selected value, for custom display. */
-export function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
+function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
 }
 
@@ -98,11 +211,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   )
 }
 
-/**
- * The text field of a {@link Combobox}, with a button that opens the list.
- * `showClear` adds a button that clears the value.
- */
-export function ComboboxInput({
+function ComboboxInput({
   className,
   children,
   disabled = false,
@@ -137,11 +246,7 @@ export function ComboboxInput({
   )
 }
 
-/**
- * The list's popup, under the field. When no option matches the search, it
- * shows `emptyText`.
- */
-export function ComboboxContent({
+function ComboboxContent({
   className,
   children,
   emptyText = "No results.",
@@ -183,11 +288,7 @@ export function ComboboxContent({
   )
 }
 
-/**
- * The list of options. Takes a function that renders one {@link ComboboxItem}
- * for each option.
- */
-export function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
+function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   return (
     <ComboboxPrimitive.List
       data-slot="combobox-list"
@@ -201,8 +302,7 @@ export function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Pro
   )
 }
 
-/** One option in the list. A check marks the selected option. */
-export function ComboboxItem({
+function ComboboxItem({
   className,
   children,
   ...props
@@ -228,8 +328,7 @@ export function ComboboxItem({
   )
 }
 
-/** A group of options in the list. */
-export function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
+function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   return (
     <ComboboxPrimitive.Group
       data-slot="combobox-group"
@@ -239,8 +338,7 @@ export function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.P
   )
 }
 
-/** The heading of a {@link ComboboxGroup}. */
-export function ComboboxLabel({
+function ComboboxLabel({
   className,
   ...props
 }: ComboboxPrimitive.GroupLabel.Props) {
@@ -253,8 +351,7 @@ export function ComboboxLabel({
   )
 }
 
-/** Renders the options of one group. */
-export function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
+function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
   return (
     <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />
   )
@@ -273,8 +370,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   )
 }
 
-/** A line between groups in the list. */
-export function ComboboxSeparator({
+function ComboboxSeparator({
   className,
   ...props
 }: ComboboxPrimitive.Separator.Props) {
@@ -287,11 +383,7 @@ export function ComboboxSeparator({
   )
 }
 
-/**
- * The field of a {@link Combobox} with `multiple`, which shows each selected
- * value as a chip.
- */
-export function ComboboxChips({
+function ComboboxChips({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> &
@@ -308,8 +400,7 @@ export function ComboboxChips({
   )
 }
 
-/** One selected value in {@link ComboboxChips}, with a button that removes it. */
-export function ComboboxChip({
+function ComboboxChip({
   className,
   children,
   showRemove = true,
@@ -348,8 +439,7 @@ function textOf(node: React.ReactNode): string {
   return ""
 }
 
-/** The text field inside {@link ComboboxChips}. */
-export function ComboboxChipsInput({
+function ComboboxChipsInput({
   className,
   ...props
 }: ComboboxPrimitive.Input.Props) {
@@ -362,7 +452,6 @@ export function ComboboxChipsInput({
   )
 }
 
-/** A ref to put on {@link ComboboxChips}, so that the list opens under the whole field. */
-export function useComboboxAnchor() {
+function useComboboxAnchor() {
   return React.useRef<HTMLDivElement | null>(null)
 }
