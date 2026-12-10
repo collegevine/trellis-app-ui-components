@@ -223,8 +223,7 @@ export function SelectSeparator({
   )
 }
 
-/** The arrow at the top of a long list. {@link SelectContent} uses it already. */
-export function SelectScrollUpButton({
+function SelectScrollUpButton({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
@@ -243,8 +242,7 @@ export function SelectScrollUpButton({
   )
 }
 
-/** The arrow at the bottom of a long list. {@link SelectContent} uses it already. */
-export function SelectScrollDownButton({
+function SelectScrollDownButton({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
