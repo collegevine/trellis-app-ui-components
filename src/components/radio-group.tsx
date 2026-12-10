@@ -5,7 +5,7 @@ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cn } from "../lib/utils.js"
 
 /**
- * A set of options of which the person picks one. Holds one {@link
+ * A set of options of which the user picks one. Holds one {@link
  * RadioGroupItem} for each option.
  *
  * @example

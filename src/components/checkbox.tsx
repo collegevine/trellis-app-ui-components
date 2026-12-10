@@ -3,7 +3,7 @@ import { cn } from "../lib/utils.js"
 import { CheckIcon } from "@phosphor-icons/react"
 
 /**
- * A box that a person checks or clears. Put it with a `<label>` or in a field.
+ * A box that a user checks or clears. Put it with a `<label>` or in a field.
  *
  * In a school-branded app, a checked box takes the color of selected controls
  * from `--school-selected` (see `schoolTheme`). Where selected controls keep
