@@ -18,7 +18,6 @@ export function ChoiceLabel({
       data-slot="choice-label"
       className={cn(
         "group/choice flex items-start gap-2 text-sm leading-5 has-[[data-disabled]]:cursor-not-allowed",
-        controlAfter && "justify-between gap-4",
         className
       )}
     >

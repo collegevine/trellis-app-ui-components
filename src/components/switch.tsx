@@ -4,10 +4,12 @@ import { ChoiceLabel } from "./choice-label.js"
 
 /** Props for {@link Switch}. */
 export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "className" | "aria-label"> & {
-  /** The setting that the switch turns on or off, before the switch. Every switch has one. */
+  /** The setting that the switch turns on or off. Every switch has one. */
   label: string
   /** Hides the label, so that only screen readers read it. */
   hideLabel?: boolean
+  /** Whether the label comes before or after the switch. Defaults to `after`. */
+  labelPosition?: "before" | "after"
   /** The switch's size. Defaults to `default`. */
   size?: "sm" | "default"
   /** Classes for the outermost element. */
@@ -15,7 +17,7 @@ export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "className" | "aria-l
 }
 
 /**
- * A control that turns a setting on or off at once, with its label before it.
+ * A control that turns a setting on or off at once, with its label beside it.
  *
  * In a school-branded app, a switch that is on takes the color of selected
  * controls from `--school-selected` (see `schoolTheme`). Where selected
@@ -29,6 +31,7 @@ export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "className" | "aria-l
 export function Switch({
   label,
   hideLabel,
+  labelPosition = "after",
   className,
   size = "default",
   ...props
@@ -53,7 +56,7 @@ export function Switch({
   return hideLabel ? (
     control
   ) : (
-    <ChoiceLabel label={label} controlAfter className={className}>
+    <ChoiceLabel label={label} controlAfter={labelPosition === "before"} className={className}>
       {control}
     </ChoiceLabel>
   )

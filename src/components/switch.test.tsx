@@ -41,6 +41,14 @@ describe("Switch", () => {
     expect(control.getAttribute("aria-checked")).toBe("true")
   })
 
+  it("puts the label after the switch unless the label position says before", () => {
+    const after = render(<Switch label="Send text reminders" />).querySelector("label")!
+    expect(after.lastElementChild?.textContent).toBe("Send text reminders")
+    container.remove()
+    const before = render(<Switch label="Send text reminders" labelPosition="before" />).querySelector("label")!
+    expect(before.firstElementChild?.textContent).toBe("Send text reminders")
+  })
+
   it("names the switch for screen readers without visible text when the label is hidden", () => {
     const root = render(<Switch label="Text reminders for Ethan Park" hideLabel />)
     expect(root.querySelector('[role="switch"]')!.getAttribute("aria-label")).toBe("Text reminders for Ethan Park")
