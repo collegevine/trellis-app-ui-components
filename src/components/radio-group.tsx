@@ -49,9 +49,6 @@ export type RadioGroupItemProps = Omit<RadioPrimitive.Root.Props, "className"> &
 
 /**
  * One option in a {@link RadioGroup}.
- *
- * In a school-branded app, the selected option takes the color of selected
- * controls from `--school-selected` (see `schoolTheme`).
  */
 export function RadioGroupItem({ label, className, ...props }: RadioGroupItemProps) {
   return (
