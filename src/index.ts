@@ -175,14 +175,6 @@ export {
   type SelectProps,
   type SelectOption,
   type SelectOptionGroup,
-  SelectGroup,
-  SelectValue,
-  SelectTrigger,
-  type SelectTriggerProps,
-  SelectContent,
-  SelectLabel,
-  SelectItem,
-  SelectSeparator,
 } from "./components/select.js"
 export {
   Combobox,

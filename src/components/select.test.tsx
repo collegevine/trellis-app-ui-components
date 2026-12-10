@@ -1,27 +1,36 @@
 // @vitest-environment jsdom
 
 import { act, type ReactElement } from "react"
-import { createRoot } from "react-dom/client"
+import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it } from "vitest"
 
 import * as pkg from "../index.js"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select.js"
+import { Select } from "./select.js"
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean
 }
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
-let container: HTMLDivElement
+let container: HTMLDivElement | undefined
+let root: Root | undefined
 
 function render(element: ReactElement) {
-  container = document.createElement("div")
-  document.body.append(container)
-  act(() => createRoot(container).render(element))
-  return container
+  const host = document.createElement("div")
+  document.body.append(host)
+  const created = createRoot(host)
+  act(() => created.render(element))
+  container = host
+  root = created
+  return host
 }
 
-afterEach(() => container.remove())
+afterEach(() => {
+  act(() => root?.unmount())
+  container?.remove()
+  root = undefined
+  container = undefined
+})
 
 function accessibleName(element: Element) {
   const ids = element.getAttribute("aria-labelledby")?.split(" ") ?? []
@@ -33,21 +42,13 @@ const terms = [
   { value: "spring-2028", label: "Spring 2028" },
 ]
 
+const termGroups = [
+  { label: "2027", items: [{ value: "fall-2027", label: "Fall 2027" }] },
+  { label: "2028", items: [{ value: "spring-2028", label: "Spring 2028" }, { value: "fall-2028", label: "Fall 2028" }] },
+]
+
 function TermSelect(props: { hideLabel?: boolean }) {
-  return (
-    <Select label="Term" items={terms} defaultValue="fall-2027" {...props}>
-      <SelectTrigger>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {terms.map((term) => (
-          <SelectItem key={term.value} value={term.value}>
-            {term.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  )
+  return <Select label="Term" items={terms} defaultValue="fall-2027" {...props} />
 }
 
 describe("Select", () => {
@@ -63,31 +64,55 @@ describe("Select", () => {
     expect(document.getElementById(trigger.getAttribute("aria-labelledby")!)?.className).toContain("sr-only")
   })
 
+  it("shows the selected option's label in its button", () => {
+    const root = render(<TermSelect />)
+    expect(root.querySelector('[data-slot="select-value"]')!.textContent).toBe("Fall 2027")
+  })
+
+  it("builds an option in the list for each option", () => {
+    render(<Select label="Term" items={terms} defaultOpen />)
+    const options = [...document.querySelectorAll('[role="option"]')].map((option) => option.textContent)
+    expect(options).toEqual(["Fall 2027", "Spring 2028"])
+  })
+
+  it("shows each group under its heading, with a line between groups", () => {
+    render(<Select label="Term" items={termGroups} defaultOpen />)
+    const headings = [...document.querySelectorAll('[data-slot="select-label"]')].map((heading) => heading.textContent)
+    expect(headings).toEqual(["2027", "2028"])
+    expect(document.querySelectorAll('[data-slot="select-separator"]')).toHaveLength(1)
+    expect(document.querySelectorAll('[role="option"]')).toHaveLength(3)
+  })
+
   it("requires a label", () => {
     // @ts-expect-error every select has a label
-    expect(() => render(<Select items={terms} />)).not.toThrow()
+    const element = <Select items={terms} />
+    expect(element).toBeTruthy()
   })
 
   it("requires items", () => {
     // @ts-expect-error every select has items, so the button shows the label and not the value
-    expect(() => render(<Select label="Term" />)).not.toThrow()
+    const element = <Select label="Term" />
+    expect(element).toBeTruthy()
   })
 
   it("takes its options only as a list, not as a map from value to label", () => {
-    expect(() =>
-      render(
-        // @ts-expect-error the options are a list of value and label pairs
-        <Select label="Term" items={{ "fall-2027": "Fall 2027" }}>
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-        </Select>
-      )
-    ).not.toThrow()
+    // @ts-expect-error the options are a list of value and label pairs
+    const element = <Select label="Term" items={{ "fall-2027": "Fall 2027" }} />
+    expect(element).toBeTruthy()
   })
 
-  it("keeps the scroll arrows inside the list, so that the agent cannot add a second pair", () => {
-    for (const part of ["SelectScrollUpButton", "SelectScrollDownButton"]) {
+  it("keeps its parts inside the package, so that the agent cannot put a select together by hand", () => {
+    for (const part of [
+      "SelectTrigger",
+      "SelectValue",
+      "SelectContent",
+      "SelectItem",
+      "SelectGroup",
+      "SelectLabel",
+      "SelectSeparator",
+      "SelectScrollUpButton",
+      "SelectScrollDownButton",
+    ]) {
       expect(pkg).not.toHaveProperty(part)
     }
   })
