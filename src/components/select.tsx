@@ -6,16 +6,27 @@ import { fieldLabelStyles } from "../lib/field-label.js"
 import { cn } from "../lib/utils.js"
 import { CaretDownIcon, CheckIcon, CaretUpIcon } from "@phosphor-icons/react"
 
+/** One option in a {@link Select}. */
+export type SelectOption<Value> = {
+  /** The value that the select holds when the user picks the option. */
+  value: Value
+  /** The text that the option shows, in the list and in the button. */
+  label: React.ReactNode
+}
+
+/** A group of options in a {@link Select}. */
+export type SelectOptionGroup<Value> = {
+  /** The options in the group. */
+  items: readonly SelectOption<Value>[]
+}
+
 /** Props for {@link Select}. */
 export type SelectProps<Value, Multiple extends boolean | undefined = false> = Omit<
   SelectPrimitive.Root.Props<Value, Multiple>,
   "items"
 > & {
-  /**
-   * The options, as `{ value, label }` pairs. The button shows the label of
-   * the selected option, not its value.
-   */
-  items: NonNullable<SelectPrimitive.Root.Props<Value, Multiple>["items"]>
+  /** The options, or the groups of options. */
+  items: readonly SelectOption<Value>[] | readonly SelectOptionGroup<Value>[]
   /** The select's name. Every select has one. */
   label: string
   /** Hides the label, so that only screen readers read it. */

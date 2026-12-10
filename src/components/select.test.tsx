@@ -71,4 +71,17 @@ describe("Select", () => {
     // @ts-expect-error every select has items, so the button shows the label and not the value
     expect(() => render(<Select label="Term" />)).not.toThrow()
   })
+
+  it("takes its options only as a list, not as a map from value to label", () => {
+    expect(() =>
+      render(
+        // @ts-expect-error the options are a list of value and label pairs
+        <Select label="Term" items={{ "fall-2027": "Fall 2027" }}>
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+        </Select>
+      )
+    ).not.toThrow()
+  })
 })
