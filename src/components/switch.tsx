@@ -17,7 +17,7 @@ export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "className" | "aria-l
 }
 
 /**
- * A control that turns a setting on or off at once, with its label beside it.
+ * A control that turns a setting on or off.
  *
  * In a school-branded app, a switch that is on takes the color of selected
  * controls from `--school-selected` (see `schoolTheme`).

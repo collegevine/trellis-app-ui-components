@@ -5,7 +5,7 @@ import { CheckIcon } from "@phosphor-icons/react"
 
 /** Props for {@link Checkbox}. */
 export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className" | "aria-label"> & {
-  /** The checkbox's name, beside the box. Every checkbox has one. */
+  /** The checkbox's name. Every checkbox has one. */
   label: string
   /** Hides the label, so that only screen readers read it, as on the select box of a table row. */
   hideLabel?: boolean
@@ -14,7 +14,7 @@ export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className" | "ar
 }
 
 /**
- * A box that a user checks or clears, with its label beside it.
+ * A box that a user checks or clears.
  *
  * In a school-branded app, a checked box takes the color of selected controls
  * from `--school-selected` (see `schoolTheme`).
