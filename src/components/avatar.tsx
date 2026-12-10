@@ -55,8 +55,8 @@ export function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props
 }
 
 /**
- * What the {@link Avatar} shows while the picture loads or when there is none,
- * usually initials.
+ * What the {@link Avatar} shows while the picture loads or when there is none:
+ * the initials of the name, or an icon when there is no name.
  */
 export function AvatarFallback({
   className,
