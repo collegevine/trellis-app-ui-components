@@ -114,8 +114,7 @@ export function SelectTrigger({
 }
 
 /**
- * The list's popup. By default, the list opens below the button, with the
- * same left edge and at least the same width.
+ * The list's popup.
  */
 export function SelectContent({
   className,
