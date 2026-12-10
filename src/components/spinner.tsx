@@ -2,7 +2,8 @@ import { cn } from "../lib/utils.js"
 import { SpinnerIcon } from "@phosphor-icons/react"
 
 /**
- * An animated icon that shows that something is loading. Screen readers announce it as loading.
+ * An animated icon that shows that something is loading. Screen readers read it
+ * as "Loading", so do not add your own loading text.
  */
 export function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
