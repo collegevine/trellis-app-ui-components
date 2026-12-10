@@ -4,7 +4,6 @@ import { cn } from "../lib/utils.js"
 
 import { Button, type ButtonActionProps } from "./button.js"
 import { Input } from "./input.js"
-import { Textarea } from "./textarea.js"
 
 export function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -102,18 +101,6 @@ export function InputGroupButton({
   )
 }
 
-export function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
-  return (
-    <span
-      className={cn(
-        "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
 export function InputGroupInput({
   className,
   ...props
@@ -130,18 +117,3 @@ export function InputGroupInput({
   )
 }
 
-export function InputGroupTextarea({
-  className,
-  ...props
-}: React.ComponentProps<"textarea">) {
-  return (
-    <Textarea
-      data-slot="input-group-control"
-      className={cn(
-        "flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0",
-        className
-      )}
-      {...props}
-    />
-  )
-}

@@ -75,7 +75,7 @@ function ComboboxOptionItem<Value>({ option }: { option: ComboboxOption<Value> }
       <span className="flex min-w-0 flex-col">
         <span>{option.label}</span>
         {option.description ? (
-          <span className="text-xs text-muted-foreground">{option.description}</span>
+          <span className="text-xs wrap-anywhere text-muted-foreground">{option.description}</span>
         ) : null}
       </span>
     </ComboboxItem>
@@ -405,7 +405,8 @@ function ComboboxChip({
   children,
   showRemove = true,
   ...props
-}: ComboboxPrimitive.Chip.Props & {
+}: Omit<ComboboxPrimitive.Chip.Props, "children"> & {
+  children: string
   showRemove?: boolean
 }) {
   return (
@@ -423,20 +424,13 @@ function ComboboxChip({
           render={<Button variant="ghost" size="icon-xs" />}
           className="-ml-1 opacity-50 hover:opacity-100"
           data-slot="combobox-chip-remove"
-          aria-label={["Remove", textOf(children)].filter(Boolean).join(" ")}
+          aria-label={`Remove ${children}`}
         >
           <XIcon className="pointer-events-none" />
         </ComboboxPrimitive.ChipRemove>
       )}
     </ComboboxPrimitive.Chip>
   )
-}
-
-function textOf(node: React.ReactNode): string {
-  if (typeof node === "string" || typeof node === "number") return String(node)
-  if (Array.isArray(node)) return node.map(textOf).join("").trim()
-  if (React.isValidElement<{ children?: React.ReactNode }>(node)) return textOf(node.props.children)
-  return ""
 }
 
 function ComboboxChipsInput({

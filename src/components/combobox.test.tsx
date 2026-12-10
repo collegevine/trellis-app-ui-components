@@ -107,6 +107,14 @@ describe("Combobox", () => {
     expect(root.querySelector('[data-slot="combobox-chip-input"]')!.className).toContain("shadow-none")
   })
 
+  it("wraps a long second line inside its option, so that no part of it hides under the check mark", () => {
+    render(<CounselorCombobox defaultOpen />)
+    const secondLine = [...document.querySelectorAll('[role="option"] span')].find(
+      (span) => span.textContent === "priya.natarajan@fernhollow.edu"
+    )!
+    expect(secondLine.className).toContain("wrap-anywhere")
+  })
+
   it("gives the app the option's value when the user picks it", () => {
     const picked: unknown[] = []
     render(<Combobox label="Counselor" items={counselors} defaultOpen onValueChange={(value) => picked.push(value)} />)
