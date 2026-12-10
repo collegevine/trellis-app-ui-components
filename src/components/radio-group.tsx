@@ -3,6 +3,7 @@
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { useId } from "react"
+import { fieldLabelStyles } from "../lib/field-label.js"
 import { cn } from "../lib/utils.js"
 import { ChoiceLabel } from "./choice-label.js"
 
@@ -30,7 +31,7 @@ export function RadioGroup({ label, className, ...props }: RadioGroupProps) {
   const labelId = useId()
   return (
     <div data-slot="radio-group" className={cn("flex w-full flex-col gap-2", className)}>
-      <span id={labelId} className="text-sm leading-snug font-medium">
+      <span id={labelId} className={fieldLabelStyles}>
         {label}
       </span>
       <RadioGroupPrimitive aria-labelledby={labelId} className="grid gap-2" {...props} />
