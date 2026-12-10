@@ -118,9 +118,8 @@ const HUELESS_NEUTRALS = {
 }
 
 /**
- * The theme values for a school-branded app, as CSS custom properties. Put
- * them on the `<html>` element, so that menus and dialogs, which render
- * outside the page, get them too.
+ * The theme values for a school-branded app, as CSS custom properties.
+ * `AppFrame` applies them to the whole page.
  *
  * - The neutrals lose their warm hue, because warm grays can clash with a
  *   cool school color such as navy.
@@ -139,9 +138,8 @@ const HUELESS_NEUTRALS = {
  * CollegeVine, so the values do not touch them.
  *
  * @example
- * ```tsx
- * // app/root.tsx
- * <html lang="en" style={schoolTheme({ primaryColor: "#003da5" }, "medium")}>
+ * ```ts
+ * schoolTheme({ primaryColor: "#003da5" }, "medium")["--school-selected"] // "#003da5"
  * ```
  */
 export function schoolTheme(colors: SchoolColors, step: BrandingStep): Record<string, string> {

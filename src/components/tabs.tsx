@@ -12,9 +12,7 @@ export type TabsProps = TabsPrimitive.Root.Props
  * {@link TabsTrigger}s and one {@link TabsContent} for each tab.
  *
  * A line under the selected tab marks it. No tab has a fill, so a tab does
- * not look like a button. In a school-branded app, the line takes the color
- * of selected controls from `--school-selected` (see `schoolTheme`). Where
- * selected controls keep the neutral look, the line takes the text color.
+ * not look like a button.
  *
  * @example
  * ```tsx
