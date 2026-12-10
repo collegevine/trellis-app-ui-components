@@ -18,7 +18,9 @@ import { CaretDownIcon, XIcon, CheckIcon } from "@phosphor-icons/react"
 export type ComboboxProps<
   Value,
   Multiple extends boolean | undefined = false,
-> = ComboboxPrimitive.Root.Props<Value, Multiple> & {
+> = Omit<ComboboxPrimitive.Root.Props<Value, Multiple>, "items"> & {
+  /** The options. The list filters them as the user types. */
+  items: NonNullable<ComboboxPrimitive.Root.Props<Value, Multiple>["items"]>
   /** The combobox's name, above the field. Every combobox has one. */
   label: string
   /** Hides the label, so that only screen readers read it. */
@@ -32,14 +34,13 @@ export type ComboboxProps<
  * its label above the field. Pass
  * the options as `items`. Holds a {@link ComboboxInput} and a {@link
  * ComboboxContent}. With `multiple`, use {@link ComboboxChips} in place of the
- * input.
+ * input. When no option matches the search, the list shows a message.
  *
  * @example
  * ```tsx
  * <Combobox label="Counselor" items={counselors}>
  *   <ComboboxInput placeholder="Assign a counselor" />
- *   <ComboboxContent>
- *     <ComboboxEmpty>No counselor found.</ComboboxEmpty>
+ *   <ComboboxContent emptyText="No counselor found.">
  *     <ComboboxList>
  *       {(name) => <ComboboxItem key={name} value={name}>{name}</ComboboxItem>}
  *     </ComboboxList>
@@ -67,8 +68,7 @@ export function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
 }
 
-/** The button that opens the list. {@link ComboboxInput} has one already. */
-export function ComboboxTrigger({
+function ComboboxTrigger({
   className,
   children,
   ...props
@@ -91,6 +91,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
       data-slot="combobox-clear"
       render={<InputGroupButton variant="ghost" size="icon-xs" />}
       className={cn(className)}
+      aria-label="Clear"
       {...props}
     >
       <XIcon className="pointer-events-none" />
@@ -137,9 +138,14 @@ export function ComboboxInput({
   )
 }
 
-/** The list's popup, under the field. */
+/**
+ * The list's popup, under the field. When no option matches the search, it
+ * shows `emptyText`.
+ */
 export function ComboboxContent({
   className,
+  children,
+  emptyText = "No results.",
   side = "bottom",
   sideOffset = 6,
   align = "start",
@@ -150,7 +156,10 @@ export function ComboboxContent({
   Pick<
     ComboboxPrimitive.Positioner.Props,
     "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
-  >) {
+  > & {
+    /** The text that the list shows when no option matches. Defaults to "No results.". */
+    emptyText?: string
+  }) {
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
@@ -166,7 +175,10 @@ export function ComboboxContent({
           data-chips={!!anchor}
           className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
           {...props}
-        />
+        >
+          <ComboboxEmpty>{emptyText}</ComboboxEmpty>
+          {children}
+        </ComboboxPrimitive.Popup>
       </ComboboxPrimitive.Positioner>
     </ComboboxPrimitive.Portal>
   )
@@ -249,8 +261,7 @@ export function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Pr
   )
 }
 
-/** The text that the list shows when no option matches. */
-export function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
+function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
@@ -322,12 +333,20 @@ export function ComboboxChip({
           render={<Button variant="ghost" size="icon-xs" />}
           className="-ml-1 opacity-50 hover:opacity-100"
           data-slot="combobox-chip-remove"
+          aria-label={["Remove", textOf(children)].filter(Boolean).join(" ")}
         >
           <XIcon className="pointer-events-none" />
         </ComboboxPrimitive.ChipRemove>
       )}
     </ComboboxPrimitive.Chip>
   )
+}
+
+function textOf(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node)
+  if (Array.isArray(node)) return node.map(textOf).join("").trim()
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) return textOf(node.props.children)
+  return ""
 }
 
 /** The text field inside {@link ComboboxChips}. */
