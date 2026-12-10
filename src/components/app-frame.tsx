@@ -6,6 +6,7 @@ import { NavLink, useLocation, type NavLinkProps } from "react-router"
 import {
   frameColors,
   plainPageColor,
+  schoolTheme,
   unbrandedFrameColors,
   type BrandingStep,
   type FrameColors,
@@ -20,7 +21,6 @@ export interface SchoolLogo {
   src: string
   /**
    * True when the image already shows the school's name, as a wordmark does.
-   * The frame then leaves out the name next to the logo.
    */
   showsName?: boolean
   width?: number
@@ -42,11 +42,11 @@ export interface FrameSchool {
   name: string
   /** The school's primary color, as a hex value. */
   primaryColor: string
+  /** The school's secondary color, as a hex value, if the school has one. */
+  secondaryColor?: string
   /**
-   * Every version of the school logo that the app has. The frame shows the
-   * school's logo for the frame's background, as the school uploaded it, sized
-   * by its width and height when it has them. When the school has no logo for
-   * that background, the frame shows the school's name instead.
+   * Every version of the school logo that the app has. The frame sizes each
+   * logo by its width and height when it has them.
    */
   logos: SchoolLogo[]
 }
@@ -58,11 +58,7 @@ export interface FrameSchool {
  *   the logo. Without a school, the app name starts the top edge.
  * - `left`: the nav runs down the left side of the frame, under the logo and
  *   the app name.
- * - `plain`: no frame. The logo sits above the page. With a school brand, the
- *   page is white at the `low` level, a light gray at the
- *   `medium` level, and a very light tint in the hue of the school's primary
- *   color at the `high` level. A primary color close to gray, black or white
- *   gets the light gray page at the `high` level too. Use the plain layout on
+ * - `plain`: no frame. The logo sits above the page. Use the plain layout on
  *   a page where a user fills out a form and sees nothing else of the app.
  *   The frame is for school staff who work in the app. On a page that both non-staff and
  *   school staff use (non-staff fill out the form, and staff view, edit or
@@ -83,10 +79,7 @@ export type AppFrameBrand =
       step: BrandingStep
     }
   | {
-      /**
-       * No school brand. The frame takes the CollegeVine look, and the app
-       * name sits where the logo goes. With no nav, there is no frame.
-       */
+      /** No school brand. */
       school?: undefined
       step?: undefined
     }
@@ -148,8 +141,7 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  * The frame around an app. It wraps the page on all four sides, holds the
  * app's nav, and shows the school logo in its top edge.
  *
- * Without a `school`, the frame takes the CollegeVine look, and the app name
- * sits where the logo goes. An app with no school and no nav gets no frame.
+ * An app with no school and no nav gets no frame.
  *
  * Only the page scrolls, and the frame stays in place. The bottom edge of the
  * frame comes into view when the user scrolls to the end of the page. Where the
@@ -161,27 +153,13 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  * button in the top edge. The button opens the nav in a drawer from the left
  * side, and the drawer closes when a nav item opens another page.
  *
- * The `step` is the level on the branding scale, which sets how much school
- * color the frame shows. Call `defaultBrandingStep` with who the app is for to
- * get the level of a school's first app.
- *
- * - `low`: a light gray frame around a white page.
- * - `medium`: a light frame in the hue of the school's primary color, around
- *   a white page. A primary color close to gray, black or white gets the light
- *   gray frame of the `low` level.
- * - `high`: the school's primary color around a white page, with the
- *   school's logo for dark backgrounds when the color is dark.
- *
- * The frame also sets the page's favicon.
- *
- * The selected nav item takes its fill from the frame, so it shows on every
- * frame. Put the values from `schoolTheme` on the `<html>` element too, for
- * the neutrals and the selected controls in the page.
+ * The `step` is the level on the branding scale. Call `defaultBrandingStep`
+ * with who the app is for to get the level of a school's first app.
  *
  * @example
  * ```tsx
  * <AppFrame
- *   school={{ name: "Northfield University", primaryColor: brand.primaryColor, logos: brand.logos }}
+ *   school={SCHOOL}
  *   step={defaultBrandingStep("staff")}
  *   appName="Admissions dashboard"
  *   nav={
@@ -239,6 +217,11 @@ export function AppFrame({
   ) : (
     <link rel="icon" href={favicons.light} />
   )
+  const schoolColors = school ? (
+    <style>{`:root{${Object.entries(schoolTheme(school, step))
+      .map(([name, value]) => `${name}:${value}`)
+      .join(";")}}`}</style>
+  ) : null
 
   if (layout === "plain" || (!school && !nav)) {
     return (
@@ -249,6 +232,7 @@ export function AppFrame({
         style={{ "--frame-page": school ? plainPageColor(school.primaryColor, step) : colors.page } as CSSProperties}
       >
         {favicon}
+        {schoolColors}
         {school ? (
           <header className="flex h-14 items-center px-6">
             {identityOn(ABOVE_PAGE, "light")}
@@ -349,6 +333,7 @@ export function AppFrame({
       >
         {canvas}
         {favicon}
+        {schoolColors}
         {mobileBar}
         <aside className="hidden w-60 shrink-0 flex-col overflow-y-auto md:flex">{sideNav}</aside>
         {page}
@@ -366,6 +351,7 @@ export function AppFrame({
     >
       {canvas}
       {favicon}
+      {schoolColors}
       {mobileBar}
       <header className="hidden h-14 shrink-0 items-center gap-4 px-4 md:flex">
         {school ? identityOn(TOP_EDGE_DESKTOP) : title}
@@ -412,8 +398,7 @@ function FrameCorner({ corner }: { corner: keyof typeof FRAME_CORNERS }) {
 
 /**
  * A nav item in the {@link AppFrame}. It is a React Router `NavLink`, so it
- * marks itself as the current page. The current item fills with a color from
- * the frame, and the other items fill with a lighter version on hover.
+ * marks itself as the current page.
  */
 export function AppFrameNavLink({ className, ...props }: AppFrameNavLinkProps) {
   return (

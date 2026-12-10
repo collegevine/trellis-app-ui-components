@@ -117,7 +117,7 @@ describe("AppFrame", () => {
   )
 
   it("leaves the page behind the app alone in the plain layout", () => {
-    expect(render(<AppFrame school={redmond} step="high" layout="plain" />)).not.toContain("<style>")
+    expect(render(<AppFrame school={redmond} step="high" layout="plain" />)).not.toContain("<style>html{")
   })
 
   it("sizes a logo from its width and height, so a wide logo and a compact logo look equally heavy", () => {
@@ -256,4 +256,45 @@ describe("AppFrame with no school brand", () => {
     expect(html).not.toContain("<header")
     expect(html).toContain("<p>Page</p>")
   })
+
+  it("puts the school colors on the whole page from the first page load, in every layout", () => {
+    for (const layout of ["top", "left", "plain"] as const) {
+      const colors = pageColors(
+        render(
+          <AppFrame school={northfield} step="medium" layout={layout} nav={nav}>
+            <p>Page</p>
+          </AppFrame>
+        )
+      )
+      expect(colors, layout).toContain("--school-selected:#003da5")
+      expect(colors, layout).toContain("--background:#fafafa")
+    }
+  })
+
+  it("leaves the fill for selected controls out of the page colors at the low level", () => {
+    const colors = pageColors(
+      render(
+        <AppFrame school={northfield} step="low" nav={nav}>
+          <p>Page</p>
+        </AppFrame>
+      )
+    )
+    expect(colors).toContain("--school-main:#003da5")
+    expect(colors).not.toContain("--school-selected")
+  })
+
+  it("gives the charts the school's secondary color", () => {
+    const colors = pageColors(
+      render(
+        <AppFrame school={{ ...redmond, secondaryColor: "#0b5394" }} step="medium" nav={nav}>
+          <p>Page</p>
+        </AppFrame>
+      )
+    )
+    expect(colors).toContain("--chart-2:#0b5394")
+  })
 })
+
+function pageColors(html: string) {
+  return html.match(/<style>:root\{([^<]*)\}<\/style>/)?.[1] ?? ""
+}
