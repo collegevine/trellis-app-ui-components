@@ -14,8 +14,6 @@ export type AvatarProps = AvatarPrimitive.Root.Props & {
  * A round picture of someone or something. Holds an {@link AvatarImage} and an
  * {@link AvatarFallback}.
  *
- * As a fallback, when there is no picture, it shows the initials of the name.
- *
  * @example
  * ```tsx
  * <Avatar>
