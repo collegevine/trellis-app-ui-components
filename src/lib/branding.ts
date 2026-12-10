@@ -31,7 +31,7 @@ export const BRANDING_STEPS: readonly BrandingStep[] = [
 export interface SchoolColors {
   /** The school's primary color, such as `#003da5`. */
   primaryColor: string
-  /** The school's secondary color, if the school has one. Only charts use it. */
+  /** The school's secondary color, if the school has one. */
   secondaryColor?: string
 }
 
