@@ -1,6 +1,7 @@
 import type { Icon } from "@phosphor-icons/react"
 import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
+import type { DialogOpening } from "../lib/dialog-opening.js"
 import { cn } from "../lib/utils.js"
 
 import { Button } from "./button.js"
@@ -169,26 +170,8 @@ function AlertDialogCancel({
   )
 }
 
-type AlertDialogOpening =
-  | {
-      /**
-       * The control that opens the alert dialog, usually a {@link Button}.
-       * Leave it out to open the alert dialog from code with `open`.
-       */
-      trigger: React.ReactElement
-      open?: never
-      onOpenChange?: never
-    }
-  | {
-      trigger?: never
-      /** Whether the alert dialog is open, when no trigger opens it. */
-      open: boolean
-      /** Runs when the alert dialog opens or closes. */
-      onOpenChange: (open: boolean) => void
-    }
-
 /** Props for {@link AlertDialog}. */
-export type AlertDialogProps = AlertDialogOpening & {
+export type AlertDialogProps = DialogOpening & {
   /** The question that the buttons answer, such as "Delete this list?". */
   title: string
   /** What the action changes, in one or two short sentences. */
