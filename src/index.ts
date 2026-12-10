@@ -184,3 +184,21 @@ export {
   SelectScrollUpButton,
   SelectScrollDownButton,
 } from "./components/select.js"
+export {
+  Combobox,
+  ComboboxValue,
+  ComboboxTrigger,
+  ComboboxInput,
+  ComboboxContent,
+  ComboboxList,
+  ComboboxItem,
+  ComboboxGroup,
+  ComboboxLabel,
+  ComboboxCollection,
+  ComboboxEmpty,
+  ComboboxSeparator,
+  ComboboxChips,
+  ComboboxChip,
+  ComboboxChipsInput,
+  useComboboxAnchor,
+} from "./components/combobox.js"

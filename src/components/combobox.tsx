@@ -1,23 +1,45 @@
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
-import { cn } from "cn"
+import { scrollShadow } from "../lib/scroll-shadow.js"
+import { cn } from "../lib/utils.js"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "./button.js"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/components/ui/input-group"
+} from "./input-group.js"
 import { CaretDownIcon, XIcon, CheckIcon } from "@phosphor-icons/react"
 
-const Combobox = ComboboxPrimitive.Root
+/**
+ * A text field with a list of options that filters as the person types. Pass
+ * the options as `items`. Holds a {@link ComboboxInput} and a {@link
+ * ComboboxContent}. With `multiple`, use {@link ComboboxChips} in place of the
+ * input.
+ *
+ * @example
+ * ```tsx
+ * <Combobox items={counselors}>
+ *   <ComboboxInput placeholder="Assign a counselor" />
+ *   <ComboboxContent>
+ *     <ComboboxEmpty>No counselor found.</ComboboxEmpty>
+ *     <ComboboxList>
+ *       {(name) => <ComboboxItem key={name} value={name}>{name}</ComboboxItem>}
+ *     </ComboboxList>
+ *   </ComboboxContent>
+ * </Combobox>
+ * ```
+ */
+export const Combobox = ComboboxPrimitive.Root
 
-function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
+/** The selected value, for custom display. */
+export function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
 }
 
-function ComboboxTrigger({
+/** The button that opens the list. {@link ComboboxInput} has one already. */
+export function ComboboxTrigger({
   className,
   children,
   ...props
@@ -47,7 +69,11 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   )
 }
 
-function ComboboxInput({
+/**
+ * The text field of a {@link Combobox}, with a button that opens the list.
+ * `showClear` adds a button that clears the value.
+ */
+export function ComboboxInput({
   className,
   children,
   disabled = false,
@@ -59,7 +85,7 @@ function ComboboxInput({
   showClear?: boolean
 }) {
   return (
-    <InputGroup className={cn("w-auto", className)}>
+    <ComboboxPrimitive.InputGroup render={<InputGroup className={cn("w-auto", className)} />}>
       <ComboboxPrimitive.Input
         render={<InputGroupInput disabled={disabled} />}
         {...props}
@@ -78,11 +104,12 @@ function ComboboxInput({
         {showClear && <ComboboxClear disabled={disabled} />}
       </InputGroupAddon>
       {children}
-    </InputGroup>
+    </ComboboxPrimitive.InputGroup>
   )
 }
 
-function ComboboxContent({
+/** The list's popup, under the field. */
+export function ComboboxContent({
   className,
   side = "bottom",
   sideOffset = 6,
@@ -108,7 +135,7 @@ function ComboboxContent({
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
           data-chips={!!anchor}
-          className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[chips=true]:min-w-(--anchor-width) data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+          className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
           {...props}
         />
       </ComboboxPrimitive.Positioner>
@@ -116,12 +143,17 @@ function ComboboxContent({
   )
 }
 
-function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
+/**
+ * The list of options. Takes a function that renders one {@link ComboboxItem}
+ * for each option.
+ */
+export function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   return (
     <ComboboxPrimitive.List
       data-slot="combobox-list"
       className={cn(
-        "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
+        "max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 [background:var(--scroll-shadow)] data-empty:p-0",
+        scrollShadow,
         className
       )}
       {...props}
@@ -129,7 +161,8 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   )
 }
 
-function ComboboxItem({
+/** One option in the list. A check marks the selected option. */
+export function ComboboxItem({
   className,
   children,
   ...props
@@ -155,7 +188,8 @@ function ComboboxItem({
   )
 }
 
-function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
+/** A group of options in the list. */
+export function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   return (
     <ComboboxPrimitive.Group
       data-slot="combobox-group"
@@ -165,7 +199,8 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   )
 }
 
-function ComboboxLabel({
+/** The heading of a {@link ComboboxGroup}. */
+export function ComboboxLabel({
   className,
   ...props
 }: ComboboxPrimitive.GroupLabel.Props) {
@@ -178,13 +213,15 @@ function ComboboxLabel({
   )
 }
 
-function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
+/** Renders the options of one group. */
+export function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
   return (
     <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />
   )
 }
 
-function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
+/** The text that the list shows when no option matches. */
+export function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
@@ -197,7 +234,8 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   )
 }
 
-function ComboboxSeparator({
+/** A line between groups in the list. */
+export function ComboboxSeparator({
   className,
   ...props
 }: ComboboxPrimitive.Separator.Props) {
@@ -210,7 +248,11 @@ function ComboboxSeparator({
   )
 }
 
-function ComboboxChips({
+/**
+ * The field of a {@link Combobox} with `multiple`, which shows each selected
+ * value as a chip.
+ */
+export function ComboboxChips({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> &
@@ -219,7 +261,7 @@ function ComboboxChips({
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       className={cn(
-        "flex min-h-8 flex-wrap items-center gap-1 rounded-lg border border-input bg-transparent bg-clip-padding px-2.5 py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+        "flex min-h-8 flex-wrap items-center gap-1 rounded-lg border border-input bg-transparent bg-clip-padding px-2.5 py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1",
         className
       )}
       {...props}
@@ -227,7 +269,8 @@ function ComboboxChips({
   )
 }
 
-function ComboboxChip({
+/** One selected value in {@link ComboboxChips}, with a button that removes it. */
+export function ComboboxChip({
   className,
   children,
   showRemove = true,
@@ -258,7 +301,8 @@ function ComboboxChip({
   )
 }
 
-function ComboboxChipsInput({
+/** The text field inside {@link ComboboxChips}. */
+export function ComboboxChipsInput({
   className,
   ...props
 }: ComboboxPrimitive.Input.Props) {
@@ -271,25 +315,7 @@ function ComboboxChipsInput({
   )
 }
 
-function useComboboxAnchor() {
+/** A ref to put on {@link ComboboxChips}, so that the list opens under the whole field. */
+export function useComboboxAnchor() {
   return React.useRef<HTMLDivElement | null>(null)
-}
-
-export {
-  Combobox,
-  ComboboxInput,
-  ComboboxContent,
-  ComboboxList,
-  ComboboxItem,
-  ComboboxGroup,
-  ComboboxLabel,
-  ComboboxCollection,
-  ComboboxEmpty,
-  ComboboxSeparator,
-  ComboboxChips,
-  ComboboxChip,
-  ComboboxChipsInput,
-  ComboboxTrigger,
-  ComboboxValue,
-  useComboboxAnchor,
 }
