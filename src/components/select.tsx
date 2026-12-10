@@ -6,9 +6,9 @@ import { cn } from "../lib/utils.js"
 import { CaretDownIcon, CheckIcon, CaretUpIcon } from "@phosphor-icons/react"
 
 /**
- * A button that opens a list of options, of which the person picks one. Holds
+ * A button that opens a list of options, of which the user picks one. Holds
  * a {@link SelectTrigger} and a {@link SelectContent}. For a long list that
- * the person searches, use {@link Combobox}.
+ * the user searches, use {@link Combobox}.
  *
  * @example
  * ```tsx
