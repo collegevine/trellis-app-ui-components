@@ -21,7 +21,7 @@ export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "className" | "aria-l
  *
  * In a school-branded app, a switch that is on takes the color of selected
  * controls from `--school-selected` (see `schoolTheme`). Where selected
- * controls keep the neutral look, it takes the primary color.
+ * controls keep the neutral look, it takes the color of the default button.
  *
  * @example
  * ```tsx

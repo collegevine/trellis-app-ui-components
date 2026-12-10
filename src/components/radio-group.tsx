@@ -52,7 +52,7 @@ export type RadioGroupItemProps = Omit<RadioPrimitive.Root.Props, "className"> &
  *
  * In a school-branded app, the selected option takes the color of selected
  * controls from `--school-selected` (see `schoolTheme`). Where selected
- * controls keep the neutral look, it takes the primary color.
+ * controls keep the neutral look, it takes the color of the default button.
  */
 export function RadioGroupItem({ label, className, ...props }: RadioGroupItemProps) {
   return (
