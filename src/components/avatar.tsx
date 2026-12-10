@@ -55,8 +55,9 @@ export function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props
 }
 
 /**
- * What the {@link Avatar} shows while the picture loads or when there is none:
- * the initials of the name, or an icon when there is no name.
+ * What the {@link Avatar} shows when there is no picture or the picture fails
+ * to load: the initials of the name, or an icon when there is no name. While
+ * the picture loads, the avatar is an empty circle.
  */
 export function AvatarFallback({
   className,
@@ -65,10 +66,13 @@ export function AvatarFallback({
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
-      className={cn(
-        "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
-        className
-      )}
+      className={(state) =>
+        cn(
+          "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
+          state.imageLoadingStatus === "loading" && "text-transparent",
+          typeof className === "function" ? className(state) : className
+        )
+      }
       {...props}
     />
   )
