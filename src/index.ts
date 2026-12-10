@@ -121,4 +121,18 @@ export {
   type DialogProps,
   DialogClose,
 } from "./components/dialog.js"
+export {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogPortal,
+  AlertDialogOverlay,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogFooter,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogAction,
+  AlertDialogCancel,
+} from "./components/alert-dialog.js"
 export type { DialogOpening } from "./lib/dialog-opening.js"
