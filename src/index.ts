@@ -156,3 +156,13 @@ export {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
 } from "./components/dropdown-menu.js"
+export {
+  Checkbox,
+} from "./components/checkbox.js"
+export {
+  RadioGroup,
+  RadioGroupItem,
+} from "./components/radio-group.js"
+export {
+  Switch,
+} from "./components/switch.js"
