@@ -16,6 +16,8 @@ export type SelectOption<Value> = {
 
 /** A group of options in a {@link Select}. */
 export type SelectOptionGroup<Value> = {
+  /** The heading above the group's options. */
+  label?: React.ReactNode
   /** The options in the group. */
   items: readonly SelectOption<Value>[]
 }
@@ -23,7 +25,7 @@ export type SelectOptionGroup<Value> = {
 /** Props for {@link Select}. */
 export type SelectProps<Value, Multiple extends boolean | undefined = false> = Omit<
   SelectPrimitive.Root.Props<Value, Multiple>,
-  "items"
+  "items" | "children"
 > & {
   /** The options, or the groups of options. */
   items: readonly SelectOption<Value>[] | readonly SelectOptionGroup<Value>[]
@@ -31,46 +33,76 @@ export type SelectProps<Value, Multiple extends boolean | undefined = false> = O
   label: string
   /** Hides the label, so that only screen readers read it. */
   hideLabel?: boolean
+  /** The text in the button when no option is selected. */
+  placeholder?: React.ReactNode
+  /** The button's size. Defaults to `default`. */
+  size?: "sm" | "default"
   /** Classes for the outermost element. */
   className?: string
 }
 
+function isGroupList<Value>(
+  items: readonly SelectOption<Value>[] | readonly SelectOptionGroup<Value>[]
+): items is readonly SelectOptionGroup<Value>[] {
+  return items.length > 0 && "items" in items[0]!
+}
+
+function SelectOptions<Value>({ options }: { options: readonly SelectOption<Value>[] }) {
+  return options.map((option, index) => (
+    <SelectItem key={index} value={option.value}>
+      {option.label}
+    </SelectItem>
+  ))
+}
+
 /**
- * A button that opens a list of options, of which the user picks one. Pass the
- * options as `items`. Holds a {@link SelectTrigger} and a {@link SelectContent}.
- * For a long list that the user searches, use {@link Combobox}.
+ * A button that opens a list of options, of which the user picks one. For a
+ * long list that the user searches, use {@link Combobox}.
  *
  * @example
  * ```tsx
- * <Select label="Term" items={terms} defaultValue="fall-2027">
- *   <SelectTrigger><SelectValue /></SelectTrigger>
- *   <SelectContent>
- *     {terms.map((term) => <SelectItem key={term.value} value={term.value}>{term.label}</SelectItem>)}
- *   </SelectContent>
- * </Select>
+ * <Select label="Term" items={terms} defaultValue="fall-2027" />
  * ```
  */
 export function Select<Value, Multiple extends boolean | undefined = false>({
+  items,
   label,
   hideLabel,
+  placeholder,
+  size,
   className,
-  children,
   ...props
 }: SelectProps<Value, Multiple>) {
   return (
-    <SelectPrimitive.Root {...props}>
+    <SelectPrimitive.Root items={items} {...props}>
       <div data-slot="select" className={cn("flex flex-col gap-1.5", className)}>
         <SelectPrimitive.Label className={cn(fieldLabelStyles, hideLabel && "sr-only")}>
           {label}
         </SelectPrimitive.Label>
-        {children}
+        <SelectTrigger size={size}>
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          {isGroupList(items) ? (
+            items.map((group, index) => (
+              <React.Fragment key={index}>
+                {index > 0 ? <SelectSeparator /> : null}
+                <SelectGroup>
+                  {group.label ? <SelectLabel>{group.label}</SelectLabel> : null}
+                  <SelectOptions options={group.items} />
+                </SelectGroup>
+              </React.Fragment>
+            ))
+          ) : (
+            <SelectOptions options={items} />
+          )}
+        </SelectContent>
       </div>
     </SelectPrimitive.Root>
   )
 }
 
-/** A group of options in the list. */
-export function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
+function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
     <SelectPrimitive.Group
       data-slot="select-group"
@@ -80,8 +112,7 @@ export function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props
   )
 }
 
-/** The selected option's text, in the {@link SelectTrigger}. */
-export function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
+function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
@@ -91,14 +122,11 @@ export function SelectValue({ className, ...props }: SelectPrimitive.Value.Props
   )
 }
 
-/** Props for {@link SelectTrigger}. */
-export type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
-  /** The button's size. Defaults to `default`. */
+type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default"
 }
 
-/** The button that shows the selected option and opens the list. */
-export function SelectTrigger({
+function SelectTrigger({
   className,
   size = "default",
   children,
@@ -124,10 +152,7 @@ export function SelectTrigger({
   )
 }
 
-/**
- * The list's popup.
- */
-export function SelectContent({
+function SelectContent({
   className,
   children,
   side = "bottom",
@@ -166,8 +191,7 @@ export function SelectContent({
   )
 }
 
-/** The heading of a {@link SelectGroup}. */
-export function SelectLabel({
+function SelectLabel({
   className,
   ...props
 }: SelectPrimitive.GroupLabel.Props) {
@@ -180,8 +204,7 @@ export function SelectLabel({
   )
 }
 
-/** One option in the list. A check marks the selected option. */
-export function SelectItem({
+function SelectItem({
   className,
   children,
   ...props
@@ -209,8 +232,7 @@ export function SelectItem({
   )
 }
 
-/** A line between groups in the list. */
-export function SelectSeparator({
+function SelectSeparator({
   className,
   ...props
 }: SelectPrimitive.Separator.Props) {
