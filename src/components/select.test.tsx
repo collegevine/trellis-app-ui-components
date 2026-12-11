@@ -102,6 +102,14 @@ describe("Select", () => {
     expect(element).toBeTruthy()
   })
 
+  it("sizes its button to the widest option, so that the button keeps its width when the selection changes", () => {
+    const root = render(<Select label="Term" items={termGroups} placeholder="Pick a term" defaultValue="fall-2027" />)
+    const sizers = [...root.querySelectorAll('[data-slot="select-trigger"] [data-slot="select-width"]')]
+    expect(sizers.every((sizer) => sizer.getAttribute("aria-hidden") === "true" && sizer.className.includes("invisible"))).toBe(true)
+    expect(sizers.map((sizer) => sizer.textContent).filter(Boolean)).toEqual(["Pick a term", "Fall 2027", "Spring 2028", "Fall 2028"])
+    expect(root.querySelector('[data-slot="select-value"]')!.className).toMatch(/(^|\s)w-0(\s|$)/)
+  })
+
   it("lets the user pick only one option", () => {
     // @ts-expect-error a select picks one option; several picks use the combobox
     render(<Select label="Terms" items={terms} multiple defaultValue={["fall-2027"]} defaultOpen />)
