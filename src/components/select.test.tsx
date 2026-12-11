@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it } from "vitest"
 
 import * as pkg from "../index.js"
+import { CaretDownIcon } from "@phosphor-icons/react"
 import { Select } from "./select.js"
 
 declare global {
@@ -121,4 +122,17 @@ describe("Select", () => {
     const root = render(<TermSelect />)
     expect(root.querySelector('[data-slot="select-trigger"]')!.className).toContain("w-full")
   })
+
+  it("draws its chevron as a small bold caret, to match shadcn/ui's chevron", () => {
+    const root = render(<TermSelect />)
+    const icon = root.querySelector('[data-slot="select-trigger"] svg')!
+    expect(icon.getAttribute("class")).toContain("size-3")
+    expect(icon.querySelector("path")!.getAttribute("d")).toBe(bold)
+  })
 })
+
+const bold = (() => {
+  const host = document.createElement("div")
+  act(() => createRoot(host).render(<CaretDownIcon weight="bold" />))
+  return host.querySelector("path")!.getAttribute("d")
+})()
