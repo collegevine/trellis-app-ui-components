@@ -46,6 +46,12 @@ describe("TextField", () => {
     expect(field).toBeTruthy()
   })
 
+  it("does not type check with a browser suggestion list, so that a field that suggests options uses the combobox", () => {
+    // @ts-expect-error a text field takes no suggestion list
+    const element = <TextField label="Counselor" list="counselor-names" />
+    expect(element).toBeTruthy()
+  })
+
   it("shows the error under the input and marks the input invalid", () => {
     const root = render(
       <TextField label="Minimum GPA" description="On a 4.0 scale." error="Enter a GPA from 0 to 4." />

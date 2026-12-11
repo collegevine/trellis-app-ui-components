@@ -26,10 +26,11 @@ export interface FieldTextProps {
 }
 
 /**
- * Props for {@link TextField}: every prop of Base UI's `Field.Control`, which
- * reach the `<input>`, plus the field's label, help line and error.
+ * Props for {@link TextField}: every prop of Base UI's `Field.Control` except
+ * `list`, which reach the `<input>`, plus the field's label, help line and
+ * error.
  */
-export type TextFieldProps = FieldTextProps & Omit<Field.Control.Props, "className" | "render">
+export type TextFieldProps = FieldTextProps & Omit<Field.Control.Props, "className" | "render" | "list">
 
 /**
  * Props for {@link TextArea}: every prop of Base UI's `Field.Control`, which
