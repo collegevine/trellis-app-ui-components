@@ -25,7 +25,7 @@ export function CollapsibleTrigger({
     <CollapsiblePrimitive.Trigger
       data-slot="collapsible-trigger"
       className={cn(
-        "group/collapsible-trigger inline-flex w-fit cursor-pointer items-center gap-1 rounded-sm text-sm font-medium text-foreground outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
+        "group/collapsible-trigger -mx-1.5 -my-1 inline-flex w-fit cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 text-sm font-medium text-foreground outline-none transition-colors select-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent",
         className
       )}
       {...props}
