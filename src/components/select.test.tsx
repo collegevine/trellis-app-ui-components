@@ -118,7 +118,7 @@ describe("Select", () => {
   })
 
   it("lets the user pick only one option", () => {
-    // @ts-expect-error
+    // @ts-expect-error a select picks one option; several picks use the combobox
     render(<Select label="Terms" items={terms} multiple defaultValue={["fall-2027"]} defaultOpen />)
     expect(document.querySelector('[role="listbox"]')!.getAttribute("aria-multiselectable")).not.toBe("true")
   })
