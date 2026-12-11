@@ -23,9 +23,9 @@ export type SelectOptionGroup<Value> = {
 }
 
 /** Props for {@link Select}. */
-export type SelectProps<Value, Multiple extends boolean | undefined = false> = Omit<
-  SelectPrimitive.Root.Props<Value, Multiple>,
-  "items" | "children"
+export type SelectProps<Value> = Omit<
+  SelectPrimitive.Root.Props<Value, false>,
+  "items" | "children" | "multiple"
 > & {
   /** The options, or the groups of options. */
   items: readonly SelectOption<Value>[] | readonly SelectOptionGroup<Value>[]
@@ -63,7 +63,7 @@ function SelectOptions<Value>({ options }: { options: readonly SelectOption<Valu
  * <Select label="Term" items={terms} defaultValue="fall-2027" />
  * ```
  */
-export function Select<Value, Multiple extends boolean | undefined = false>({
+export function Select<Value>({
   items,
   label,
   hideLabel,
@@ -71,9 +71,9 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
   size,
   className,
   ...props
-}: SelectProps<Value, Multiple>) {
+}: SelectProps<Value>) {
   return (
-    <SelectPrimitive.Root items={items} {...props}>
+    <SelectPrimitive.Root items={items} {...props} multiple={false}>
       <div data-slot="select" className={cn("flex flex-col gap-1.5", className)}>
         <SelectPrimitive.Label className={cn(fieldLabelStyles, hideLabel && "sr-only")}>
           {label}
