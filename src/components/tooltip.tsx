@@ -1,0 +1,108 @@
+"use client"
+
+import * as React from "react"
+import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
+import { cn } from "../lib/utils.js"
+
+export interface TooltipProps {
+  /** The text in the tooltip. */
+  text: string
+  /**
+   * The content or UI element that the tooltip explains. The user must be able
+   * to move the keyboard focus to it, so that the tooltip also shows for
+   * keyboard users.
+   */
+  children: React.ReactElement
+  /**
+   * The side of the content or UI element where the tooltip shows. The
+   * default is the top.
+   */
+  side?: "top" | "right" | "bottom" | "left"
+}
+
+/**
+ * A short label that explains content or a UI element to the user. It shows
+ * when the user hovers over that content or UI element, or moves the keyboard
+ * focus to it. A tooltip does not show on a touch screen, so never put
+ * information that the user needs only in a tooltip.
+ *
+ * @example
+ * ```tsx
+ * <Tooltip text="Export">
+ *   <Button variant="ghost" size="icon" aria-label="Export">
+ *     <ExportIcon />
+ *   </Button>
+ * </Tooltip>
+ * ```
+ */
+export function Tooltip({ text, children, side = "top" }: TooltipProps) {
+  const descriptionId = React.useId()
+  const trigger = children as React.ReactElement<{
+    "aria-describedby"?: string
+    "aria-label"?: string
+  }>
+  const describe = trigger.props["aria-label"]?.trim() !== text.trim()
+  const describedBy = [trigger.props["aria-describedby"], descriptionId]
+    .filter(Boolean)
+    .join(" ")
+  return (
+    <TooltipPrimitive.Root data-slot="tooltip">
+      <TooltipTrigger
+        delay={100}
+        render={
+          describe
+            ? React.cloneElement(trigger, { "aria-describedby": describedBy })
+            : trigger
+        }
+      />
+      {describe && (
+        <span id={descriptionId} className="sr-only">
+          {text}
+        </span>
+      )}
+      <TooltipContent side={side}>{text}</TooltipContent>
+    </TooltipPrimitive.Root>
+  )
+}
+
+function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+}
+
+function TooltipContent({
+  className,
+  side = "top",
+  sideOffset = 4,
+  align = "center",
+  alignOffset = 0,
+  children,
+  ...props
+}: TooltipPrimitive.Popup.Props &
+  Pick<
+    TooltipPrimitive.Positioner.Props,
+    "align" | "alignOffset" | "side" | "sideOffset"
+  >) {
+  return (
+    <TooltipPrimitive.Portal>
+      <TooltipPrimitive.Positioner
+        align={align}
+        alignOffset={alignOffset}
+        side={side}
+        sideOffset={sideOffset}
+        className="isolate z-50"
+      >
+        <TooltipPrimitive.Popup
+          data-slot="tooltip-content"
+          className={cn(
+            "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs text-background has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            className
+          )}
+          {...props}
+        >
+          {children}
+          <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-var(--spacing)*0.5)] rotate-45 rounded-xs bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
+        </TooltipPrimitive.Popup>
+      </TooltipPrimitive.Positioner>
+    </TooltipPrimitive.Portal>
+  )
+}
