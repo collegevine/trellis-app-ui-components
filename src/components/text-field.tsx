@@ -28,8 +28,7 @@ export interface FieldTextProps {
 /**
  * Props for {@link TextField}: every prop of Base UI's `Field.Control` except
  * `list`, which reach the `<input>`, plus the field's label, help line and
- * error. For a field that suggests options while the user types, use
- * {@link Combobox}.
+ * error.
  */
 export type TextFieldProps = FieldTextProps & Omit<Field.Control.Props, "className" | "render" | "list">
 

@@ -83,9 +83,9 @@ function ComboboxOptionItem<Value>({ option }: { option: ComboboxOption<Value> }
 }
 
 /**
- * A text field with a list of options that filters as the user types. With
- * `multiple`, the user picks several options, and each one shows as a chip in
- * the field. For a short list, use {@link Select}.
+ * A text field that suggests options while the user types, for a long list
+ * that the user searches. With `multiple`, the user picks several options, and
+ * each one shows as a chip in the field.
  *
  * @example
  * ```tsx
