@@ -117,6 +117,12 @@ describe("Select", () => {
     expect(list.className).toMatch(/(^|\s)min-w-\(--anchor-width\)(\s|$)/)
   })
 
+  it("keeps its list inside the space on screen, so that a long option does not run off a narrow phone", () => {
+    render(<TermSelect defaultOpen />)
+    const list = document.querySelector('[data-slot="select-content"]')!
+    expect(list.className).toMatch(/(^|\s)max-w-\[min\([^\s]*var\(--available-width\)\)\](\s|$)/)
+  })
+
   it("lets the user pick only one option", () => {
     // @ts-expect-error a select picks one option; several picks use the combobox
     render(<Select label="Terms" items={terms} multiple defaultValue={["fall-2027"]} defaultOpen />)
