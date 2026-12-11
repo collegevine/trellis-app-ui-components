@@ -201,3 +201,9 @@ export {
   Switch,
   type SwitchProps,
 } from "./components/switch.js"
+export {
+  Select,
+  type SelectProps,
+  type SelectOption,
+  type SelectOptionGroup,
+} from "./components/select.js"
