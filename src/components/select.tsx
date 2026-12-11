@@ -47,6 +47,31 @@ function isGroupList<Value>(
   return items.length > 0 && "items" in items[0]!
 }
 
+function optionLabels<Value>(
+  items: readonly SelectOption<Value>[] | readonly SelectOptionGroup<Value>[]
+) {
+  const options = isGroupList(items) ? items.flatMap((group) => group.items) : items
+  return options.map((option) => option.label)
+}
+
+function SelectWidth({ labels }: { labels: React.ReactNode[] }) {
+  return (
+    <>
+      <span aria-hidden data-slot="select-width" className="invisible col-start-1 row-start-1 h-0 w-24" />
+      {labels.map((label, index) => (
+        <span
+          key={index}
+          aria-hidden
+          data-slot="select-width"
+          className="invisible col-start-1 row-start-1 h-0 max-w-64 truncate"
+        >
+          {label}
+        </span>
+      ))}
+    </>
+  )
+}
+
 function SelectOptions<Value>({ options }: { options: readonly SelectOption<Value>[] }) {
   return options.map((option, index) => (
     <SelectItem key={index} value={option.value}>
@@ -79,7 +104,10 @@ export function Select<Value>({
           {label}
         </SelectPrimitive.Label>
         <SelectTrigger size={size} className="w-full">
-          <SelectValue placeholder={placeholder} />
+          <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] overflow-hidden">
+            <SelectValue placeholder={placeholder} className="col-start-1 row-start-1 w-0 min-w-full" />
+            <SelectWidth labels={[placeholder, ...optionLabels(items)]} />
+          </span>
         </SelectTrigger>
         <SelectContent>
           {isGroupList(items) ? (
