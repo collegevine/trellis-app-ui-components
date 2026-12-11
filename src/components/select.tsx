@@ -56,8 +56,7 @@ function SelectOptions<Value>({ options }: { options: readonly SelectOption<Valu
 }
 
 /**
- * A button that opens a list of options, of which the user picks one. For a
- * long list that the user searches, use {@link Combobox}.
+ * A button that opens a short list of options, of which the user picks one.
  *
  * @example
  * ```tsx
