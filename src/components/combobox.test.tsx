@@ -5,7 +5,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it } from "vitest"
 
 import * as pkg from "../index.js"
-import { CaretDownIcon } from "@phosphor-icons/react"
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react"
 import { Combobox } from "./combobox.js"
 
 declare global {
@@ -118,9 +118,16 @@ describe("Combobox", () => {
 
   it("draws the open button's chevron as the same small bold caret as the select", () => {
     const root = render(<CounselorCombobox />)
-    const caret = boldCaret()
+    const caret = boldIcon(<CaretDownIcon weight="bold" />)
     const icon = [...root.querySelectorAll("svg")].find((svg) => svg.querySelector("path")?.getAttribute("d") === caret)
     expect(icon?.getAttribute("class")).toContain("size-3")
+  })
+
+  it("draws the check mark on the selected option at the caret's size and weight", () => {
+    render(<CounselorCombobox defaultOpen defaultValue="marcus" />)
+    const check = document.querySelector('[role="option"][aria-selected="true"] svg')!
+    expect(check.getAttribute("class")).toContain("size-3")
+    expect(check.querySelector("path")!.getAttribute("d")).toBe(boldIcon(<CheckIcon weight="bold" />))
   })
 
   it("gives the app the option's value when the user picks it", () => {
@@ -198,10 +205,11 @@ function emptyText() {
   return document.querySelector('[data-slot="combobox-empty"]')?.textContent?.replace("\u2060", "") ?? null
 }
 
-function boldCaret() {
+
+function boldIcon(icon: ReactElement) {
   const host = document.createElement("div")
   const created = createRoot(host)
-  act(() => created.render(<CaretDownIcon weight="bold" />))
+  act(() => created.render(icon))
   const d = host.querySelector("path")!.getAttribute("d")
   act(() => created.unmount())
   return d
