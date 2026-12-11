@@ -156,4 +156,9 @@ export {
   AlertDialog,
   type AlertDialogProps,
 } from "./components/alert-dialog.js"
+export {
+  Sheet,
+  type SheetProps,
+  SheetClose,
+} from "./components/sheet.js"
 export type { DialogOpening } from "./lib/dialog-opening.js"
