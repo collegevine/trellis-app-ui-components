@@ -147,3 +147,9 @@ export {
   Pagination,
   type PaginationProps,
 } from "./components/pagination.js"
+export {
+  Dialog,
+  type DialogProps,
+  DialogClose,
+} from "./components/dialog.js"
+export type { DialogOpening } from "./lib/dialog-opening.js"
