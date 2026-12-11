@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { AlertDialog } from "./alert-dialog.js"
 import { Button } from "./button.js"
+import { Dialog } from "./dialog.js"
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean
@@ -149,4 +150,22 @@ describe("AlertDialog", () => {
     const both = <AlertDialog {...content} trigger={<Button>x</Button>} open onOpenChange={() => {}} />
     expect([neither, noHandler, both]).toHaveLength(3)
   })
+  it("shows its scrim when it opens from inside another dialog, such as a side drawer", () => {
+    render(
+      <Dialog open onOpenChange={() => {}} title="Student details">
+        <AlertDialog
+          open
+          onOpenChange={() => {}}
+          title="Remove this counselor?"
+          description="Their 38 students go back to the unassigned list."
+          confirmLabel="Remove"
+          variant="destructive"
+          icon={TrashIcon}
+          onConfirm={() => {}}
+        />
+      </Dialog>
+    )
+    expect(document.querySelectorAll('[data-slot="alert-dialog-overlay"]')).toHaveLength(1)
+  })
+
 })
