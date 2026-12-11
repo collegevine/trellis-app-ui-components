@@ -5,7 +5,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it } from "vitest"
 
 import * as pkg from "../index.js"
-import { CaretDownIcon } from "@phosphor-icons/react"
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react"
 import { Select } from "./select.js"
 
 declare global {
@@ -48,7 +48,7 @@ const termGroups = [
   { label: "2028", items: [{ value: "spring-2028", label: "Spring 2028" }, { value: "fall-2028", label: "Fall 2028" }] },
 ]
 
-function TermSelect(props: { hideLabel?: boolean }) {
+function TermSelect(props: { hideLabel?: boolean; defaultOpen?: boolean }) {
   return <Select label="Term" items={terms} defaultValue="fall-2027" {...props} />
 }
 
@@ -129,10 +129,23 @@ describe("Select", () => {
     expect(icon.getAttribute("class")).toContain("size-3")
     expect(icon.querySelector("path")!.getAttribute("d")).toBe(bold)
   })
+
+  it("draws the check mark on the selected option at the chevron's size and weight", () => {
+    render(<TermSelect defaultOpen />)
+    const check = document.querySelector('[role="option"][aria-selected="true"] svg')!
+    expect(check.getAttribute("class")).toContain("size-3")
+    expect(check.querySelector("path")!.getAttribute("d")).toBe(boldCheck)
+  })
 })
 
 const bold = (() => {
   const host = document.createElement("div")
   act(() => createRoot(host).render(<CaretDownIcon weight="bold" />))
+  return host.querySelector("path")!.getAttribute("d")
+})()
+
+const boldCheck = (() => {
+  const host = document.createElement("div")
+  act(() => createRoot(host).render(<CheckIcon weight="bold" />))
   return host.querySelector("path")!.getAttribute("d")
 })()
