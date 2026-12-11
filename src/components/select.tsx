@@ -145,7 +145,7 @@ function SelectTrigger({
       {children}
       <SelectPrimitive.Icon
         render={
-          <CaretDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+          <CaretDownIcon weight="bold" className="pointer-events-none size-3 text-muted-foreground" />
         }
       />
     </SelectPrimitive.Trigger>
