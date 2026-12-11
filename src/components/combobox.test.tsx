@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it } from "vitest"
 
 import * as pkg from "../index.js"
+import { CaretDownIcon } from "@phosphor-icons/react"
 import { Combobox } from "./combobox.js"
 
 declare global {
@@ -115,6 +116,13 @@ describe("Combobox", () => {
     expect(secondLine.className).toContain("wrap-anywhere")
   })
 
+  it("draws the open button's chevron as the same small bold caret as the select", () => {
+    const root = render(<CounselorCombobox />)
+    const caret = boldCaret()
+    const icon = [...root.querySelectorAll("svg")].find((svg) => svg.querySelector("path")?.getAttribute("d") === caret)
+    expect(icon?.getAttribute("class")).toContain("size-3")
+  })
+
   it("gives the app the option's value when the user picks it", () => {
     const picked: unknown[] = []
     render(<Combobox label="Counselor" items={counselors} defaultOpen onValueChange={(value) => picked.push(value)} />)
@@ -188,4 +196,13 @@ describe("Combobox", () => {
 
 function emptyText() {
   return document.querySelector('[data-slot="combobox-empty"]')?.textContent?.replace("\u2060", "") ?? null
+}
+
+function boldCaret() {
+  const host = document.createElement("div")
+  const created = createRoot(host)
+  act(() => created.render(<CaretDownIcon weight="bold" />))
+  const d = host.querySelector("path")!.getAttribute("d")
+  act(() => created.unmount())
+  return d
 }

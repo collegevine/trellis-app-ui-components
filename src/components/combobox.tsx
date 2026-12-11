@@ -192,7 +192,7 @@ function ComboboxTrigger({
       {...props}
     >
       {children}
-      <CaretDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+      <CaretDownIcon weight="bold" className="pointer-events-none size-3 text-muted-foreground" />
     </ComboboxPrimitive.Trigger>
   )
 }
