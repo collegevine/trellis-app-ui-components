@@ -135,4 +135,15 @@ describe("Dialog", () => {
     const both = <Dialog title="x" trigger={<Button>x</Button>} open onOpenChange={() => {}}>x</Dialog>
     expect([neither, noHandler, both]).toHaveLength(3)
   })
+  it("shows its scrim when it opens from inside another dialog, such as a side drawer", () => {
+    render(
+      <Dialog open onOpenChange={() => {}} title="Student details">
+        <Dialog open onOpenChange={() => {}} title="Add a note">
+          <p>Note body</p>
+        </Dialog>
+      </Dialog>
+    )
+    expect(document.querySelectorAll('[data-slot="dialog-overlay"]')).toHaveLength(2)
+  })
+
 })
