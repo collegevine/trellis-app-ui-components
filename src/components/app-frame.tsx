@@ -44,10 +44,7 @@ export interface FrameSchool {
   primaryColor: string
   /** The school's secondary color, as a hex value, if the school has one. */
   secondaryColor?: string
-  /**
-   * Every version of the school logo that the app has. The frame sizes each
-   * logo by its width and height when it has them.
-   */
+  /** Every version of the school logo that the app has. */
   logos: SchoolLogo[]
 }
 
@@ -153,8 +150,7 @@ function Logo({ school, logo, space }: { school: FrameSchool; logo: SchoolLogo; 
  * button in the top edge. The button opens the nav in a drawer from the left
  * side, and the drawer closes when a nav item opens another page.
  *
- * The `step` is the level on the branding scale. Call `defaultBrandingStep`
- * with who the app is for to get the level of a school's first app.
+ * The `step` is the level on the branding scale.
  *
  * @example
  * ```tsx
