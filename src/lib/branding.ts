@@ -36,7 +36,9 @@ export interface SchoolColors {
 }
 
 const DARK_TEXT = "#111111"
+const BLACK_TEXT = "#000000"
 const LIGHT_TEXT = "#ffffff"
+const TEXT_CONTRAST = 4.5
 const PAGE = "#ffffff"
 const SELECTED_CONTRAST = 3
 
@@ -73,13 +75,11 @@ export function defaultBrandingStep(audience: AppAudience): BrandingStep {
 }
 
 /**
- * Black or white text for a fill, whichever has more contrast with it. On
- * every fill, at least one of the two reaches 4.5:1.
+ * White text for a fill when white reaches 4.5:1 contrast with it, and black
+ * text otherwise. On every fill, the text reaches 4.5:1.
  */
 export function readableText(fill: string): string {
-  return contrastRatio(fill, LIGHT_TEXT) >= contrastRatio(fill, DARK_TEXT)
-    ? LIGHT_TEXT
-    : DARK_TEXT
+  return contrastRatio(fill, LIGHT_TEXT) >= TEXT_CONTRAST ? LIGHT_TEXT : BLACK_TEXT
 }
 
 /** A fill and the text that goes on it. */
