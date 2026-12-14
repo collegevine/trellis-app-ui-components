@@ -104,9 +104,9 @@ const HUELESS_NEUTRALS = {
 }
 
 /**
- * The theme values for a school-branded app, as CSS custom properties.
- * `AppFrame` applies them to the whole page. The neutrals lose their warm
- * hue, because warm grays can clash with a cool school color such as navy.
+ * The theme values for a school-branded app. `AppFrame` applies them to the
+ * whole page. The neutrals lose their warm hue, because warm grays can clash
+ * with a cool school color such as navy.
  *
  * @example
  * ```ts
