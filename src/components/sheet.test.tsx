@@ -5,7 +5,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { Button } from "./button.js"
-import { Sheet, SheetClose, type SheetSide } from "./sheet.js"
+import { Sheet, SheetClose } from "./sheet.js"
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean
@@ -54,7 +54,7 @@ async function click(element: Element) {
   })
 }
 
-function FilterSheet(props: { side?: SheetSide }) {
+function FilterSheet(props: { side?: "top" | "right" | "bottom" | "left" }) {
   return (
     <Sheet
       trigger={<Button variant="outline">Filters</Button>}
