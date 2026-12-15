@@ -4,6 +4,9 @@ import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "../lib/utils.js"
 
+/** @inline */
+type TooltipSide = NonNullable<TooltipPrimitive.Positioner.Props["side"]>
+
 export interface TooltipProps {
   /** The text in the tooltip. */
   text: string
@@ -17,7 +20,7 @@ export interface TooltipProps {
    * The side of the content or UI element where the tooltip shows. The
    * default is the top.
    */
-  side?: "top" | "right" | "bottom" | "left"
+  side?: TooltipSide
 }
 
 /**
