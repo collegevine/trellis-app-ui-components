@@ -120,6 +120,7 @@ export {
 export {
   Alert,
   type AlertProps,
+  type AlertVariant,
   AlertTitle,
   AlertDescription,
   AlertAction,
