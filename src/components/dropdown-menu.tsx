@@ -4,6 +4,12 @@ import { popupWidth } from "../lib/popup-width.js"
 import { cn } from "../lib/utils.js"
 import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react"
 
+/** @inline */
+type MenuSide = NonNullable<MenuPrimitive.Positioner.Props["side"]>
+
+/** @inline */
+type MenuAlign = NonNullable<MenuPrimitive.Positioner.Props["align"]>
+
 /**
  * A menu of actions that opens from a button. Holds a {@link
  * DropdownMenuTrigger} and a {@link DropdownMenuContent}.
@@ -30,6 +36,13 @@ export function DropdownMenuTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
   return <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
 }
 
+/** Props for {@link DropdownMenuContent}. */
+export type DropdownMenuContentProps = MenuPrimitive.Popup.Props &
+  Pick<MenuPrimitive.Positioner.Props, "alignOffset" | "sideOffset"> & {
+    side?: MenuSide
+    align?: MenuAlign
+  }
+
 /** The menu's popup. */
 export function DropdownMenuContent({
   align = "start",
@@ -38,11 +51,7 @@ export function DropdownMenuContent({
   sideOffset = 4,
   className,
   ...props
-}: MenuPrimitive.Popup.Props &
-  Pick<
-    MenuPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+}: DropdownMenuContentProps) {
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -158,7 +167,7 @@ export function DropdownMenuSubContent({
   sideOffset = 0,
   className,
   ...props
-}: React.ComponentProps<typeof DropdownMenuContent>) {
+}: DropdownMenuContentProps) {
   return (
     <DropdownMenuContent
       data-slot="dropdown-menu-sub-content"
