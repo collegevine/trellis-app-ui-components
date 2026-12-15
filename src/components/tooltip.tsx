@@ -2,8 +2,10 @@
 
 import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
-import type { Side } from "../lib/side.js"
 import { cn } from "../lib/utils.js"
+
+/** The side of the content or UI element where the tooltip shows. */
+export type TooltipSide = "top" | "right" | "bottom" | "left"
 
 export interface TooltipProps {
   /** The text in the tooltip. */
@@ -14,11 +16,8 @@ export interface TooltipProps {
    * keyboard users.
    */
   children: React.ReactElement
-  /**
-   * The side of the content or UI element where the tooltip shows. The
-   * default is the top.
-   */
-  side?: Side
+  /** The side where the tooltip shows. Defaults to `top`. */
+  side?: TooltipSide
 }
 
 /**
