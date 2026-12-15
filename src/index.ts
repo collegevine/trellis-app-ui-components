@@ -133,5 +133,5 @@ export {
 export {
   Tooltip,
   type TooltipProps,
+  type TooltipSide,
 } from "./components/tooltip.js"
-export type { Side } from "./lib/side.js"
