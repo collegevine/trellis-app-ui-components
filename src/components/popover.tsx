@@ -2,6 +2,12 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "../lib/utils.js"
 
+/** @inline */
+type PopoverSide = NonNullable<PopoverPrimitive.Positioner.Props["side"]>
+
+/** @inline */
+type PopoverAlign = NonNullable<PopoverPrimitive.Positioner.Props["align"]>
+
 /**
  * A small box that opens next to a control and holds more content or controls,
  * such as filters. Holds a {@link PopoverTrigger} and a {@link
@@ -16,6 +22,13 @@ export function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
 }
 
+/** Props for {@link PopoverContent}. */
+export type PopoverContentProps = PopoverPrimitive.Popup.Props &
+  Pick<PopoverPrimitive.Positioner.Props, "alignOffset" | "sideOffset"> & {
+    side?: PopoverSide
+    align?: PopoverAlign
+  }
+
 /** The popover's box. */
 export function PopoverContent({
   className,
@@ -24,11 +37,7 @@ export function PopoverContent({
   side = "bottom",
   sideOffset = 4,
   ...props
-}: PopoverPrimitive.Popup.Props &
-  Pick<
-    PopoverPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+}: PopoverContentProps) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
