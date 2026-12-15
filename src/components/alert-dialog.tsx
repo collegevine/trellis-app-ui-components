@@ -187,8 +187,8 @@ export type AlertDialogProps = DialogOpening & {
   onConfirm: () => void | Promise<void>
   /**
    * The look of the button that the user selects to confirm the action.
-   * `destructive` marks an action that deletes data or cannot be undone.
-   * Defaults to `default`.
+   * `destructive` marks an action that deletes data or that cannot be
+   * undone. Defaults to `default`.
    */
   variant?: "default" | "destructive"
   /** The label of the button that closes with no change. Defaults to "Cancel". */
