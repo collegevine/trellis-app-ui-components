@@ -4,8 +4,11 @@ import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog
 import type { DialogOpening } from "../lib/dialog-opening.js"
 import { cn } from "../lib/utils.js"
 
-import { Button } from "./button.js"
+import { Button, type ButtonVariant } from "./button.js"
 import { Spinner } from "./spinner.js"
+
+/** @inline */
+type AlertDialogConfirmVariant = Extract<ButtonVariant, "default" | "destructive">
 
 function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
   return (
@@ -190,7 +193,7 @@ export type AlertDialogProps = DialogOpening & {
    * `destructive` marks an action that deletes data or that cannot be
    * undone. Defaults to `default`.
    */
-  variant?: "default" | "destructive"
+  variant?: AlertDialogConfirmVariant
   /** The label of the button that closes with no change. Defaults to "Cancel". */
   cancelLabel?: string
   /** An icon from Phosphor Icons, above or beside the title. */
