@@ -172,8 +172,8 @@ function AlertDialogCancel({
 }
 
 /**
- * The look of the button that confirms. `destructive` marks an action that
- * deletes data or cannot be undone.
+ * The look of the button that the user selects to confirm the action.
+ * `destructive` marks an action that deletes data or cannot be undone.
  */
 export type AlertDialogVariant = "default" | "destructive"
 
@@ -191,7 +191,10 @@ export type AlertDialogProps = DialogOpening & {
    * alert dialog stays open if the promise rejects.
    */
   onConfirm: () => void | Promise<void>
-  /** The look of the button that confirms. Defaults to `default`. */
+  /**
+   * The look of the button that the user selects to confirm the action.
+   * Defaults to `default`.
+   */
   variant?: AlertDialogVariant
   /** The label of the button that closes with no change. Defaults to "Cancel". */
   cancelLabel?: string
