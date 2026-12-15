@@ -120,6 +120,7 @@ export {
 export {
   Alert,
   type AlertProps,
+  type AlertVariant,
   AlertTitle,
   AlertDescription,
   AlertAction,
@@ -133,7 +134,6 @@ export {
 export {
   Tooltip,
   type TooltipProps,
-  type TooltipSide,
 } from "./components/tooltip.js"
 export {
   Table,
@@ -157,12 +157,10 @@ export {
 export {
   AlertDialog,
   type AlertDialogProps,
-  type AlertDialogVariant,
 } from "./components/alert-dialog.js"
 export {
   Sheet,
   type SheetProps,
-  type SheetSide,
   SheetClose,
 } from "./components/sheet.js"
 export type { DialogOpening } from "./lib/dialog-opening.js"

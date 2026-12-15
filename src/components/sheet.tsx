@@ -127,9 +127,6 @@ function SheetDescription({
   )
 }
 
-/** The edge of the screen that the sheet opens from. */
-export type SheetSide = "top" | "right" | "bottom" | "left"
-
 /** Props for {@link Sheet}. */
 export type SheetProps = DialogOpening & {
   /** The name of the sheet, such as "Filter students". Screen readers announce it. */
@@ -144,7 +141,7 @@ export type SheetProps = DialogOpening & {
    */
   footer?: React.ReactNode
   /** The edge of the screen that the sheet opens from. Defaults to `right`. */
-  side?: SheetSide
+  side?: "top" | "right" | "bottom" | "left"
 }
 
 /**
