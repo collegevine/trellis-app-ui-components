@@ -4,6 +4,7 @@ import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import type { DialogOpening } from "../lib/dialog-opening.js"
 import { scrollShadow } from "../lib/scroll-shadow.js"
+import type { Side } from "../lib/side.js"
 import { cn } from "../lib/utils.js"
 
 import { Button } from "./button.js"
@@ -141,7 +142,7 @@ export type SheetProps = DialogOpening & {
    */
   footer?: React.ReactNode
   /** The edge of the screen that the sheet opens from. Defaults to `right`. */
-  side?: "top" | "right" | "bottom" | "left"
+  side?: Side
 }
 
 /**

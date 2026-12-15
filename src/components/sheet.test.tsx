@@ -4,6 +4,7 @@ import { act, type ReactElement } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
+import type { Side } from "../lib/side.js"
 import { Button } from "./button.js"
 import { Sheet, SheetClose } from "./sheet.js"
 
@@ -54,7 +55,7 @@ async function click(element: Element) {
   })
 }
 
-function FilterSheet(props: { side?: "top" | "right" | "bottom" | "left" }) {
+function FilterSheet(props: { side?: Side }) {
   return (
     <Sheet
       trigger={<Button variant="outline">Filters</Button>}
