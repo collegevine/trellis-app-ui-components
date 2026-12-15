@@ -11,13 +11,16 @@ const alertVariants = cva(
         default: "bg-card text-card-foreground",
         destructive:
           "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current",
-      },
+      } satisfies Record<AlertVariant, string>,
     },
     defaultVariants: {
       variant: "default",
     },
   }
 )
+
+/** The alert's look. `destructive` marks an error. */
+export type AlertVariant = "default" | "destructive"
 
 /** Props for {@link Alert}. */
 export type AlertProps = React.ComponentProps<"div"> & {
@@ -26,8 +29,8 @@ export type AlertProps = React.ComponentProps<"div"> & {
    * fits the message. Every alert has one.
    */
   icon: Icon
-  /** `destructive` marks an error. Defaults to `default`. */
-  variant?: "default" | "destructive"
+  /** The alert's look. Defaults to `default`. */
+  variant?: AlertVariant
 }
 
 /**
