@@ -20,7 +20,7 @@ export const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-      },
+      } satisfies Record<BadgeVariant, string>,
     },
     defaultVariants: {
       variant: "default",
@@ -28,20 +28,23 @@ export const badgeVariants = cva(
   }
 )
 
+/**
+ * The badge's look. `success` marks a status that is done or good, and
+ * `destructive` one that failed or stopped.
+ */
+export type BadgeVariant =
+  | "default"
+  | "secondary"
+  | "success"
+  | "destructive"
+  | "outline"
+  | "ghost"
+  | "link"
+
 /** Props for {@link Badge}. */
 export type BadgeProps = useRender.ComponentProps<"span"> & {
-  /**
-   * The badge's look. `success` marks a status that is done or good, and
-   * `destructive` one that failed or stopped. Defaults to `default`.
-   */
-  variant?:
-    | "default"
-    | "secondary"
-    | "success"
-    | "destructive"
-    | "outline"
-    | "ghost"
-    | "link"
+  /** The badge's look. Defaults to `default`. */
+  variant?: BadgeVariant
 }
 
 /**

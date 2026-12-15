@@ -128,11 +128,13 @@ export {
   badgeVariants,
   Badge,
   type BadgeProps,
+  type BadgeVariant,
 } from "./components/badge.js"
 export {
   Tooltip,
   type TooltipProps,
 } from "./components/tooltip.js"
+export type { Side } from "./lib/side.js"
 export {
   Table,
   type TableProps,
@@ -155,6 +157,7 @@ export {
 export {
   AlertDialog,
   type AlertDialogProps,
+  type AlertDialogVariant,
 } from "./components/alert-dialog.js"
 export {
   Sheet,
