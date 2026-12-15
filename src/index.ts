@@ -162,6 +162,7 @@ export {
 export {
   Sheet,
   type SheetProps,
+  type SheetSide,
   SheetClose,
 } from "./components/sheet.js"
 export type { DialogOpening } from "./lib/dialog-opening.js"

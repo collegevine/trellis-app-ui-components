@@ -4,7 +4,6 @@ import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import type { DialogOpening } from "../lib/dialog-opening.js"
 import { scrollShadow } from "../lib/scroll-shadow.js"
-import type { Side } from "../lib/side.js"
 import { cn } from "../lib/utils.js"
 
 import { Button } from "./button.js"
@@ -128,6 +127,9 @@ function SheetDescription({
   )
 }
 
+/** The edge of the screen that the sheet opens from. */
+export type SheetSide = "top" | "right" | "bottom" | "left"
+
 /** Props for {@link Sheet}. */
 export type SheetProps = DialogOpening & {
   /** The name of the sheet, such as "Filter students". Screen readers announce it. */
@@ -142,7 +144,7 @@ export type SheetProps = DialogOpening & {
    */
   footer?: React.ReactNode
   /** The edge of the screen that the sheet opens from. Defaults to `right`. */
-  side?: Side
+  side?: SheetSide
 }
 
 /**
