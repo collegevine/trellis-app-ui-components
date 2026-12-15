@@ -157,6 +157,5 @@ export {
 export {
   AlertDialog,
   type AlertDialogProps,
-  type AlertDialogVariant,
 } from "./components/alert-dialog.js"
 export type { DialogOpening } from "./lib/dialog-opening.js"
