@@ -171,12 +171,6 @@ function AlertDialogCancel({
   )
 }
 
-/**
- * The look of the button that the user selects to confirm the action.
- * `destructive` marks an action that deletes data or cannot be undone.
- */
-export type AlertDialogVariant = "default" | "destructive"
-
 /** Props for {@link AlertDialog}. */
 export type AlertDialogProps = DialogOpening & {
   /** The question that the buttons answer, such as "Delete this list?". */
@@ -193,9 +187,10 @@ export type AlertDialogProps = DialogOpening & {
   onConfirm: () => void | Promise<void>
   /**
    * The look of the button that the user selects to confirm the action.
+   * `destructive` marks an action that deletes data or cannot be undone.
    * Defaults to `default`.
    */
-  variant?: AlertDialogVariant
+  variant?: "default" | "destructive"
   /** The label of the button that closes with no change. Defaults to "Cancel". */
   cancelLabel?: string
   /** An icon from Phosphor Icons, above or beside the title. */
