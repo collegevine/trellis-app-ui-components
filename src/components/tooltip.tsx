@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
+import type { Side } from "../lib/side.js"
 import { cn } from "../lib/utils.js"
 
 export interface TooltipProps {
@@ -17,7 +18,7 @@ export interface TooltipProps {
    * The side of the content or UI element where the tooltip shows. The
    * default is the top.
    */
-  side?: "top" | "right" | "bottom" | "left"
+  side?: Side
 }
 
 /**
