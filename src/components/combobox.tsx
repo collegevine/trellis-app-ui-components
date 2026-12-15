@@ -1,7 +1,6 @@
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 import { Field } from "@base-ui/react/field"
-import { scrollShadow } from "../lib/scroll-shadow.js"
 import { fieldLabelStyles } from "../lib/field-label.js"
 import { cn } from "../lib/utils.js"
 
@@ -293,8 +292,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
     <ComboboxPrimitive.List
       data-slot="combobox-list"
       className={cn(
-        "max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 [background:var(--scroll-shadow)] data-empty:p-0",
-        scrollShadow,
+        "max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
         className
       )}
       {...props}
