@@ -7,9 +7,6 @@ import { cn } from "../lib/utils.js"
 import { Button, type ButtonVariant } from "./button.js"
 import { Spinner } from "./spinner.js"
 
-/** @inline */
-type AlertDialogConfirmVariant = Extract<ButtonVariant, "default" | "destructive">
-
 function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
   return (
     <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
@@ -193,7 +190,7 @@ export type AlertDialogProps = DialogOpening & {
    * `destructive` marks an action that deletes data or that cannot be
    * undone. Defaults to `default`.
    */
-  variant?: AlertDialogConfirmVariant
+  variant?: Extract<ButtonVariant, "default" | "destructive">
   /** The label of the button that closes with no change. Defaults to "Cancel". */
   cancelLabel?: string
   /** An icon from Phosphor Icons, above or beside the title. */
