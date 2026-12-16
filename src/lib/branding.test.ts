@@ -40,17 +40,32 @@ describe("BRANDING_STEPS", () => {
   })
 })
 
+const MID_TONE_SCHOOL_COLORS = ["#c2571a", "#877850", "#2e8b57", "#228b22", "#1e7fcb"]
+
 describe("readableText", () => {
-  it.each(["#003da5", "#c41230", "#ffcd00", "#00b140", "#ff671d", "#ebebeb", "#5f249f"])(
+  it.each(["#003da5", "#c41230", "#ffcd00", "#00b140", "#ff671d", "#ebebeb", "#5f249f", ...MID_TONE_SCHOOL_COLORS])(
     "gives text with at least 4.5:1 contrast on %s",
     (fill) => {
       expect(contrastRatio(fill, readableText(fill))).toBeGreaterThanOrEqual(4.5)
     }
   )
 
-  it("puts white text on navy and dark text on gold", () => {
+  it("uses white text on every fill where white reaches 4.5:1, and black text on every other fill", () => {
+    const steps = Array.from({ length: 16 }, (_, index) => (index * 17).toString(16).padStart(2, "0"))
+    for (const red of steps) {
+      for (const green of steps) {
+        for (const blue of steps) {
+          const fill = `#${red}${green}${blue}`
+          const expected = contrastRatio(fill, "#ffffff") >= 4.5 ? "#ffffff" : "#000000"
+          expect(readableText(fill), fill).toBe(expected)
+        }
+      }
+    }
+  })
+
+  it("puts white text on navy and black text on gold", () => {
     expect(readableText("#003d79")).toBe("#ffffff")
-    expect(readableText("#ffcd00")).toBe("#111111")
+    expect(readableText("#ffcd00")).toBe("#000000")
   })
 })
 
@@ -59,8 +74,8 @@ describe("selectedFill", () => {
     expect(selectedFill({ primaryColor: "#003da5" })).toEqual({ fill: "#003da5", text: "#ffffff" })
   })
 
-  it("picks dark text on a light primary color that still passes", () => {
-    expect(selectedFill({ primaryColor: "#ed2b74" })).toEqual({ fill: "#ed2b74", text: "#111111" })
+  it("picks black text on a light primary color that still passes", () => {
+    expect(selectedFill({ primaryColor: "#ed2b74" })).toEqual({ fill: "#ed2b74", text: "#000000" })
   })
 
   it.each(["#ffffff", "#ffcd00", "#00b140", "#ff671d"])(
@@ -178,11 +193,26 @@ describe("frameColors", () => {
     expect(colors.navSelectedText).toBe("#111111")
   })
 
-  it("puts dark text on a full-color frame in a light color", () => {
+  it("puts black text on a full-color frame in a light color", () => {
     const colors = frameColors("#ffcd00", "high")
-    expect(colors.frameText).toBe("#111111")
+    expect(colors.frameText).toBe("#000000")
     expect(colors.logoBackground).toBe("light")
   })
+
+  it.each(MID_TONE_SCHOOL_COLORS)(
+    "keeps the mid-tone primary color %s and gives every text on it at least 4.5:1 contrast",
+    (main) => {
+      const frame = frameColors(main, "high")
+      const selected = selectedFill({ primaryColor: main })
+      const theme = schoolTheme({ primaryColor: main }, "high")
+      expect(frame.frame).toBe(main)
+      expect(selected?.fill).toBe(main)
+      expect(contrastRatio(main, frame.frameText)).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(main, selected?.text ?? "")).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(main, theme["--school-main-foreground"] ?? "")).toBeGreaterThanOrEqual(4.5)
+      expect(frame.logoBackground).toBe(frame.frameText === "#ffffff" ? "dark" : "light")
+    }
+  )
 
   it("draws a light gray frame with no school color around a white page at the low level", () => {
     const colors = frameColors("#c41230", "low")
