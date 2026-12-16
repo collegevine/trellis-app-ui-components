@@ -135,3 +135,17 @@ export {
   Tooltip,
   type TooltipProps,
 } from "./components/tooltip.js"
+export {
+  Table,
+  type TableProps,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "./components/table.js"
+export {
+  Pagination,
+  type PaginationProps,
+} from "./components/pagination.js"
