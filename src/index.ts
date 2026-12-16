@@ -164,3 +164,30 @@ export {
   SheetClose,
 } from "./components/sheet.js"
 export type { DialogOpening } from "./lib/dialog-opening.js"
+export {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  type PopoverContentProps,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverDescription,
+} from "./components/popover.js"
+export {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  type DropdownMenuContentProps,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuItem,
+  type DropdownMenuItemProps,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+} from "./components/dropdown-menu.js"
