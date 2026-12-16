@@ -211,3 +211,9 @@ export {
   type SelectOption,
   type SelectOptionGroup,
 } from "./components/select.js"
+export {
+  Combobox,
+  type ComboboxProps,
+  type ComboboxOption,
+  type ComboboxOptionGroup,
+} from "./components/combobox.js"
