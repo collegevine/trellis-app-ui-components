@@ -3,6 +3,7 @@
 import { Field } from "@base-ui/react/field"
 import { useRef, useState, type ReactElement, type ReactNode } from "react"
 
+import { fieldLabelStyles } from "../lib/field-label.js"
 import { cn } from "../lib/utils.js"
 
 const controlStyles =
@@ -77,7 +78,7 @@ function FieldShell(
       invalid={shownError ? true : undefined}
       className={cn("group/field flex w-full flex-col gap-1.5", className)}
     >
-      <Field.Label className="flex w-fit items-center gap-2 text-sm leading-snug font-medium select-none data-disabled:opacity-50">
+      <Field.Label className={fieldLabelStyles}>
         {label}
       </Field.Label>
       <Field.Control
