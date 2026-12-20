@@ -36,6 +36,11 @@ npm run docs
 ```
 
 Every push to `main` rebuilds the API reference and publishes it to GitHub
-Pages. Apps take the newest `main` at their next deployment, so a change here
-reaches every app that redeploys. Change an existing component's behavior or
-look only to fix it. A redesign ships as a new option or a new component.
+Pages. It also publishes a new version of the package to the Apps registry (our
+private npm registry), and moves its `latest` tag (see `scripts/publish.sh`).
+The patch number is the count of commits on `main`. To change the major or minor
+version, edit `version` in `package.json`.
+
+Apps take the newest `main` at their next deployment, so a change here reaches
+every app that redeploys. Change an existing component's behavior or look only
+to fix it. A redesign ships as a new option or a new component.
