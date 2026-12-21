@@ -211,34 +211,42 @@
 
 .trellis-agent-composer-actions { padding: 0 0.25rem 0.25rem; }
 
-.trellis-agent-button {
-  height: auto;
-  max-inline-size: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  padding: 0.4rem 0.7rem;
-  border: 1px solid var(--border, #dfe6e1);
-  border-radius: 0.45rem;
-  background: var(--background, #fff);
-  color: inherit;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.45;
-  cursor: pointer;
+/* Standalone chat needs button defaults. Tailwind utilities take precedence. */
+@layer base {
+  :where(
+    .trellis-agent-chat-header, .trellis-agent-chat-scroller, .trellis-agent-load-earlier,
+    .trellis-agent-turn-actions, .trellis-agent-widget-actions, .trellis-agent-input-actions,
+    .trellis-agent-suggestions, .trellis-agent-composer-actions, .trellis-agent-input-files > li
+  ) > [data-slot="button"] {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--border, #dfe6e1);
+    border-radius: 0.45rem;
+    background: var(--background, #fff);
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.45;
+
+    &[data-variant="default"] {
+      border-color: transparent;
+      background: var(--primary, #21503a);
+      color: var(--primary-foreground, #fff);
+    }
+
+    &[data-variant="ghost"] { border-color: transparent; background: transparent; }
+    &:disabled { opacity: 0.55; }
+    &:focus-visible {
+      outline: 2px solid var(--ring, #3d7557);
+      outline-offset: 2px;
+    }
+  }
 }
 
-.trellis-agent-button[data-variant="default"] {
-  border-color: transparent;
-  background: var(--primary, #21503a);
-  color: var(--primary-foreground, #fff);
-}
-
-.trellis-agent-button[data-variant="ghost"] { border-color: transparent; background: transparent; }
-.trellis-agent-button:disabled { opacity: 0.55; cursor: default; }
-
-.trellis-agent-button:focus-visible,
-:is(.trellis-agent-composer, .trellis-agent-input-card) :is(input, textarea, select, button, summary):focus-visible {
+:is(.trellis-agent-composer, .trellis-agent-input-card) :is(input, textarea, select, summary):focus-visible {
   outline: 2px solid var(--ring, #3d7557);
   outline-offset: 2px;
 }

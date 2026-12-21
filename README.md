@@ -63,9 +63,10 @@ key to clear drafts and form state when switching chats.
   SDK page before prepending it. Text renders as plain text by default. If
   you supply a custom renderer, treat model output as untrusted. Disable raw
   HTML and restrict link schemes and remote images.
-- **Files.** Supply `uploadAttachment(file)` to enable the picker. Follow the
+- **Files.** Supply `uploadAttachment(file)` to enable the picker. Call
+  `uploadAgentAttachment` for the selected conversation as shown in the
   [SDK attachment flow](https://github.com/collegevine/trellis-app-sdk#attach-a-file-to-an-agent-turn)
-  and return the adopted attachment reference. In `onSend(text, attachments)`,
+  and return the completed attachment reference. In `onSend(text, attachments)`,
   pass `attachments?.map(file => file.id)` as `attachmentIds` to the server.
 - **Questions and approvals.** Pass live `{ executionId, request }` pairs to
   `AgentChat` or `AgentTranscript` so unresolved requests disable edit and

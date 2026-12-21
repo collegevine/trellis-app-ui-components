@@ -1,5 +1,7 @@
+// The picker checks the whole turn, including earlier selections. An app
+// can impose a smaller per-file limit when it issues the upload ticket.
 export const MAX_TURN_ATTACHMENTS = 5
-export const MAX_INPUT_ATTACHMENT_BYTES = 10 * 1024 * 1024
+export const MAX_TURN_ATTACHMENT_BYTES = 10 * 1024 * 1024
 
 const extensionsByType = {
   "text/plain": "txt md markdown py js ts jsx tsx rb go rs java c cpp h hpp cs swift kt r sql sh bash zsh html htm css scss less xml svg yaml yml toml ini cfg conf dockerfile",

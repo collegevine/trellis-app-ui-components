@@ -1,4 +1,4 @@
-import { AgentButton } from "./agent-elements.js"
+import { Button } from "../button.js"
 import type { AgentWidget } from "@collegevine/trellis-app-sdk"
 
 export function AgentWidgetFigure({ widget, onPrompt }: { widget: AgentWidget; onPrompt?: (message: string) => void }) {
@@ -9,9 +9,9 @@ export function AgentWidgetFigure({ widget, onPrompt }: { widget: AgentWidget; o
       {onPrompt && widget.actions?.length ? (
         <div className="trellis-agent-widget-actions">
           {widget.actions.map((action, index) => (
-            <AgentButton type="button" variant="outline" key={index} onClick={() => onPrompt(action.prompt)}>
+            <Button type="button" variant="outline" className="h-auto max-w-full whitespace-normal wrap-anywhere" key={index} onClick={() => onPrompt(action.prompt)}>
               {action.label}
-            </AgentButton>
+            </Button>
           ))}
         </div>
       ) : null}

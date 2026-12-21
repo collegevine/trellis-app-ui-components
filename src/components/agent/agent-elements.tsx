@@ -25,8 +25,6 @@
  */
 import type { ComponentProps } from "react"
 
-import { Button, type ButtonActionProps } from "../button.js"
-
 type Alignment = "start" | "end"
 type BoxProps = ComponentProps<"div">
 
@@ -46,9 +44,4 @@ export function Bubble({
 
 export function BubbleContent(props: BoxProps) {
   return <div data-slot="bubble-content" {...props} />
-}
-
-// Keep the standalone chat stylesheet usable in apps without Tailwind.
-export function AgentButton({ variant = "outline", ...props }: ButtonActionProps) {
-  return <Button variant={variant} data-variant={variant} className="trellis-agent-button" {...props} />
 }

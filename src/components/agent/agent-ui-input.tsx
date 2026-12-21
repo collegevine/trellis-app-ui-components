@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from "react"
 import type { FormEvent } from "react"
-import { AgentButton } from "./agent-elements.js"
+import { Button } from "../button.js"
 import type { AgentInputDecision, AgentInputRequest, AgentQuestion, AgentToolEffect } from "@collegevine/trellis-app-sdk"
 
 export interface AgentInputCardProps {
@@ -105,12 +105,12 @@ function PendingInputCard({ request, onRespond, disabled }: AgentInputCardProps)
               <QuestionField key={question.id} question={question} index={index} disabled={unavailable} />
             ))}
             <div data-slot="item-actions" className="trellis-agent-input-actions">
-              <AgentButton variant="outline" type="button" disabled={unavailable} onClick={() => void respond({ outcome: "dismissed" })}>
+              <Button variant="outline" type="button" disabled={unavailable} onClick={() => void respond({ outcome: "dismissed" })}>
                 Dismiss questions
-              </AgentButton>
-              <AgentButton variant="default" type="submit" disabled={unavailable || request.question.questions.length === 0}>
+              </Button>
+              <Button variant="default" type="submit" disabled={unavailable || request.question.questions.length === 0}>
                 Submit answers
-              </AgentButton>
+              </Button>
             </div>
           </form>
         ) : (
@@ -134,25 +134,25 @@ function PendingInputCard({ request, onRespond, disabled }: AgentInputCardProps)
       </div>
       {request.kind === "tool_approval" && (
         <div data-slot="item-actions" className="trellis-agent-input-actions">
-          <AgentButton variant="outline" type="button" disabled={unavailable} onClick={() => void respond({ outcome: "denied" })}>
+          <Button variant="outline" type="button" disabled={unavailable} onClick={() => void respond({ outcome: "denied" })}>
             Deny tool call
-          </AgentButton>
+          </Button>
           {reviewingConfirmation && requiresConfirmation ? (
             <>
-              <AgentButton key="back" variant="outline" type="button" disabled={unavailable} onClick={() => setReviewingConfirmation(false)}>
+              <Button key="back" variant="outline" type="button" disabled={unavailable} onClick={() => setReviewingConfirmation(false)}>
                 Back
-              </AgentButton>
-              <AgentButton key="confirm" variant="default" type="button" disabled={unavailable} onClick={() => void respond({ outcome: "confirmed" })}>
+              </Button>
+              <Button key="confirm" variant="default" type="button" disabled={unavailable} onClick={() => void respond({ outcome: "confirmed" })}>
                 Confirm tool call
-              </AgentButton>
+              </Button>
             </>
           ) : (
-            <AgentButton key="approve" variant="default" type="button" disabled={unavailable} onClick={() => {
+            <Button key="approve" variant="default" type="button" disabled={unavailable} onClick={() => {
               if (requiresConfirmation) setReviewingConfirmation(true)
               else void respond({ outcome: "approved" })
             }}>
               {requiresConfirmation ? "Review approval" : "Approve tool call"}
-            </AgentButton>
+            </Button>
           )}
         </div>
       )}

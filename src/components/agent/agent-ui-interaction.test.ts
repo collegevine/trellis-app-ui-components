@@ -29,6 +29,17 @@ function button(text: string): HTMLButtonElement {
   return match
 }
 
+async function pickFiles(files: File[]) {
+  const input = container.querySelector('input[type="file"]')
+  if (!input) throw new Error("Expected a file picker")
+  Object.defineProperty(input, "files", { configurable: true, value: files })
+  await act(async () => { input.dispatchEvent(new Event("change", { bubbles: true })) })
+}
+
+function uploadFile(file: File) {
+  return Promise.resolve({ id: file.name, name: file.name, content_type: file.type, size_bytes: file.size })
+}
+
 describe("agent chat interactions", () => {
   it.each([
     { confirmation: false, expected: "approved" },
@@ -210,13 +221,46 @@ describe("agent chat interactions", () => {
     expect(onSend).not.toHaveBeenCalled()
   })
 
+  it("uses the file extension when the browser omits the type or reports a generic type", async () => {
+    const uploadAttachment = vi.fn(uploadFile)
+    act(() => root.render(createElement(AgentComposer, { onSend: vi.fn(), uploadAttachment })))
+    await pickFiles([
+      new File(["abc"], "report.CSV", { lastModified: 123 }),
+      new File(["data"], "notes.md", { type: "application/octet-stream", lastModified: 456 })
+    ])
+    expect(uploadAttachment.mock.calls.map(([file]) => [file.name, file.type, file.size, file.lastModified])).toEqual([
+      ["report.CSV", "text/csv", 3, 123],
+      ["notes.md", "text/plain", 4, 456]
+    ])
+  })
+
+  it("counts earlier selections toward the five-file limit before uploading a batch", async () => {
+    const uploadAttachment = vi.fn(uploadFile)
+    act(() => root.render(createElement(AgentComposer, { onSend: vi.fn(), uploadAttachment })))
+    await pickFiles(Array.from({ length: 4 }, (_, i) => new File(["x"], i + ".txt")))
+    await pickFiles([new File(["a"], "a.txt"), new File(["b"], "b.txt")])
+    expect(uploadAttachment).toHaveBeenCalledTimes(4)
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain("five nonempty files")
+    await pickFiles([new File(["a"], "a.txt")])
+    expect(uploadAttachment).toHaveBeenCalledTimes(5)
+    expect(button("Attach file").disabled).toBe(true)
+  })
+
+  it("accepts 10 MiB across files and rejects the next byte in the same turn", async () => {
+    const uploadAttachment = vi.fn(uploadFile)
+    act(() => root.render(createElement(AgentComposer, { onSend: vi.fn(), uploadAttachment })))
+    const half = new Uint8Array(5 * 1024 * 1024)
+    await pickFiles([new File([half], "one.txt"), new File([half], "two.txt")])
+    expect(uploadAttachment).toHaveBeenCalledTimes(2)
+    await pickFiles([new File(["a"], "three.txt")])
+    expect(uploadAttachment).toHaveBeenCalledTimes(2)
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain("totaling 10 MiB")
+  })
+
   it("rejects unsupported attachments before calling the app upload", async () => {
     const uploadAttachment = vi.fn()
     act(() => root.render(createElement(AgentComposer, { onSend: vi.fn(), uploadAttachment })))
-    const input = container.querySelector('input[type="file"]')
-    if (!input) throw new Error("Expected a file picker")
-    Object.defineProperty(input, "files", { value: [new File(["x"], "unsupported.exe")] })
-    await act(async () => { input.dispatchEvent(new Event("change", { bubbles: true })) })
+    await pickFiles([new File(["x"], "unsupported.exe")])
     expect(uploadAttachment).not.toHaveBeenCalled()
     expect(container.querySelector('[role="alert"]')?.textContent).toContain("supported document")
   })

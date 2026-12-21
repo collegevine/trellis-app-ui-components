@@ -6,11 +6,12 @@ import type { ChangeEvent, FormEvent, KeyboardEvent, ReactNode } from "react"
 import type { AgentArtifactReference, AgentAttachmentReference, AgentConversationEntry, AgentExecutionStatus, AgentInputDecision, AgentInputRequest, AgentInputRequestSummary, AgentInputResponse, AgentToolEffect } from "@collegevine/trellis-app-sdk"
 
 import { cn } from "../../lib/utils.js"
+import { Button } from "../button.js"
 import { InputGroup, InputGroupAddon } from "../input-group.js"
-import { AgentButton, Bubble, BubbleContent, Message, MessageContent } from "./agent-elements.js"
+import { Bubble, BubbleContent, Message, MessageContent } from "./agent-elements.js"
 import { AgentInputCard, isInputConflict, toolEffectText } from "./agent-ui-input.js"
 import { AgentWidgetFigure } from "./agent-widget.js"
-import { AGENT_ATTACHMENT_ACCEPT, attachmentContentType, MAX_INPUT_ATTACHMENT_BYTES, MAX_TURN_ATTACHMENTS } from "./agent-attachments.js"
+import { AGENT_ATTACHMENT_ACCEPT, attachmentContentType, MAX_TURN_ATTACHMENT_BYTES, MAX_TURN_ATTACHMENTS } from "./agent-attachments.js"
 
 export { AgentInputCard } from "./agent-ui-input.js"
 export type { AgentInputCardProps } from "./agent-ui-input.js"
@@ -178,6 +179,9 @@ function TranscriptRows({
   })
 }
 
+// The app can load history and live requests at different times. Reconcile
+// those snapshots to decide which cards and actions to show. The server
+// checks each action again when the user submits it.
 function transcriptInputState(entries: readonly AgentConversationEntry[], inputRequests: readonly AgentChatInputRequest[] = []) {
   const blocked = new Set<string>()
   const sources = new Map<string, string>()
@@ -301,8 +305,8 @@ function MessageResubmission({ text, disabled, maxMessageLength, onResubmit }: {
     <>
       {draft === undefined ? (
         <div className="trellis-agent-turn-actions">
-          <AgentButton variant="ghost" type="button" disabled={unavailable} onClick={() => setDraft(text)}>Edit message</AgentButton>
-          <AgentButton variant="ghost" type="button" disabled={unavailable} onClick={() => void submit({ mode: "resend" })}>Resend message</AgentButton>
+          <Button variant="ghost" type="button" disabled={unavailable} onClick={() => setDraft(text)}>Edit message</Button>
+          <Button variant="ghost" type="button" disabled={unavailable} onClick={() => void submit({ mode: "resend" })}>Resend message</Button>
         </div>
       ) : (
         <form className="trellis-agent-turn-edit" onSubmit={(event) => {
@@ -312,8 +316,8 @@ function MessageResubmission({ text, disabled, maxMessageLength, onResubmit }: {
           <textarea aria-label="Edit message" aria-describedby={overLimit ? limitId : undefined}
             value={draft} disabled={unavailable} rows={3} onChange={(event) => setDraft(event.currentTarget.value)} />
           <div className="trellis-agent-turn-actions">
-            <AgentButton variant="ghost" type="button" disabled={unavailable} onClick={() => setDraft(undefined)}>Cancel edit</AgentButton>
-            <AgentButton type="submit" disabled={unavailable || !edited || overLimit}>Send edit</AgentButton>
+            <Button variant="ghost" type="button" disabled={unavailable} onClick={() => setDraft(undefined)}>Cancel edit</Button>
+            <Button variant="outline" type="submit" disabled={unavailable || !edited || overLimit}>Send edit</Button>
           </div>
           {overLimit && <p id={limitId} className="trellis-agent-error" role="status">Message must be at most {maxMessageLength} characters.</p>}
         </form>
@@ -390,7 +394,7 @@ export function AgentComposer({ onSend, uploadAttachment, onStop, suggestions, d
     const totalBytes = files.reduce((sum, file) => sum + file.size, attachments.reduce((sum, file) => sum + file.size_bytes, 0))
     const typedFiles = files.map((file) => ({ file, contentType: attachmentContentType(file.name) }))
     const sizeError = attachments.length + files.length > MAX_TURN_ATTACHMENTS ||
-      totalBytes > MAX_INPUT_ATTACHMENT_BYTES || files.some((file) => file.size === 0)
+      totalBytes > MAX_TURN_ATTACHMENT_BYTES || files.some((file) => file.size === 0)
     const formatError = typedFiles.some(({ contentType }) => !contentType)
     const errorMessage = sizeError ? "Choose up to five nonempty files totaling 10 MiB or less."
       : formatError ? "Choose a supported document, image, text file, or archive." : "Couldn't attach the files. Try again."
@@ -420,7 +424,7 @@ export function AgentComposer({ onSend, uploadAttachment, onStop, suggestions, d
       {suggestions?.length ? (
         <div className="trellis-agent-suggestions" aria-label="Suggested questions">
           {suggestions.map((suggestion, index) => (
-            <AgentButton key={`${index}:${suggestion}`} type="button" disabled={blocked || !fitsMessageLimit(suggestion.trim(), maxMessageLength)} onClick={() => void send(suggestion)}>{suggestion}</AgentButton>
+            <Button variant="outline" className="h-auto max-w-full whitespace-normal wrap-anywhere" key={`${index}:${suggestion}`} type="button" disabled={blocked || !fitsMessageLimit(suggestion.trim(), maxMessageLength)} onClick={() => void send(suggestion)}>{suggestion}</Button>
           ))}
         </div>
       ) : null}
@@ -449,22 +453,22 @@ export function AgentComposer({ onSend, uploadAttachment, onStop, suggestions, d
           {uploadAttachment && (
             <>
               <input ref={inputUpload} type="file" multiple hidden accept={AGENT_ATTACHMENT_ACCEPT} onChange={attach} />
-              <AgentButton variant="ghost" type="button" disabled={blocked || attachments.length >= MAX_TURN_ATTACHMENTS} onClick={() => inputUpload.current?.click()}>
+              <Button variant="ghost" type="button" disabled={blocked || attachments.length >= MAX_TURN_ATTACHMENTS} onClick={() => inputUpload.current?.click()}>
                 {uploadAction.pending ? "Attaching…" : "Attach file"}
-              </AgentButton>
+              </Button>
             </>
           )}
-          {onStop && <AgentButton variant="ghost" type="button" disabled={disabled || stopAction.pending} onClick={() => void stopAction.run(onStop, "Couldn't stop the turn. Try again.")}>Stop</AgentButton>}
-          <AgentButton variant="default" type="submit" disabled={!canSendDraft}>{sendAction.pending ? "Sending…" : "Send"}</AgentButton>
+          {onStop && <Button variant="ghost" type="button" disabled={disabled || stopAction.pending} onClick={() => void stopAction.run(onStop, "Couldn't stop the turn. Try again.")}>Stop</Button>}
+          <Button variant="default" type="submit" disabled={!canSendDraft}>{sendAction.pending ? "Sending…" : "Send"}</Button>
         </InputGroupAddon>
       </InputGroup>
       {attachments.length > 0 && (
         <ul className="trellis-agent-input-files" aria-label="Files ready to send">
           {attachments.map((file) => (
             <li key={file.id}>
-              {file.name} <AgentButton type="button" disabled={blocked}
+              {file.name} <Button variant="outline" type="button" disabled={blocked}
                 onClick={() => setAttachments((previous) => previous.filter((item) => item.id !== file.id))}
-                aria-label={`Remove ${file.name}`}>Remove</AgentButton>
+                aria-label={`Remove ${file.name}`}>Remove</Button>
             </li>
           ))}
         </ul>
@@ -526,12 +530,12 @@ export function AgentChat({ agent, entries, emptyState, renderEvent, renderReply
           </div>
         </div>
         {onClose && !closed && (
-          <AgentButton type="button" disabled={controls.pending || hasPendingInput}
+          <Button variant="outline" type="button" disabled={controls.pending || hasPendingInput}
             aria-describedby={hasPendingInput ? pendingHint : undefined}
             onClick={() => void controls.run(onClose, "Couldn't close the conversation. Try again.",
               "Refresh the chat and resolve pending requests before closing.")}>
             Close chat
-          </AgentButton>
+          </Button>
         )}
       </header>
       <MessageScroller.Provider autoScroll>
@@ -540,7 +544,7 @@ export function AgentChat({ agent, entries, emptyState, renderEvent, renderReply
             <MessageScroller.Content className="trellis-agent-transcript" aria-label="Conversation" aria-relevant="additions text">
               {onLoadEarlier && (
                 <MessageScroller.Item className="trellis-agent-load-earlier">
-                  <AgentButton type="button" disabled={controls.pending} onClick={() => void controls.run(onLoadEarlier, "Couldn't load earlier messages. Try again.")}>Load earlier messages</AgentButton>
+                  <Button variant="outline" type="button" disabled={controls.pending} onClick={() => void controls.run(onLoadEarlier, "Couldn't load earlier messages. Try again.")}>Load earlier messages</Button>
                 </MessageScroller.Item>
               )}
               <TranscriptRows entries={entries} emptyState={emptyState} renderEvent={renderEvent} renderReply={renderReply} artifactHref={artifactHref}
@@ -557,7 +561,9 @@ export function AgentChat({ agent, entries, emptyState, renderEvent, renderReply
               ))}
             </MessageScroller.Content>
           </MessageScroller.Viewport>
-          <MessageScroller.Button className="trellis-agent-button trellis-agent-scroll-to-latest">Jump to latest</MessageScroller.Button>
+          <MessageScroller.Button render={<Button variant="outline" />} className="trellis-agent-scroll-to-latest">
+            Jump to latest
+          </MessageScroller.Button>
         </MessageScroller.Root>
       </MessageScroller.Provider>
       {(error || controls.error) && <p className="trellis-agent-chat-error trellis-agent-error" role="alert">{error || controls.error}</p>}

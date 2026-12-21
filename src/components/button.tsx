@@ -143,6 +143,7 @@ export function Button(props: ButtonProps) {
     return (
       <RouterLink
         data-slot="button"
+        data-variant={variant ?? "default"}
         to={href}
         className={buttonVariants({ variant, size, className })}
         {...rest}
@@ -154,6 +155,7 @@ export function Button(props: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-variant={variant ?? "default"}
       className={
         typeof className === "function"
           ? (state) => buttonVariants({ variant, size, className: className(state) })
