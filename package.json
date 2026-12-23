@@ -1,7 +1,6 @@
 {
   "name": "@collegevine/trellis-app-ui-components",
   "version": "0.1.0",
-  "private": true,
   "description": "UI components for Trellis Apps.",
   "type": "module",
   "main": "./dist/index.js",
@@ -24,6 +23,9 @@
   ],
   "engines": {
     "node": ">=24"
+  },
+  "publishConfig": {
+    "registry": "https://trellis-apps-933636687286.d.codeartifact.us-east-1.amazonaws.com/npm/apps-facing-packages/"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
