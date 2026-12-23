@@ -9,7 +9,12 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./agent-ui": {
+      "types": "./dist/agent-ui.d.ts",
+      "default": "./dist/agent-ui.js"
+    },
+    "./agent-ui.css": "./src/components/agent/agent-ui.css"
   },
   "files": [
     "dist",
@@ -31,11 +36,18 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "peerDependencies": {
+    "@collegevine/trellis-app-sdk": "^0.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router": "^7.0.0"
   },
+  "peerDependenciesMeta": {
+    "@collegevine/trellis-app-sdk": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@collegevine/trellis-app-sdk": "github:collegevine/trellis-app-sdk#c64d0c8c6b3c53c9d75e2a6f695072acdc8b3d49",
     "@types/jsdom": "^21.1.7",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
@@ -52,6 +64,7 @@
   "dependencies": {
     "@base-ui/react": "1.5.0",
     "@phosphor-icons/react": "2.1.10",
+    "@shadcn/react": "0.3.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "sonner": "2.0.7",

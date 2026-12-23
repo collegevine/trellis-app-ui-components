@@ -13,6 +13,7 @@ describe("Button", () => {
     const html = render(<Button>Save</Button>)
     expect(html).toMatch(/^<button[^>]*type="button"/)
     expect(html).toContain("bg-primary")
+    expect(html).toContain('data-variant="default"')
     expect(html).toContain("h-8")
   })
 
@@ -24,6 +25,7 @@ describe("Button", () => {
     )
     expect(html).toMatch(/^<a [^>]*href="\/students"/)
     expect(html).not.toContain('role="button"')
+    expect(html).toContain('data-variant="outline"')
     expect(html).toContain("border-border")
   })
 

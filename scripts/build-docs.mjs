@@ -25,9 +25,10 @@ const ROOT_MODULE = "index"
 const MERGED_FILE = `${OUT_DIR}/${ROOT_MODULE}.md`
 
 const INTRO = [
-  "UI components for Trellis Apps. Import every component and helper from the",
-  "package root. This page lists what each component accepts. The deploy-app",
-  "skill's design guide says which component to use and when.",
+  "Import shared controls from the package root. For agent chat, import",
+  "`@collegevine/trellis-app-ui-components/agent-ui` and its stylesheet",
+  "`@collegevine/trellis-app-ui-components/agent-ui.css`.",
+  "The deploy-app skill's design guide says which component to use and when.",
   "\n\nTailwind does not read installed packages by default, so the app's",
   "stylesheet must point it at this one, or the components render without",
   "their styles. The line goes after the Tailwind import:",
